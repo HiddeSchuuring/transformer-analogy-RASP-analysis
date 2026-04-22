@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Virtual environments
+venv/
+.venv/
+env/
+bin/
+lib/
+share/
+
+# Streamlit
+.streamlit/
+
+# Node.js (from your D3 component)
+node_modules/
+package-lock.json
+
+# Local research/temp files
+misc.ipynb
+.ipynb_checkpoints/
+analyses/older_analyses/
+plans/
+
+# Model weights and Large Data (Uncomment if you use Git LFS instead)
+# *.pt
+# data/

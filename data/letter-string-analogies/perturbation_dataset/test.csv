@@ -1,0 +1,28 @@
+n_perm,alphabet,transformation,problem,query_length,study,copy,distribution
+0,a b c d e f g h i j k l m n o p q r s t u v w x y z,succ,b c d > b c e,4,g h i > g h j,True,in
+5,g b c d e f s h i j y l m n o p q r k t u v w x a z,succ,b c d e f > b c d e s,5,o p q > o p r,False,in
+20,u q h c p n r v g f k a m w i l j y s t d b o x e z,succ,j y s t d b > j y s t d o,6,n r v > n r g,False,in
+20,x r l b g t e s i j k n m w f p a c h u v d o y q z,succ,c h u v d > c h u v o,5,j k n m w f p > j k n m w f a,False,in
+10,k n c e y a g h i j d l m f o t q r s b u v w x p z,succ,n c e y a g > n c e y a h,6,h i j d l m > h i j d l f,False,in
+20,e d r c z m a f i j h y w l o g v p s b u q n x k t,succ,y w l o g > y w l o v,5,m a f > m a i,False,in
+2,a f c d e b g h i j k l m n o p q r s t u v w x y z,succ,c d e b g > c d e b h,5,f c d e b > f c d e g,False,in
+20,r d v i o f g m y b w n h u j p c l e t s q a x k z,succ,g m y > g m b,3,d v i o f > d v i o g,False,in
+20,e d r c z m a f i j h y w l o g v p s b u q n x k t,succ,m a f i j > m a f i h,5,h y w l o g v > h y w l o g p,False,in
+2,a b c d e f g h i j k l t n o p q r s m u v w x y z,succ,g h i j k l t > g h i j k l n,7,t n o p q r s > t n o p q r m,False,in
+
+0,a b c d e f g h i j k l m n o p q r s t u v w x y z,pred,b c d > a c d,4,g h i > f h i,True,in
+5,g b c d e f s h i j y l m n o p q r k t u v w x a z,pred,b c d e f > g c d e f,5,o p q > n p q,False,in
+20,u q h c p n r v g f k a m w i l j y s t d b o x e z,pred,j y s t d b > l y s t d b,6,n r v > p r v,False,in
+20,x r l b g t e s i j k n m w f p a c h u v d o y q z,pred,c h u v d > a h u v d,5,j k n m w f p > i k n m w f p,False,in
+10,k n c e y a g h i j d l m f o t q r s b u v w x p z,pred,n c e y a g > k c e y a g,6,h i j d l m > g i j d l m,False,in
+20,e d r c z m a f i j h y w l o g v p s b u q n x k t,pred,y w l o g > h w l o g,5,m a f > z a f,False,in
+2,a f c d e b g h i j k l m n o p q r s t u v w x y z,pred,c d e b g > f d e b g,5,f c d e b > a c d e b,False,in
+20,r d v i o f g m y b w n h u j p c l e t s q a x k z,pred,g m y > f m y,3,d v i o f > r v i o f,False,in
+20,e d r c z m a f i j h y w l o g v p s b u q n x k t,pred,m a f i j > z a f i j,5,h y w l o g v > j y w l o g v,False,in
+2,a b c d e f g h i j k l t n o p q r s m u v w x y z,pred,g h i j k l t > f h i j k l t,7,t n o p q r s > l n o p q r s,False,in
+
+0,a b c d e f g h i j k l m n o p q r s t u v w x y z,pred_succ,b c d > a c e,4,g h i > f h j,True,in
+0,a b c d e f g h i j k l m n o p q r s t u v w x y z,reverse,a b c d > d c b a,4,g h i j > j i h g,True,in
+0,a b c d e f g h i j k l m n o p q r s t u v w x y z,unreverse,d c b a > a b c d,4,j i h g > g h i j,True,in
+0,a b c d e f g h i j k l m n o p q r s t u v w x y z,undouble,a a b b c c d d > a b c d,4,g g h h i i j j > g h i j,True,in
+0,a b c d e f g h i j k l m n o p q r s t u v w x y z,sort,a c b d > a b c d,4,r t s u > r s t u,True,in
