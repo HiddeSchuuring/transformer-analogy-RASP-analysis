@@ -86,87 +86,91 @@ def render_computational_graph_page(dl, model):
     # extractor to get attention and hidden states:
     extractor = Extractor(model)
     extractor.register()
-    # TODO: perturber to adjust hidden states:
-    perturber = Perturber(model)
-    # decoder lens to apply decoder earlier (if wanted)
-    decoderlens = DecoderLens(model)
+    try:
+        # TODO: perturber to adjust hidden states:
+        perturber = Perturber(model)
+        # decoder lens to apply decoder earlier (if wanted)
+        decoderlens = DecoderLens(model)
 
-    # forward pass to extract hidden states
-    with torch.no_grad():
-        _ = model(batch["yq_io_padded"], batch)
-    
-    # apply ablations:
-    modified_hidden_list = []
-    for i in range(3):
-        h = extractor.hidden_states[f"layer_{i}"].clone() # Clone to avoid modifying the original extractor cache
-        # Apply ablation for this layer
-        layer_pts = [p for p in st.session_state.deleted_points if p[0] == i]
-        for _, t_idx, d_idx in layer_pts:
-            if t_idx < h.size(1) and d_idx < h.size(2):
-                h[:, t_idx, d_idx] = 0.0
-        modified_hidden_list.append(h)
-    
-    # Get model predictions and logits using DecoderLens:
-    pred, logits =  decoderlens.predict_batch(
-        modified_hidden_list[layer],
-        batch,
-        dl.dataset.langs,
-        20,
-        return_logits=True
-    )
-
-    vocab = [dl.dataset.langs["output"].index2symbol[i] for i in range(30)]
-    pred_data = prepare_prediction_data(logits[idx,:,:len(pred[idx])+1], vocab_list=vocab)
-
-    # 4. Plotting
-    # for visualizing the example, we add the EOS token and ignore the PAD tokens
-    example_length = len(batch["xq_context"][idx]) + 1
-    labels = au.format_context_labels(batch, idx) + ["EOS"]
-
-    # 2. Use the D3 Component
-    with st.container(border=True):
-        # data to send to javascript function (nested lists for attention and hidden states)
-        all_attention = []
-        # initialize with the input vectors to the encoder:
-        hidden_states_data = [extractor.inputs["encoder"][idx].detach().cpu().numpy().tolist()]
-
-        for i in range(3):
-            # get averaged attention matrix:
-            if view == "Averaged":
-                attn_matrix = extractor.attention[f"layer_{i}"][idx].mean(axis=0)
-                attn_matrix = attn_matrix[:example_length, :example_length]
-                attn_matrix = [attn_matrix.tolist()]
-            else:
-                attn_matrix = extractor.attention[f"layer_{i}"][idx]
-                attn_matrix = attn_matrix[...,:example_length, :example_length]
-                attn_matrix = attn_matrix.tolist()
-            all_attention.append(attn_matrix)
-            # Get hidden states:
-            h_state = modified_hidden_list[i][idx][:len(labels), :]
-            h_state_subset = h_state.detach().cpu().numpy().tolist()
-            hidden_states_data.append(h_state_subset)
+        # forward pass to extract hidden states
+        with torch.no_grad():
+            _ = model(batch["yq_io_padded"], batch)
         
-        raw_separators = au.get_delimiter_positions(batch, idx)
-        clean_separators = [int(x) for x in raw_separators]
-
-        js_deleted_list = [
-            {"layer": p[0], "token": p[1], "dim": p[2]} 
-            for p in st.session_state.deleted_points
-        ]
-
-        # send data to d3/frontend/main.js:
-        response = d3_computational_graph(
-            attention_weights=all_attention, 
-            hidden_states=hidden_states_data,
-            labels=labels,
-            separators=clean_separators,
-            prediction_data=pred_data,
-            decoder_layer_index=layer,
-            deleted_list=js_deleted_list 
+        # apply ablations:
+        modified_hidden_list = []
+        for i in range(3):
+            h = extractor.hidden_states[f"layer_{i}"].clone() # Clone to avoid modifying the original extractor cache
+            # Apply ablation for this layer
+            layer_pts = [p for p in st.session_state.deleted_points if p[0] == i]
+            for _, t_idx, d_idx in layer_pts:
+                if t_idx < h.size(1) and d_idx < h.size(2):
+                    h[:, t_idx, d_idx] = 0.0
+            modified_hidden_list.append(h)
+        
+        # Get model predictions and logits using DecoderLens:
+        pred, logits =  decoderlens.predict_batch(
+            modified_hidden_list[layer],
+            batch,
+            dl.dataset.langs,
+            20,
+            return_logits=True
         )
 
-        # rerun if ablation is applied:
-        if (response and response.get("type") == "ABLATE_COORDINATES"):
-            new_pts = [(p['layer'], p['token'], p['dim']) for p in response["points"]]
-            st.session_state.deleted_points.update(new_pts)
-            st.rerun() # Immediately rerun to show new 0s and new predictions
+        vocab = [dl.dataset.langs["output"].index2symbol[i] for i in range(30)]
+        pred_data = prepare_prediction_data(logits[idx,:,:len(pred[idx])+1], vocab_list=vocab)
+
+        # 4. Plotting
+        # for visualizing the example, we add the EOS token and ignore the PAD tokens
+        example_length = len(batch["xq_context"][idx]) + 1
+        labels = au.format_context_labels(batch, idx) + ["EOS"]
+
+        # 2. Use the D3 Component
+        with st.container(border=True):
+            # data to send to javascript function (nested lists for attention and hidden states)
+            all_attention = []
+            # initialize with the input vectors to the encoder:
+            hidden_states_data = [extractor.inputs["encoder"][idx].detach().cpu().numpy().tolist()]
+
+            for i in range(3):
+                # get averaged attention matrix:
+                if view == "Averaged":
+                    attn_matrix = extractor.attention[f"layer_{i}"][idx].mean(axis=0)
+                    attn_matrix = attn_matrix[:example_length, :example_length]
+                    attn_matrix = [attn_matrix.tolist()]
+                else:
+                    attn_matrix = extractor.attention[f"layer_{i}"][idx]
+                    attn_matrix = attn_matrix[...,:example_length, :example_length]
+                    attn_matrix = attn_matrix.tolist()
+                all_attention.append(attn_matrix)
+                # Get hidden states:
+                h_state = modified_hidden_list[i][idx][:len(labels), :]
+                h_state_subset = h_state.detach().cpu().numpy().tolist()
+                hidden_states_data.append(h_state_subset)
+            
+            raw_separators = au.get_delimiter_positions(batch, idx)
+            clean_separators = [int(x) for x in raw_separators]
+
+            js_deleted_list = [
+                {"layer": p[0], "token": p[1], "dim": p[2]} 
+                for p in st.session_state.deleted_points
+            ]
+
+            # send data to d3/frontend/main.js:
+            response = d3_computational_graph(
+                attention_weights=all_attention, 
+                hidden_states=hidden_states_data,
+                labels=labels,
+                separators=clean_separators,
+                prediction_data=pred_data,
+                decoder_layer_index=layer,
+                deleted_list=js_deleted_list 
+            )
+
+            # rerun if ablation is applied:
+            if (response and response.get("type") == "ABLATE_COORDINATES"):
+                new_pts = [(p['layer'], p['token'], p['dim']) for p in response["points"]]
+                st.session_state.deleted_points.update(new_pts)
+                st.rerun() # Immediately rerun to show new 0s and new predictions
+    finally:
+        extractor.remove()
+

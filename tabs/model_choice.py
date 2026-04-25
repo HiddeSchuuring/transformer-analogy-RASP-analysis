@@ -3,6 +3,7 @@ import streamlit as st
 import utils
 
 
+@st.cache_data
 def load_performance_results():
     df = pd.read_csv("performance_table.csv")
 
