@@ -64,7 +64,12 @@ def render_model_choice_page():
     else:
         raise NotImplementedError(f"{model_choice} is not a valid choice.")  
     # load constant variables across tabs
-    dl = utils.get_dataloader(path="data/letter-string-analogies/perturbation_dataset")
+    dataset_choice = st.segmented_control(
+        label="Select Dataset", 
+        options=["perturbation_dataset", "llm_test_data",], 
+        default="llm_test_data"
+    )
+    dl = utils.get_dataloader(path=f"data/letter-string-analogies/{dataset_choice}")
     cp, model = utils.get_setup(model_path)
 
     return cp, model, dl
