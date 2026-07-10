@@ -1,0 +1,2 @@
+experiment_id,transformation,testlet,alphabet,A,B,C,string
+58,pred,unseen alphabets,a c b v d f g h i j k l m n o p q r s t u e w x y z,f g h,d g h,w x y z,acbvdfghijklmnopqrstuewxyz|fgh>dgh|wxyz

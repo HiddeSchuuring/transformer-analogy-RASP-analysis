@@ -1,0 +1,2 @@
+experiment_id,transformation,testlet,alphabet,A,B,C,string
+20,fix_alphabetic_seq,unseen alphabets,a r c d e f g h i j p l m n o b q y s t u v w x k z,a r c d e b,a r c d e f,y s h u v,arcdefghijplmnobqystuvwxkz|arcdeb>arcdef|yshuv

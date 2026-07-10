@@ -1,0 +1,2 @@
+experiment_id,transformation,testlet,alphabet,A,B,C,string
+77,fix_alphabetic_seq,seen alphabets,x l c v z t q h i a k b f e j o p r g y u d m n w s,u p r g,o p r g,e j o y r,xlcvztqhiakbfejoprgyudmnws|uprg>oprg|ejoyr

@@ -1,0 +1,2 @@
+experiment_id,transformation,testlet,alphabet,A,B,C,string
+78,fix_alphabetic_seq,unseen alphabets,a i c d e f g h b j k l m n o p q r s t u v w x y z,g h b t k l m,g h b j k l m,b j g,aicdefghbjklmnopqrstuvwxyz|ghbtklm>ghbjklm|bjg

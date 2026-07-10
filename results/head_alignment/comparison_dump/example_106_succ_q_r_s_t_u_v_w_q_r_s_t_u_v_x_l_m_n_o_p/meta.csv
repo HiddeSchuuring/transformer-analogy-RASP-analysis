@@ -1,0 +1,2 @@
+experiment_id,transformation,testlet,alphabet,A,B,C,string
+106,succ,seen alphabets,a z c d e f g h i j k l m n o p q r s t u v w x y b,q r s t u v w,q r s t u v x,l m n o p,azcdefghijklmnopqrstuvwxyb|qrstuvw>qrstuvx|lmnop

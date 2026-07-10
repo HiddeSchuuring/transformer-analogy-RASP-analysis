@@ -1,0 +1,101 @@
+experiment_id,transformation,testlet,alphabet,A,B,C,D,rasp_prediction,rasp_correct
+303,sort,seen alphabets,a b c d e f g h i j k l m n o p q r s t u v w x y z,s t u x w v y,s t u v w x y,w r s t u v q,q r s t u v w,qrstuvw,True
+308,sort,seen alphabets,q k i d v f r h a l e b x c n w j p s t g z m o y u,m z g,g z m,q k i v d f,q k i d v f,qkidvf,True
+311,sort,unseen alphabets,r d v i o f g m y b w n h u j p c l e t s q a x k z,l c e,c l e,i g f o,i o f g,iofg,True
+313,sort,seen alphabets,a b g d e f s h i j w l m n o p q r k t u v c x y z,e i s h f,e f s h i,l m n q p o,l m n o p q,lmnopq,True
+320,sort,unseen alphabets,a b m j e r g h q l f d k n o p i c s t u v w x y z,e j r g,j e r g,n o p c i s t,n o p i c s t,nopicst,True
+325,sort,seen alphabets,a s r d u f g p i j k l m n o h q b c t z e w x y v,z e x w y v,z e w x y v,b q c t z e w,q b c t z e w,qbctzew,True
+330,sort,seen alphabets,a b c u e v g h d k i l m j r p q o s t f n w x y z,q o t s f,q o s t f,h k d i l,h d k i l,hdkil,True
+332,sort,seen alphabets,h s r d e f g b i j k l m n o p q z w t c v y x a u,n i j k l m b,b i j k l m n,g k i j b l,g b i j k l,gbijkl,True
+333,sort,seen alphabets,a b g d e f s h i j w l m n o p q r k t u v c x y z,j w l m o n,j w l m n o,k x u v c t,k t u v c x,ktuvcx,True
+336,sort,seen alphabets,a b m d e f g h i j k l c n o p q r s t u v w x y z,i l k j c n,i j k l c n,e m d b f,b m d e f,bmdef,True
+337,sort,unseen alphabets,d s p a x f g h m i k e r z j u b q t n c v o w y l,n b q t u,u b q t n,q v n c t o w,q t n c v o w,qtncvow,True
+338,sort,seen alphabets,a s r d u f g p i j k l m n o h q b c t z e w x y v,p k j i l m n,p i j k l m n,b q c t z e w,q b c t z e w,qbctzew,True
+339,sort,unseen alphabets,a y c d e f g h p b k l m n o i q r s t u v w x j z,q u s t r v,q r s t u v,h p k b,h p b k,hpbk,True
+340,sort,unseen alphabets,x r l b g t e s i j k n m w f p a c h u v d o y q z,k j n,j k n,m n w f p,n m w f p,nmwfp,True
+341,sort,unseen alphabets,a y c d e f g h p b k l m n o i q r s t u v w x j z,i r q s t,i q r s t,a c y,a y c,ayc,True
+343,sort,unseen alphabets,a e q d w f g b i j k m c n o p h r s t u z v x y l,m g b i j k f,f g b i j k m,m k c,k m c,kmc,True
+344,sort,unseen alphabets,x r l b g t e s i j k n m w f p a c h u v d o y q z,v d z y q o,v d o y q z,m w a p f,m w f p a,mwfpa,True
+345,sort,unseen alphabets,a m c d e f g h i j k l b n o p q r s t u v w x y z,d c m,m c d,i j k b l n,i j k l b n,ijklbn,True
+353,sort,unseen alphabets,a e q d w f g b i j k m c n o p h r s t u z v x y l,c m n,m c n,r t s,r s t,rst,True
+356,sort,unseen alphabets,a i c d e f g h b j k l m n o p q r s t u v w x y z,p q u s t r v,p q r s t u v,i c d e f h g,i c d e f g h,icdefgh,True
+357,sort,unseen alphabets,a b m j e r g h q l f d k n o p i c s t u v w x y z,z y,y z,a m b j,a b m j,abmj,True
+359,sort,seen alphabets,a z c d e f g h i j k l m n o p q r s t u v w x y b,n o r q p s,n o p q r s,g k i j h l,g h i j k l,ghijkl,True
+361,sort,unseen alphabets,a b c d e f g h i j k l t n o p q r s m u v w x y z,u x w v,u v w x,i t k l j n o,i j k l t n o,ijkltno,True
+362,sort,seen alphabets,x l c v z t q h i a k b f e j o p r g y u d m n w s,t z v,v z t,k a i,i a k,iak,True
+365,sort,seen alphabets,m r j k g f q n i b h a w d o p v x s l c e y u t z,o d w,w d o,u z t,u t z,utz,True
+366,sort,seen alphabets,a b c d x f g i r j k l m n o p q h s t u v w e y z,q p o h,o p q h,s u t v w e,s t u v w e,stuvwe,True
+368,sort,unseen alphabets,a f c d e b g h i j k l m n o p q r s t u v w x y z,j l k,j k l,e d b g,d e b g,debg,True
+376,sort,unseen alphabets,u q h c p n r v g f k a m w i l j y s t d b o x e z,f k a m i w,f k a m w i,p c h n r v,h c p n r v,hcpnrv,True
+377,sort,unseen alphabets,x b c d e v g h i n k l m w f p q r s t u z a y j o,v d e c,c d e v,d c e,c d e,cde,True
+378,sort,unseen alphabets,q t c d e i p h b j k l m y o a f r s n u v w x g z,b p h i,i p h b,n r s f,f r s n,frsn,True
+382,sort,seen alphabets,a b c u e f g h i j k l m n o p q r s t d v w x y z,i h g j,g h i j,v w x z y,v w x y z,vwxyz,True
+384,sort,unseen alphabets,o b c d i f a h e j k l m n g p q r s t u v w x y z,o i c d b f,o b c d i f,i f a k e j h,i f a h e j k,ifahejk,True
+387,sort,unseen alphabets,a i c d e f g h b j k l m n o p q r s t u v w x y z,y x w,w x y,b j k n m l o,b j k l m n o,bjklmno,True
+388,sort,seen alphabets,a b c d e f g h i j k l m n o p q r s t u v w x y z,o r q p s t,o p q r s t,w v u,u v w,uvw,True
+389,sort,seen alphabets,a b c d q f g l i j k p m n o e h r s t u v w x y z,s w u v t,s t u v w,l j i,l i j,lij,True
+392,sort,unseen alphabets,a c b v d f g h i j k l m n o p q r s t u e w x y z,p q s r,p q r s,u x w e,u e w x,uewx,True
+394,sort,seen alphabets,a h c d e f g b i y k l m n o p q r s t u j w x v z,w z v x,w x v z,d c h e,h c d e,hcde,True
+395,sort,seen alphabets,l d c b e f a z g r k w n y s o u i q t h v x p m j,p v x h m j,h v x p m j,r k n w,r k w n,rkwn,True
+399,sort,unseen alphabets,q t c d e i p h b j k l m y o a f r s n u v w x g z,q t d c e i p,q t c d e i p,k m l y o,k l m y o,klmyo,True
+401,sort,unseen alphabets,a m c d e f g h i j k l b n o p q r s t u v w x y z,d f e,d e f,o n b p,b n o p,bnop,True
+402,sort,seen alphabets,a b c d g f e h i j k l m n o p q r s t u v w x y z,i h e,e h i,r p q o s,o p q r s,opqrs,True
+407,sort,seen alphabets,a b c d g f e h i j k l m n o p q r s t u v w x y z,m o n,m n o,b c d g f h e,b c d g f e h,bcdgfeh,True
+409,sort,unseen alphabets,r d v i o f g m y b w n h u j p c l e t s q a x k z,n h u p j c,n h u j p c,b y m,m y b,myb,True
+412,sort,unseen alphabets,k n c e y a g h i j d l m f o t q r s b u v w x p z,z p,p z,i m d l j,i j d l m,ijdlm,True
+420,sort,unseen alphabets,a r c d e f g h i j p l m n o b q y s t u v w x k z,c d i f g h e,c d e f g h i,c r d,r c d,rcd,True
+426,sort,seen alphabets,a e c h x l g r q y k t f n d j o i w u v b m p s z,j w i o,j o i w,h c x,c h x,chx,True
+439,sort,seen alphabets,a h c d e f g b i y k l m n o p q r s t u j w x v z,j u t,t u j,i b g y k l,g b i y k l,gbiykl,True
+447,sort,unseen alphabets,k n c e y a g h i j d l m f o t q r s b u v w x p z,j h i g d l,g h i j d l,x v w u p,u v w x p,uvwxp,True
+448,sort,seen alphabets,a b c d e f g h i j k l m n o p q r s t u v w x z y,v x w,v w x,z u v w x t,t u v w x z,tuvwxz,True
+449,sort,unseen alphabets,a i c d e f g h b j k l m n o p q r s t u v w x y z,h b k j,h b j k,k l m n p o q,k l m n o p q,klmnopq,True
+457,sort,unseen alphabets,a b c d e f g h i j k l t n o p q r s m u v w x y z,e c d b f g,b c d e f g,o n p q r s m,n o p q r s m,nopqrsm,True
+459,sort,unseen alphabets,a b m j e r g h q l f d k n o p i c s t u v w x y z,q g h r l f d,r g h q l f d,v w x z y,v w x y z,vwxyz,True
+462,sort,seen alphabets,m r j k g f q n i b h a w d o p v x s l c e y u t z,c e y z t u,c e y u t z,v x l s,v x s l,vxsl,True
+463,sort,seen alphabets,h s r d e f g b i j k l m n o p q z w t c v y x a u,j i k l m n,i j k l m n,d r s,s r d,srd,True
+464,sort,seen alphabets,a b g d e f s h i j w l m n o p q r k t u v c x y z,d g e,g d e,f g d e b s,b g d e f s,bgdefs,True
+469,sort,unseen alphabets,e d r c z m a f i j h y w l o g v p s b u q n x k t,f h j i,f i j h,m a f h j i,m a f i j h,mafijh,True
+470,sort,unseen alphabets,a e q d w f g b i j k m c n o p h r s t u z v x y l,i f g b w,w f g b i,r t s,r s t,rst,True
+473,sort,seen alphabets,a b c d q f g l i j k p m n o e h r s t u v w x y z,k o m n p,k p m n o,s r h,h r s,hrs,True
+474,sort,unseen alphabets,a e q d w f g b i j k m c n o p h r s t u z v x y l,p r h s t,p h r s t,j i b k m c n,b i j k m c n,bijkmcn,True
+477,sort,seen alphabets,a b c d q f g l i j k p m n o e h r s t u v w x y z,w v u,u v w,l j i,l i j,lij,True
+481,sort,seen alphabets,a b c u e v g h d k i l m j r p q o s t f n w x y z,w s t f n o x,o s t f n w x,i k l,k i l,kil,True
+488,sort,unseen alphabets,g b c d e f s h i j y l m n o p q r k t u v w x a z,j l y m,j y l m,k u t,k t u,ktu,True
+489,sort,seen alphabets,a b c d e f g h i j k l m n o p q r s t u v w x z y,u t s,s t u,z u v w x t,t u v w x z,tuvwxz,True
+490,sort,unseen alphabets,a m c d e f g h i j k l b n o p q r s t u v w x y z,d e g f,d e f g,w s t u v r x,r s t u v w x,rstuvwx,True
+495,sort,seen alphabets,a b c u e v g h d k i l m j r p q o s t f n w x y z,t s o f,o s t f,e u v g h d,u e v g h d,uevghd,True
+498,sort,seen alphabets,a b g d e f s h i j w l m n o p q r k t u v c x y z,p k r q,p q r k,s f h,f s h,fsh,True
+500,sort,seen alphabets,a b m d e f g h i j k l c n o p q r s t u v w x y z,g j i h,g h i j,r s t x v w u,r s t u v w x,rstuvwx,True
+502,sort,seen alphabets,x l c v z t q h i a k b f e j o p r g y u d m n w s,w n m,m n w,i q h t a,t q h i a,tqhia,True
+508,sort,unseen alphabets,o b c d i f a h e j k l m n g p q r s t u v w x y z,l k m n g,k l m n g,i f h a e,i f a h e,ifahe,True
+512,sort,seen alphabets,a b c d g f e h i j k l m n o p q r s t u v w x y z,e g f d h,d g f e h,b c d g f h e,b c d g f e h,bcdgfeh,True
+513,sort,unseen alphabets,f b c d e a g h i j k l m n o p q r s t u v w x y z,x w v,v w x,d a e g h,d e a g h,deagh,True
+515,sort,unseen alphabets,x b c d e v g h i n k l m w f p q r s t u z a y j o,r q s t,q r s t,r s a u z t y,r s t u z a y,rstuzay,True
+516,sort,seen alphabets,a b c d e f g h i j k l m n o p q r s t u v w x z y,g f e h i,e f g h i,y z,z y,zy,True
+519,sort,seen alphabets,a b c z j f g h v e k l m n o p q x s t u i y w d r,e k l n m o p,e k l m n o p,x n o p q m s,m n o p q x s,mnopqxs,True
+524,sort,seen alphabets,h s r d e f g b i j k l m n o p q z w t c v y x a u,y v c x a u,c v y x a u,d r s,s r d,srd,True
+527,sort,unseen alphabets,d s p a x f g h m i k e r z j u b q t n c v o w y l,j z r u,r z j u,e u z j r b,e r z j u b,erzjub,True
+530,sort,seen alphabets,a b c z j f g h v e k l m n o p q x s t u i y w d r,s t i u,s t u i,k l m o n p,k l m n o p,klmnop,True
+535,sort,seen alphabets,h s r d e f g b i j k l m n o p q z w t c v y x a u,z q p,p q z,f g b l j k i,f g b i j k l,fgbijkl,True
+536,sort,seen alphabets,a s r d u f g p i j k l m n o h q b c t z e w x y v,j m l k,j k l m,k l q n o h m,k l m n o h q,klmnohq,True
+537,sort,unseen alphabets,a i c d e f g h b j k l m n o p q r s t u v w x y z,c i a,a i c,b j k n m l o,b j k l m n o,bjklmno,True
+543,sort,seen alphabets,a b c u e v g h d k i l m j r p q o s t f n w x y z,y x z,x y z,o t s,o s t,ost,True
+549,sort,seen alphabets,a b u d e f g h i m k l r n o p q c s t j v w x y z,a g u d e f b,a b u d e f g,q r n o p l,l r n o p q,lrnopq,True
+551,sort,unseen alphabets,d s p a x f g h m i k e r z j u b q t n c v o w y l,p s a x,s p a x,n t q c v o,q t n c v o,qtncvo,True
+553,sort,seen alphabets,a s r d u f g p i j k l m n o h q b c t z e w x y v,v y,y v,b q c t z e w,q b c t z e w,qbctzew,True
+556,sort,seen alphabets,a b c d q f g l i j k p m n o e h r s t u v w x y z,m i j k p l,l i j k p m,o n e,n o e,noe,True
+557,sort,unseen alphabets,a c b v d f g h i j k l m n o p q r s t u e w x y z,x z y,x y z,s u t e,s t u e,stue,True
+559,sort,seen alphabets,a b c u e f g h i j k l m n o p q r s t d v w x y z,b u c,b c u,m o n,m n o,mno,True
+560,sort,unseen alphabets,a m c d e f g h i j k l b n o p q r s t u v w x y z,z y x,x y z,d c e,c d e,cde,True
+561,sort,unseen alphabets,o b c d i f a h e j k l m n g p q r s t u v w x y z,u v w x z y,u v w x y z,v u t w x y z,t u v w x y z,tuvwxyz,True
+563,sort,seen alphabets,u n c d a o g h x j b l m k i p q r s t f v w e y z,b m l k,b l m k,r f t s,r s t f,rstf,True
+564,sort,unseen alphabets,a r c d e f g h i j p l m n o b q y s t u v w x k z,w u v t x k,t u v w x k,j i p l,i j p l,ijpl,True
+570,sort,unseen alphabets,a y c d e f g h p b k l m n o i q r s t u v w x j z,y a c d e,a y c d e,a c y,a y c,ayc,True
+571,sort,unseen alphabets,r d v i o f g m y b w n h u j p c l e t s q a x k z,t l e c s,c l e t s,l c p,p c l,pcl,True
+577,sort,unseen alphabets,a c b v d f g h i j k l m n o p q r s t u e w x y z,v b d f g,b v d f g,r s t u x w e,r s t u e w x,rstuewx,True
+578,sort,seen alphabets,a b c u e f g h i j k l m n o p q r s t d v w x y z,t x v w d,t d v w x,l k m n,k l m n,klmn,True
+581,sort,seen alphabets,a e c h x l g r q y k t f n d j o i w u v b m p s z,d n j o,n d j o,t k f n d,k t f n d,ktfnd,True
+589,sort,unseen alphabets,a c b v d f g h i j k l m n o p q r s t u e w x y z,i j m l k n,i j k l m n,v i f g h d,v d f g h i,vdfghi,True
+590,sort,unseen alphabets,k n c e y a g h i j d l m f o t q r s b u v w x p z,m f o q t r s,m f o t q r s,x v w u p,u v w x p,uvwxp,True
+594,sort,seen alphabets,u n c d a o g h x j b l m k i p q r s t f v w e y z,v f w e y z,f v w e y z,u o c d a n,u n c d a o,uncdao,True
+596,sort,unseen alphabets,u q h c p n r v g f k a m w i l j y s t d b o x e z,m y i l j w,m w i l j y,g f a k,g f k a,gfka,True

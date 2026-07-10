@@ -1,0 +1,2 @@
+alphabet,transformation,level_2,n_perm,problem,query_length,study,distribution,A,B,C,D,testlet,generalization_type
+a b c d e f g h i j k l m n o p q r s t u v w x y z,succ,1,1,d e f > d e g,3,a b c > a b d,in,a b c,a b d,d e f,d e g,seen alphabets,0.0

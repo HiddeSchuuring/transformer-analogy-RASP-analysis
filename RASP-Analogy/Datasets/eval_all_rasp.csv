@@ -1,0 +1,601 @@
+alphabet,transformation,level_2,n_perm,problem,query_length,study,distribution,A,B,C,D,testlet,generalization_type
+l d c b e f a z g r k w n y s o u i q t h v x p m j,pred,1189,20,w n y s o u > k n y s o u,6,y s o u i > n s o u i,in,y s o u i,n s o u i,w n y s o u,k n y s o u,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,pred,37725,1,f g h i > e g h i,4,i j k l m n o > h j k l m n o,in,i j k l m n o,h j k l m n o,f g h i,e g h i,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,pred,13483,5,o p q r k t u > n p q r k t u,7,v c x y z > u c x y z,in,v c x y z,u c x y z,o p q r k t u,n p q r k t u,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,pred,7184,10,u f g p > d f g p,4,d u f g p i j > r u f g p i j,in,d u f g p i j,r u f g p i j,u f g p,d f g p,seen alphabets,
+a b c d g f e h i j k l m n o p q r s t u v w x y z,pred,11450,2,h i j k l m > e i j k l m,6,o p q > n p q,in,o p q,n p q,h i j k l m,e i j k l m,seen alphabets,
+a b m d e f g h i j k l c n o p q r s t u v w x y z,pred,27156,2,j k l > i k l,3,v w x y z > u w x y z,in,v w x y z,u w x y z,j k l,i k l,seen alphabets,
+a z c d e f g h i j k l m n o p q r s t u v w x y b,pred,36584,2,f g h i > e g h i,4,v w x y > u w x y,in,v w x y,u w x y,f g h i,e g h i,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,pred,1642,10,b c t z e w x > q c t z e w x,7,s r d u f g > a r d u f g,in,s r d u f g,a r d u f g,b c t z e w x,q c t z e w x,seen alphabets,
+a b m d e f g h i j k l c n o p q r s t u v w x y z,pred,10772,2,e f g h i j > d f g h i j,6,k l c n o p q > j l c n o p q,in,k l c n o p q,j l c n o p q,e f g h i j,d f g h i j,seen alphabets,
+a b c d g f e h i j k l m n o p q r s t u v w x y z,pred,25905,2,y z > x z,2,n o p q r > m o p q r,in,n o p q r,m o p q r,y z,x z,seen alphabets,
+x l c v z t q h i a k b f e j o p r g y u d m n w s,pred,45160,20,r g y > p g y,3,d m n > u m n,in,d m n,u m n,r g y,p g y,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,pred,144,10,d r > w r,2,h v e k l m n > g v e k l m n,in,h v e k l m n,g v e k l m n,d r,w r,seen alphabets,
+l d c b e f a z g r k w n y s o u i q t h v x p m j,pred,31934,20,w n y s o u > k n y s o u,6,u i q t h v > o i q t h v,in,u i q t h v,o i q t h v,w n y s o u,k n y s o u,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,pred,1,1,o p q > n p q,3,l m n > k m n,in,l m n,k m n,o p q,n p q,seen alphabets,0.0
+a b c d q f g l i j k p m n o e h r s t u v w x y z,pred,235,5,b c d q f > a c d q f,5,p m n o > k m n o,in,p m n o,k m n o,b c d q f,a c d q f,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,pred,39922,1,c d e f g > b d e f g,5,p q r > o q r,in,p q r,o q r,c d e f g,b d e f g,seen alphabets,
+a z c d e f g h i j k l m n o p q r s t u v w x y b,pred,33787,2,c d e > z d e,3,q r s t u v w > p r s t u v w,in,q r s t u v w,p r s t u v w,c d e,z d e,seen alphabets,
+a b c u e f g h i j k l m n o p q r s t d v w x y z,pred,12899,2,t d v w x y z > s d v w x y z,7,r s t d v w x > q s t d v w x,in,r s t d v w x,q s t d v w x,t d v w x y z,s d v w x y z,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,pred,1,1,h i j > g i j,3,d e f > c e f,in,d e f,c e f,h i j,g i j,seen alphabets,0.0
+a b u d e f g h i m k l r n o p q c s t j v w x y z,pred,29807,5,y z > x z,2,v w x y > j w x y,in,v w x y,j w x y,y z,x z,seen alphabets,
+q k i d v f r h a l e b x c n w j p s t g z m o y u,pred,2764,20,n w j > c w j,3,l e b x c n w > a e b x c n w,in,l e b x c n w,a e b x c n w,n w j,c w j,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,pred,1,1,f g h > e g h,3,b c d > a c d,in,b c d,a c d,f g h,e g h,seen alphabets,0.0
+a b c d g f e h i j k l m n o p q r s t u v w x y z,pred,4091,2,j k l > i k l,3,r s t u > q s t u,in,r s t u,q s t u,j k l,i k l,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,pred,39160,10,q o s > p o s,3,i l m j r p q > k l m j r p q,in,i l m j r p q,k l m j r p q,q o s,p o s,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,pred,15358,10,b c t > q c t,3,q b c t z e w > h b c t z e w,in,q b c t z e w,h b c t z e w,b c t,q c t,seen alphabets,
+q k i d v f r h a l e b x c n w j p s t g z m o y u,pred,32998,20,d v f r h > i v f r h,5,z m o > g m o,in,z m o,g m o,d v f r h,i v f r h,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,pred,1,1,g h i > f h i,3,c d e > b d e,in,c d e,b d e,g h i,f h i,seen alphabets,0.0
+a b c d x f g i r j k l m n o p q h s t u v w e y z,pred,31948,5,r j k > i j k,3,u v w e y > t v w e y,in,u v w e y,t v w e y,r j k,i j k,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,pred,34208,5,f s h i > e s h i,4,o p q > n p q,in,o p q,n p q,f s h i,e s h i,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,pred,1,1,t u v > s u v,3,p q r > o q r,in,p q r,o q r,t u v,s u v,seen alphabets,0.0
+h s r d e f g b i j k l m n o p q z w t c v y x a u,pred,675,10,l m n o p q z > k m n o p q z,7,v y x > c y x,in,v y x,c y x,l m n o p q z,k m n o p q z,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,pred,1795,5,u v w x > t v w x,4,n o e h > m o e h,in,n o e h,m o e h,u v w x,t v w x,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,pred,4543,10,b c u e v g h > a c u e v g h,7,o s t f n w x > q s t f n w x,in,o s t f n w x,q s t f n w x,b c u e v g h,a c u e v g h,seen alphabets,
+l d c b e f a z g r k w n y s o u i q t h v x p m j,pred,4219,20,k w n y s > r w n y s,5,w n y s o u i > k n y s o u i,in,w n y s o u i,k n y s o u i,k w n y s,r w n y s,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x z y,pred,23196,2,f g h i > e g h i,4,z y > x y,in,z y,x y,f g h i,e g h i,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,pred,240,10,j r p q > m r p q,4,d k i l m j > h k i l m j,in,d k i l m j,h k i l m j,j r p q,m r p q,seen alphabets,
+a h c d e f g b i y k l m n o p q r s t u j w x v z,pred,911,5,h c d e f > a c d e f,5,i y k > b y k,in,i y k,b y k,h c d e f,a c d e f,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,pred,42402,10,u f g p > d f g p,4,l m n o > k m n o,in,l m n o,k m n o,u f g p,d f g p,seen alphabets,
+a b c u e f g h i j k l m n o p q r s t d v w x y z,pred,22941,2,j k l > i k l,3,p q r s t d v > o q r s t d v,in,p q r s t d v,o q r s t d v,j k l,i k l,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,pred,36815,5,s h i j w > f h i j w,5,w l m n o > j l m n o,in,w l m n o,j l m n o,s h i j w,f h i j w,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x z y,pred,38527,2,u v w x > t v w x,4,b c d e f > a c d e f,in,b c d e f,a c d e f,u v w x,t v w x,seen alphabets,
+a e c h x l g r q y k t f n d j o i w u v b m p s z,pred,41254,20,c h x l g r > e h x l g r,6,u v b m > w v b m,in,u v b m,w v b m,c h x l g r,e h x l g r,seen alphabets,
+a h c d e f g b i y k l m n o p q r s t u j w x v z,pred,21768,5,e f g b i y k > d f g b i y k,7,r s t u j w > q s t u j w,in,r s t u j w,q s t u j w,e f g b i y k,d f g b i y k,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,pred,5160,10,x s t u i y > q s t u i y,6,j f g h v e > z f g h v e,in,j f g h v e,z f g h v e,x s t u i y,q s t u i y,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,pred,22071,10,s t u i > x t u i,4,j f g h v > z f g h v,in,j f g h v,z f g h v,s t u i,x t u i,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,pred,37351,5,c d q f > b d q f,4,h r s t u v > e r s t u v,in,h r s t u v,e r s t u v,c d q f,b d q f,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,pred,1,1,u v w > t v w,3,r s t > q s t,in,r s t,q s t,u v w,t v w,seen alphabets,0.0
+a b c u e v g h d k i l m j r p q o s t f n w x y z,pred,17513,10,l m j r p > i m j r p,5,k i l > d i l,in,k i l,d i l,l m j r p,i m j r p,seen alphabets,
+a e c h x l g r q y k t f n d j o i w u v b m p s z,pred,44387,20,i w u v b > o w u v b,5,o i w u v b > j i w u v b,in,o i w u v b,j i w u v b,i w u v b,o w u v b,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x z y,pred,41397,2,e f g h i j > d f g h i j,6,s t u v w > r t u v w,in,s t u v w,r t u v w,e f g h i j,d f g h i j,seen alphabets,
+r d v i o f g m y b w n h u j p c l e t s q a x k z,pred,5724,20,e t s q a x k > l t s q a x k,7,a x k > q x k,in,a x k,q x k,e t s q a x k,l t s q a x k,unseen alphabets,0.0
+e d r c z m a f i j h y w l o g v p s b u q n x k t,pred,3285,20,y w l > h w l,3,w l o g > y l o g,in,w l o g,y l o g,y w l,h w l,unseen alphabets,0.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,pred,7109,5,t u v w x y > s u v w x y,6,u v w > t v w,in,u v w,t v w,t u v w x y,s u v w x y,unseen alphabets,0.0
+d s p a x f g h m i k e r z j u b q t n c v o w y l,pred,6840,20,e r z j > k r z j,4,n c v > t c v,in,n c v,t c v,e r z j,k r z j,unseen alphabets,0.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,pred,4923,5,v w x j > u w x j,4,v w x j z > u w x j z,in,v w x j z,u w x j z,v w x j,u w x j,unseen alphabets,0.0
+a r c d e f g h i j p l m n o b q y s t u v w x k z,pred,9550,5,v w x k z > u w x k z,5,h i j p l m > g i j p l m,in,h i j p l m,g i j p l m,v w x k z,u w x k z,unseen alphabets,0.0
+a f c d e b g h i j k l m n o p q r s t u v w x y z,pred,944,2,t u v w x y > s u v w x y,6,u v w x y z > t v w x y z,in,u v w x y z,t v w x y z,t u v w x y,s u v w x y,unseen alphabets,0.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,pred,9859,20,e t s > l t s,3,e t s q a > l t s q a,in,e t s q a,l t s q a,e t s,l t s,unseen alphabets,0.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,pred,11165,5,w x y z > e x y z,4,f g h > d g h,in,f g h,d g h,w x y z,e x y z,unseen alphabets,0.0
+a b c d e f g h i j k l t n o p q r s m u v w x y z,pred,10341,2,i j k l t n o > h j k l t n o,7,g h i j > f h i j,in,g h i j,f h i j,i j k l t n o,h j k l t n o,unseen alphabets,0.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,pred,6007,10,t u z v x y l > s u z v x y l,7,i j k > b j k,in,i j k,b j k,t u z v x y l,s u z v x y l,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,pred,3909,2,b n o p > l n o p,4,n o p q r s > b o p q r s,in,n o p q r s,b o p q r s,b n o p,l n o p,unseen alphabets,0.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,pred,10023,5,e j k l m n g > h j k l m n g,7,c d i > b d i,in,c d i,b d i,e j k l m n g,h j k l m n g,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,pred,8738,2,b n o > l n o,3,d e f > c e f,in,d e f,c e f,b n o,l n o,unseen alphabets,0.0
+x b c d e v g h i n k l m w f p q r s t u z a y j o,pred,413,10,i n k l m > h n k l m,5,q r s t > p r s t,in,q r s t,p r s t,i n k l m,h n k l m,unseen alphabets,0.0
+a b c d e f g h i j k l t n o p q r s m u v w x y z,pred,1804,2,i j k l t n o > h j k l t n o,7,q r s > p r s,in,q r s,p r s,i j k l t n o,h j k l t n o,unseen alphabets,0.0
+q t c d e i p h b j k l m y o a f r s n u v w x g z,pred,10356,10,l m y o a f r > k m y o a f r,7,v w x g z > u w x g z,in,v w x g z,u w x g z,l m y o a f r,k m y o a f r,unseen alphabets,0.0
+q t c d e i p h b j k l m y o a f r s n u v w x g z,pred,9059,10,e i p h b > d i p h b,5,v w x g z > u w x g z,in,v w x g z,u w x g z,e i p h b,d i p h b,unseen alphabets,0.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,pred,8351,5,s t u e w > r t u e w,5,r s t u e w x > q s t u e w x,in,r s t u e w x,q s t u e w x,s t u e w,r t u e w,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,pred,5188,2,q r s t u v w > p r s t u v w,7,q r s > p r s,in,q r s,p r s,q r s t u v w,p r s t u v w,unseen alphabets,0.0
+f b c d e a g h i j k l m n o p q r s t u v w x y z,pred,195,2,t u v w x y > s u v w x y,6,a g h > e g h,in,a g h,e g h,t u v w x y,s u v w x y,unseen alphabets,0.0
+u q h c p n r v g f k a m w i l j y s t d b o x e z,pred,9619,20,w i l j y s > m i l j y s,6,h c p n > q c p n,in,h c p n,q c p n,w i l j y s,m i l j y s,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,pred,5103,2,t u v w x y > s u v w x y,6,j k l m n > b k l m n,in,j k l m n,b k l m n,t u v w x y,s u v w x y,unseen alphabets,0.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,pred,698,5,v w x j > u w x j,4,c d e f > y d e f,in,c d e f,y d e f,v w x j,u w x j,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,pred,2345,10,n c e y a g h > k c e y a g h,7,e y a g h i j > c y a g h i j,in,e y a g h i j,c y a g h i j,n c e y a g h,k c e y a g h,unseen alphabets,0.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,pred,9725,10,p h r s t u > o h r s t u,6,e q d w f > a q d w f,in,e q d w f,a q d w f,p h r s t u,o h r s t u,unseen alphabets,0.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,pred,4102,5,g h p b > f h p b,4,n o i q > m o i q,in,n o i q,m o i q,g h p b,f h p b,unseen alphabets,0.0
+x r l b g t e s i j k n m w f p a c h u v d o y q z,pred,5236,20,r l b > x l b,3,s i j k n m w > e i j k n m w,in,s i j k n m w,e i j k n m w,r l b,x l b,unseen alphabets,0.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,pred,162,10,b m j e r g h > a m j e r g h,7,p i c s t > o i c s t,in,p i c s t,o i c s t,b m j e r g h,a m j e r g h,unseen alphabets,0.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,pred,101,5,t u v w x y > s u v w x y,6,q r s t > p r s t,in,q r s t,p r s t,t u v w x y,s u v w x y,unseen alphabets,0.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,pred,5405,5,r s t u e > q s t u e,5,p q r s t u > o q r s t u,in,p q r s t u,o q r s t u,r s t u e,q s t u e,unseen alphabets,0.0
+d s p a x f g h m i k e r z j u b q t n c v o w y l,pred,612,20,i k e r > m k e r,4,k e r z > i e r z,in,k e r z,i e r z,i k e r,m k e r,unseen alphabets,0.0
+u q h c p n r v g f k a m w i l j y s t d b o x e z,pred,1111,20,w i l j y s > m i l j y s,6,a m w i l j > k m w i l j,in,a m w i l j,k m w i l j,w i l j y s,m i l j y s,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,pred,2359,2,j k l m > b k l m,4,u v w x y z > t v w x y z,in,u v w x y z,t v w x y z,j k l m,b k l m,unseen alphabets,0.0
+x b c d e v g h i n k l m w f p q r s t u z a y j o,pred,793,10,u z a y > t z a y,4,n k l m w f > i k l m w f,in,n k l m w f,i k l m w f,u z a y,t z a y,unseen alphabets,0.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,pred,3101,10,o p i c s > n p i c s,5,m j e r > b j e r,in,m j e r,b j e r,o p i c s,n p i c s,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,pred,7024,10,a g h i j d l > y g h i j d l,7,b u v w x > s u v w x,in,b u v w x,s u v w x,a g h i j d l,y g h i j d l,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,pred,5833,10,l m f > d m f,3,l m f o t q r > d m f o t q r,in,l m f o t q r,d m f o t q r,l m f,d m f,unseen alphabets,0.0
+a r c d e f g h i j p l m n o b q y s t u v w x k z,pred,248,5,m n o b > l n o b,4,r c d e > a c d e,in,r c d e,a c d e,m n o b,l n o b,unseen alphabets,0.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,pred,5649,10,u z v x y l > t z v x y l,6,j k m c n > i k m c n,in,j k m c n,i k m c n,u z v x y l,t z v x y l,unseen alphabets,0.0
+d s p a x f g h m i k e r z j u b q t n c v o w y l,pred,7835,20,e r z j > k r z j,4,s p a > d p a,in,s p a,d p a,e r z j,k r z j,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,pred,1841,2,b n o p > l n o p,4,k l b n > j l b n,in,k l b n,j l b n,b n o p,l n o p,unseen alphabets,0.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,pred,3453,10,k n o p > d n o p,4,q l f d > h l f d,in,q l f d,h l f d,k n o p,d n o p,unseen alphabets,0.0
+x r l b g t e s i j k n m w f p a c h u v d o y q z,pred,11460,20,w f p a c h u > m f p a c h u,7,f p a c > w p a c,in,f p a c,w p a c,w f p a c h u,m f p a c h u,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,pred,7722,2,j k l m > b k l m,4,j k l m n o > b k l m n o,in,j k l m n o,b k l m n o,j k l m,b k l m,unseen alphabets,0.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,pred,2166,10,u z v x y l > t z v x y l,6,j k m c > i k m c,in,j k m c,i k m c,u z v x y l,t z v x y l,unseen alphabets,0.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,pred,4909,20,w n h u > b n h u,4,h u j p c l e > n u j p c l e,in,h u j p c l e,n u j p c l e,w n h u,b n h u,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,pred,2355,2,n o p q r s > m o p q r s,6,l m n o p q > k m n o p q,in,l m n o p q,k m n o p q,n o p q r s,m o p q r s,unseen alphabets,0.0
+g b c d e f s h i j y l m n o p q r k t u v w x a z,pred,8873,5,v w x a > u w x a,4,q r k t > p r k t,in,q r k t,p r k t,v w x a,u w x a,unseen alphabets,0.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,pred,5751,5,e w x y z > u w x y z,5,p q r s t u e > o q r s t u e,in,p q r s t u e,o q r s t u e,e w x y z,u w x y z,unseen alphabets,0.0
+l d c b e f a z g r k w n y s o u i q t h v x p m j,succ,31801,20,d c b e f a z > d c b e f a g,7,c b e f a z > c b e f a g,in,c b e f a z,c b e f a g,d c b e f a z,d c b e f a g,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,succ,39909,1,j k l m n o > j k l m n p,6,d e f > d e g,in,d e f,d e g,j k l m n o,j k l m n p,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,succ,37296,5,g d e f s > g d e f h,5,o p q r k > o p q r t,in,o p q r k,o p q r t,g d e f s,g d e f h,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,succ,8993,10,u f g p i j k > u f g p i j l,7,j k l m n > j k l m o,in,j k l m n,j k l m o,u f g p i j k,u f g p i j l,seen alphabets,
+a b c d g f e h i j k l m n o p q r s t u v w x y z,succ,13697,2,g f e h > g f e i,4,i j k l m n o > i j k l m n p,in,i j k l m n o,i j k l m n p,g f e h,g f e i,seen alphabets,
+a b m d e f g h i j k l c n o p q r s t u v w x y z,succ,43299,2,m d e > m d f,3,q r s t u > q r s t v,in,q r s t u,q r s t v,m d e,m d f,seen alphabets,
+a z c d e f g h i j k l m n o p q r s t u v w x y b,succ,109,2,l m n o p > l m n o q,5,q r s t u v w > q r s t u v x,in,q r s t u v w,q r s t u v x,l m n o p,l m n o q,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,succ,128,10,n o h q b c > n o h q b t,6,n o h > n o q,in,n o h,n o q,n o h q b c,n o h q b t,seen alphabets,
+a b m d e f g h i j k l c n o p q r s t u v w x y z,succ,36468,2,m d e > m d f,3,a b m d e f > a b m d e g,in,a b m d e f,a b m d e g,m d e,m d f,seen alphabets,
+a b c d g f e h i j k l m n o p q r s t u v w x y z,succ,462,2,i j k l m n > i j k l m o,6,m n o > m n p,in,m n o,m n p,i j k l m n,i j k l m o,seen alphabets,
+x l c v z t q h i a k b f e j o p r g y u d m n w s,succ,4729,20,g y u d > g y u m,4,v z t q > v z t h,in,v z t q,v z t h,g y u d,g y u m,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,succ,9868,10,b c z j f g > b c z j f h,6,c z j f g > c z j f h,in,c z j f g,c z j f h,b c z j f g,b c z j f h,seen alphabets,
+l d c b e f a z g r k w n y s o u i q t h v x p m j,succ,17892,20,w n y s o u i > w n y s o u q,7,u i q t h > u i q t v,in,u i q t h,u i q t v,w n y s o u i,w n y s o u q,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,succ,1,1,o p q > o p r,3,l m n > l m o,in,l m n,l m o,o p q,o p r,seen alphabets,0.0
+a b c d q f g l i j k p m n o e h r s t u v w x y z,succ,18027,5,e h r s t > e h r s u,5,f g l i j k > f g l i j p,in,f g l i j k,f g l i j p,e h r s t,e h r s u,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,succ,18246,1,e f g h i > e f g h j,5,f g h i j k > f g h i j l,in,f g h i j k,f g h i j l,e f g h i,e f g h j,seen alphabets,
+a z c d e f g h i j k l m n o p q r s t u v w x y b,succ,35586,2,h i j k l m n > h i j k l m o,7,l m n > l m o,in,l m n,l m o,h i j k l m n,h i j k l m o,seen alphabets,
+a b c u e f g h i j k l m n o p q r s t d v w x y z,succ,20634,2,h i j k l > h i j k m,5,p q r s t d v > p q r s t d w,in,p q r s t d v,p q r s t d w,h i j k l,h i j k m,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,succ,1,1,d e f > d e g,3,a b c > a b d,in,a b c,a b d,d e f,d e g,seen alphabets,0.0
+a b u d e f g h i m k l r n o p q c s t j v w x y z,succ,2138,5,l r n > l r o,3,t j v w x y > t j v w x z,in,t j v w x y,t j v w x z,l r n,l r o,seen alphabets,
+q k i d v f r h a l e b x c n w j p s t g z m o y u,succ,5683,20,q k i > q k d,3,q k i d v f r > q k i d v f h,in,q k i d v f r,q k i d v f h,q k i,q k d,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,succ,1,1,f g h > f g i,3,b c d > b c e,in,b c d,b c e,f g h,f g i,seen alphabets,0.0
+a b c d g f e h i j k l m n o p q r s t u v w x y z,succ,27333,2,b c d g f e h > b c d g f e i,7,r s t u v w > r s t u v x,in,r s t u v w,r s t u v x,b c d g f e h,b c d g f e i,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,succ,292,10,v g h d k i > v g h d k l,6,s t f n w x y > s t f n w x z,in,s t f n w x y,s t f n w x z,v g h d k i,v g h d k l,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,succ,11099,10,p i j > p i k,3,t z e > t z w,in,t z e,t z w,p i j,p i k,seen alphabets,
+q k i d v f r h a l e b x c n w j p s t g z m o y u,succ,9124,20,w j p > w j s,3,r h a l > r h a e,in,r h a l,r h a e,w j p,w j s,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,succ,1,1,g h i > g h j,3,c d e > c d f,in,c d e,c d f,g h i,g h j,seen alphabets,0.0
+a b c d x f g i r j k l m n o p q h s t u v w e y z,succ,11906,5,x f g i r j > x f g i r k,6,n o p q h s t > n o p q h s u,in,n o p q h s t,n o p q h s u,x f g i r j,x f g i r k,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,succ,35307,5,m n o > m n p,3,h i j > h i w,in,h i j,h i w,m n o,m n p,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,succ,1,1,t u v > t u w,3,p q r > p q s,in,p q r,p q s,t u v,t u w,seen alphabets,0.0
+h s r d e f g b i j k l m n o p q z w t c v y x a u,succ,43742,10,k l m n o > k l m n p,5,k l m n o p q > k l m n o p z,in,k l m n o p q,k l m n o p z,k l m n o,k l m n p,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,succ,22702,5,u v w > u v x,3,o e h r s t u > o e h r s t v,in,o e h r s t u,o e h r s t v,u v w,u v x,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,succ,41253,10,a b c u > a b c e,4,u e v g h > u e v g d,in,u e v g h,u e v g d,a b c u,a b c e,seen alphabets,
+l d c b e f a z g r k w n y s o u i q t h v x p m j,succ,12015,20,k w n y > k w n s,4,u i q t h > u i q t v,in,u i q t h,u i q t v,k w n y,k w n s,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x z y,succ,36032,2,j k l m n o > j k l m n p,6,h i j k l m > h i j k l n,in,h i j k l m,h i j k l n,j k l m n o,j k l m n p,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,succ,7722,10,p q o s t f > p q o s t n,6,s t f > s t n,in,s t f,s t n,p q o s t f,p q o s t n,seen alphabets,
+a h c d e f g b i y k l m n o p q r s t u j w x v z,succ,6769,5,k l m n o > k l m n p,5,l m n o > l m n p,in,l m n o,l m n p,k l m n o,k l m n p,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,succ,18424,10,c t z e w > c t z e x,5,m n o > m n h,in,m n o,m n h,c t z e w,c t z e x,seen alphabets,
+a b c u e f g h i j k l m n o p q r s t d v w x y z,succ,7901,2,p q r s t > p q r s d,5,c u e f g h i > c u e f g h j,in,c u e f g h i,c u e f g h j,p q r s t,p q r s d,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,succ,30223,5,g d e f > g d e s,4,a b g d > a b g e,in,a b g d,a b g e,g d e f,g d e s,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x z y,succ,16287,2,v w x > v w z,3,j k l m n > j k l m o,in,j k l m n,j k l m o,v w x,v w z,seen alphabets,
+a e c h x l g r q y k t f n d j o i w u v b m p s z,succ,34312,20,c h x > c h l,3,r q y > r q k,in,r q y,r q k,c h x,c h l,seen alphabets,
+a h c d e f g b i y k l m n o p q r s t u j w x v z,succ,34118,5,g b i y > g b i k,4,q r s > q r t,in,q r s,q r t,g b i y,g b i k,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,succ,384,10,s t u i > s t u y,4,l m n o p q > l m n o p x,in,l m n o p q,l m n o p x,s t u i,s t u y,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,succ,22194,10,j f g h > j f g v,4,t u i y > t u i w,in,t u i y,t u i w,j f g h,j f g v,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,succ,38185,5,a b c d q f g > a b c d q f l,7,k p m n o e h > k p m n o e r,in,k p m n o e h,k p m n o e r,a b c d q f g,a b c d q f l,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,succ,1,1,u v w > u v x,3,r s t > r s u,in,r s t,r s u,u v w,u v x,seen alphabets,0.0
+a b c u e v g h d k i l m j r p q o s t f n w x y z,succ,4415,10,n w x y > n w x z,4,j r p q o > j r p q s,in,j r p q o,j r p q s,n w x y,n w x z,seen alphabets,
+a e c h x l g r q y k t f n d j o i w u v b m p s z,succ,22670,20,d j o i > d j o w,4,x l g > x l r,in,x l g,x l r,d j o i,d j o w,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x z y,succ,35081,2,v w x > v w z,3,d e f g h i > d e f g h j,in,d e f g h i,d e f g h j,v w x,v w z,seen alphabets,
+g b c d e f s h i j y l m n o p q r k t u v w x a z,succ,4287,5,e f s h i j y > e f s h i j l,7,g b c d e f > g b c d e s,in,g b c d e f,g b c d e s,e f s h i j y,e f s h i j l,unseen alphabets,0.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,succ,4702,5,g h p b > g h p k,4,a y c d e f > a y c d e g,in,a y c d e f,a y c d e g,g h p b,g h p k,unseen alphabets,0.0
+x r l b g t e s i j k n m w f p a c h u v d o y q z,succ,9820,20,n m w f > n m w p,4,x r l b g t e > x r l b g t s,in,x r l b g t e,x r l b g t s,n m w f,n m w p,unseen alphabets,0.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,succ,280,10,s t u z v x > s t u z v y,6,z v x > z v y,in,z v x,z v y,s t u z v x,s t u z v y,unseen alphabets,0.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,succ,10617,20,y b w n h > y b w n u,5,c l e t s > c l e t q,in,c l e t s,c l e t q,y b w n h,y b w n u,unseen alphabets,0.0
+u q h c p n r v g f k a m w i l j y s t d b o x e z,succ,38,20,j y s t d b > j y s t d o,6,n r v > n r g,in,n r v,n r g,j y s t d b,j y s t d o,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,succ,70,10,n c e y a g > n c e y a h,6,h i j d l m > h i j d l f,in,h i j d l m,h i j d l f,n c e y a g,n c e y a h,unseen alphabets,0.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,succ,3132,5,g h p b > g h p k,4,g h p b k > g h p b l,in,g h p b k,g h p b l,g h p b,g h p k,unseen alphabets,0.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,succ,2119,5,c b v d > c b v f,4,l m n > l m o,in,l m n,l m o,c b v d,c b v f,unseen alphabets,0.0
+a b c d e f g h i j k l t n o p q r s m u v w x y z,succ,133,2,g h i j k l t > g h i j k l n,7,t n o p q r s > t n o p q r m,in,t n o p q r s,t n o p q r m,g h i j k l t,g h i j k l n,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,succ,8439,2,o p q r s t u > o p q r s t v,7,d e f > d e g,in,d e f,d e g,o p q r s t u,o p q r s t v,unseen alphabets,0.0
+q t c d e i p h b j k l m y o a f r s n u v w x g z,succ,1831,10,m y o a f > m y o a r,5,y o a f r s n > y o a f r s u,in,y o a f r s n,y o a f r s u,m y o a f,m y o a r,unseen alphabets,0.0
+d s p a x f g h m i k e r z j u b q t n c v o w y l,succ,4995,20,g h m i k e r > g h m i k e z,7,h m i k > h m i e,in,h m i k,h m i e,g h m i k e r,g h m i k e z,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,succ,638,2,u v w x y > u v w x z,5,b j k l > b j k m,in,b j k l,b j k m,u v w x y,u v w x z,unseen alphabets,0.0
+d s p a x f g h m i k e r z j u b q t n c v o w y l,succ,10660,20,b q t n > b q t c,4,h m i k e r z > h m i k e r j,in,h m i k e r z,h m i k e r j,b q t n,b q t c,unseen alphabets,0.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,succ,500,10,m j e r g h > m j e r g q,6,g h q > g h l,in,g h q,g h l,m j e r g h,m j e r g q,unseen alphabets,0.0
+a f c d e b g h i j k l m n o p q r s t u v w x y z,succ,11128,2,a f c d > a f c e,4,f c d e b g > f c d e b h,in,f c d e b g,f c d e b h,a f c d,a f c e,unseen alphabets,0.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,succ,1571,5,f g h i j k l > f g h i j k m,7,a c b v d f > a c b v d g,in,a c b v d f,a c b v d g,f g h i j k l,f g h i j k m,unseen alphabets,0.0
+x b c d e v g h i n k l m w f p q r s t u z a y j o,succ,7980,10,c d e v g h > c d e v g i,6,i n k l m w f > i n k l m w p,in,i n k l m w f,i n k l m w p,c d e v g h,c d e v g i,unseen alphabets,0.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,succ,4087,5,u v w x y > u v w x z,5,o b c > o b d,in,o b c,o b d,u v w x y,u v w x z,unseen alphabets,0.0
+e d r c z m a f i j h y w l o g v p s b u q n x k t,succ,6233,20,w l o g v p s > w l o g v p b,7,l o g v p s > l o g v p b,in,l o g v p s,l o g v p b,w l o g v p s,w l o g v p b,unseen alphabets,0.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,succ,7882,5,a h e j k > a h e j l,5,h e j k l m n > h e j k l m g,in,h e j k l m n,h e j k l m g,a h e j k,a h e j l,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,succ,4254,10,e y a g h i > e y a g h j,6,b u v > b u w,in,b u v,b u w,e y a g h i,e y a g h j,unseen alphabets,0.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,succ,5791,10,p h r s t u z > p h r s t u v,7,g b i j k m > g b i j k c,in,g b i j k m,g b i j k c,p h r s t u z,p h r s t u v,unseen alphabets,0.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,succ,7338,5,f g h p b k > f g h p b l,6,m n o i q r > m n o i q s,in,m n o i q r,m n o i q s,f g h p b k,f g h p b l,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,succ,4650,2,o p q r s t > o p q r s u,6,g h i j k > g h i j l,in,g h i j k,g h i j l,o p q r s t,o p q r s u,unseen alphabets,0.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,succ,359,5,f g h i j k l > f g h i j k m,7,j k l m n o p > j k l m n o q,in,j k l m n o p,j k l m n o q,f g h i j k l,f g h i j k m,unseen alphabets,0.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,succ,109,20,g m y > g m b,3,d v i o f > d v i o g,in,d v i o f,d v i o g,g m y,g m b,unseen alphabets,0.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,succ,5962,5,h i j k l m > h i j k l n,6,k l m n o p q > k l m n o p r,in,k l m n o p q,k l m n o p r,h i j k l m,h i j k l n,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,succ,8319,10,n c e y a g h > n c e y a g i,7,j d l m f o > j d l m f t,in,j d l m f o,j d l m f t,n c e y a g h,n c e y a g i,unseen alphabets,0.0
+x r l b g t e s i j k n m w f p a c h u v d o y q z,succ,68,20,c h u v d > c h u v o,5,j k n m w f p > j k n m w f a,in,j k n m w f p,j k n m w f a,c h u v d,c h u v o,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,succ,9605,2,h i j k l b n > h i j k l b o,7,a m c d e f > a m c d e g,in,a m c d e f,a m c d e g,h i j k l b n,h i j k l b o,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,succ,8162,2,h b j k l m > h b j k l n,6,v w x > v w y,in,v w x,v w y,h b j k l m,h b j k l n,unseen alphabets,0.0
+x b c d e v g h i n k l m w f p q r s t u z a y j o,succ,859,10,c d e v g h > c d e v g i,6,l m w f > l m w p,in,l m w f,l m w p,c d e v g h,c d e v g i,unseen alphabets,0.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,succ,9188,10,a b m j > a b m e,4,e r g h q l > e r g h q f,in,e r g h q l,e r g h q f,a b m j,a b m e,unseen alphabets,0.0
+d s p a x f g h m i k e r z j u b q t n c v o w y l,succ,11061,20,i k e r z j > i k e r z u,6,c v o > c v w,in,c v o,c v w,i k e r z j,i k e r z u,unseen alphabets,0.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,succ,10831,5,e j k l > e j k m,4,u v w > u v x,in,u v w,u v x,e j k l,e j k m,unseen alphabets,0.0
+a r c d e f g h i j p l m n o b q y s t u v w x k z,succ,9369,5,a r c d e > a r c d f,5,i j p > i j l,in,i j p,i j l,a r c d e,a r c d f,unseen alphabets,0.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,succ,2131,10,o p h > o p r,3,e q d > e q w,in,e q d,e q w,o p h,o p r,unseen alphabets,0.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,succ,8689,5,d i f a h > d i f a e,5,q r s t u > q r s t v,in,q r s t u,q r s t v,d i f a h,d i f a e,unseen alphabets,0.0
+a r c d e f g h i j p l m n o b q y s t u v w x k z,succ,135,5,q y s > q y t,3,a r c d e > a r c d f,in,a r c d e,a r c d f,q y s,q y t,unseen alphabets,0.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,succ,730,10,a b m j > a b m e,4,j e r g > j e r h,in,j e r g,j e r h,a b m j,a b m e,unseen alphabets,0.0
+f b c d e a g h i j k l m n o p q r s t u v w x y z,succ,1046,2,h i j k l m > h i j k l n,6,f b c d e > f b c d a,in,f b c d e,f b c d a,h i j k l m,h i j k l n,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,succ,4332,2,a i c d e f > a i c d e g,6,s t u v w > s t u v x,in,s t u v w,s t u v x,a i c d e f,a i c d e g,unseen alphabets,0.0
+a f c d e b g h i j k l m n o p q r s t u v w x y z,succ,4258,2,f c d > f c e,3,o p q r s t > o p q r s u,in,o p q r s t,o p q r s u,f c d,f c e,unseen alphabets,0.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,succ,9179,20,i o f g m y b > i o f g m y w,7,l e t s q a > l e t s q x,in,l e t s q a,l e t s q x,i o f g m y b,i o f g m y w,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,succ,4454,2,h b j k > h b j l,4,h b j k l > h b j k m,in,h b j k l,h b j k m,h b j k,h b j l,unseen alphabets,0.0
+e d r c z m a f i j h y w l o g v p s b u q n x k t,succ,1462,20,l o g v p s b > l o g v p s u,7,l o g v p s > l o g v p b,in,l o g v p s,l o g v p b,l o g v p s b,l o g v p s u,unseen alphabets,0.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,succ,4267,5,b v d f g > b v d f h,5,f g h > f g i,in,f g h,f g i,b v d f g,b v d f h,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,succ,7235,2,f g h b > f g h j,4,b j k l > b j k m,in,b j k l,b j k m,f g h b,f g h j,unseen alphabets,0.0
+l d c b e f a z g r k w n y s o u i q t h v x p m j,shift,4146,20,w n y s o > s o u i q,5,t h v > x p m,out-of,t h v,x p m,w n y s o,s o u i q,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,shift,18336,1,l m n o p q > p q r s t u,6,d e f g > h i j k,out-of,d e f g,h i j k,l m n o p q,p q r s t u,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,shift,17535,5,d e f s h > w l m n o,5,h i j w l m n > o p q r k t u,out-of,h i j w l m n,o p q r k t u,d e f s h,w l m n o,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,shift,11901,10,n o h q > q b c t,4,u f g > p i j,out-of,u f g,p i j,n o h q,q b c t,seen alphabets,
+a b c d g f e h i j k l m n o p q r s t u v w x y z,shift,252,2,e h i > j k l,3,u v w > x y z,out-of,u v w,x y z,e h i,j k l,seen alphabets,
+a b m d e f g h i j k l c n o p q r s t u v w x y z,shift,38552,2,j k l c > n o p q,4,e f g h > i j k l,out-of,e f g h,i j k l,j k l c,n o p q,seen alphabets,
+a z c d e f g h i j k l m n o p q r s t u v w x y b,shift,164,2,i j k l > m n o p,4,s t u v > w x y b,out-of,s t u v,w x y b,i j k l,m n o p,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,shift,8,10,r d u f g p i > g p i j k l m,7,i j k l > m n o h,out-of,i j k l,m n o h,r d u f g p i,g p i j k l m,seen alphabets,
+a b m d e f g h i j k l c n o p q r s t u v w x y z,shift,5404,2,j k l c n o p > q r s t u v w,7,b m d e f g h > i j k l c n o,out-of,b m d e f g h,i j k l c n o,j k l c n o p,q r s t u v w,seen alphabets,
+a b c d g f e h i j k l m n o p q r s t u v w x y z,shift,3374,2,c d g f > e h i j,4,b c d g > f e h i,out-of,b c d g,f e h i,c d g f,e h i j,seen alphabets,
+x l c v z t q h i a k b f e j o p r g y u d m n w s,shift,24636,20,b f e j o > r g y u d,5,h i a k b f > e j o p r g,out-of,h i a k b f,e j o p r g,b f e j o,r g y u d,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,shift,27824,10,h v e k l > k l m n o,5,o p q > x s t,out-of,o p q,x s t,h v e k l,k l m n o,seen alphabets,
+l d c b e f a z g r k w n y s o u i q t h v x p m j,shift,15466,20,s o u i q > v x p m j,5,e f a z g r k > w n y s o u i,out-of,e f a z g r k,w n y s o u i,s o u i q,v x p m j,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,shift,1,1,t u v > o p q,3,y z a > t u v,in,y z a,t u v,t u v,o p q,seen alphabets,0.0
+a b c d q f g l i j k p m n o e h r s t u v w x y z,shift,45441,5,j k p m n o > o e h r s t,6,j k p m n > o e h r s,out-of,j k p m n,o e h r s,j k p m n o,o e h r s t,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,shift,75,1,i j k l > l m n o,4,j k l > m n o,out-of,j k l,m n o,i j k l,l m n o,seen alphabets,
+a z c d e f g h i j k l m n o p q r s t u v w x y b,shift,21038,2,z c d e f > f g h i j,5,j k l m > n o p q,out-of,j k l m,n o p q,z c d e f,f g h i j,seen alphabets,
+a b c u e f g h i j k l m n o p q r s t d v w x y z,shift,7004,2,i j k l > n o p q,4,n o p q r > s t d v w,out-of,n o p q r,s t d v w,i j k l,n o p q,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,shift,1,1,h i j > i j k,3,a b c > b c d,in,a b c,b c d,h i j,i j k,seen alphabets,0.0
+a b u d e f g h i m k l r n o p q c s t j v w x y z,shift,13462,5,g h i m k > k l r n o,5,b u d e > f g h i,out-of,b u d e,f g h i,g h i m k,k l r n o,seen alphabets,
+q k i d v f r h a l e b x c n w j p s t g z m o y u,shift,10851,20,b x c > s t g,3,d v f r h a l > e b x c n w j,out-of,d v f r h a l,e b x c n w j,b x c,s t g,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,shift,1,1,q r s > m n o,3,u v w > q r s,in,u v w,q r s,q r s,m n o,seen alphabets,0.0
+a b c d g f e h i j k l m n o p q r s t u v w x y z,shift,19454,2,l m n o p q > q r s t u v,6,b c d g f > e h i j k,out-of,b c d g f,e h i j k,l m n o p q,q r s t u v,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,shift,5379,10,j r p q > o s t f,4,s t f n > w x y z,out-of,s t f n,w x y z,j r p q,o s t f,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,shift,12754,10,m n o h q > b c t z e,5,a s r d u > f g p i j,out-of,a s r d u,f g p i j,m n o h q,b c t z e,seen alphabets,
+q k i d v f r h a l e b x c n w j p s t g z m o y u,shift,21607,20,b x c > w j p,3,d v f r > h a l e,out-of,d v f r,h a l e,b x c,w j p,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,shift,1,1,p q r > u v w,3,f g h > k l m,in,f g h,k l m,p q r,u v w,seen alphabets,0.0
+a b c d x f g i r j k l m n o p q h s t u v w e y z,shift,36619,5,r j k l > m n o p,4,s t u v > w e y z,out-of,s t u v,w e y z,r j k l,m n o p,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,shift,24266,5,d e f s h > h i j w l,5,m n o p > q r k t,out-of,m n o p,q r k t,d e f s h,h i j w l,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,shift,1,1,m n o > q r s,3,c d e > g h i,in,c d e,g h i,m n o,q r s,seen alphabets,0.0
+h s r d e f g b i j k l m n o p q z w t c v y x a u,shift,35455,10,i j k l > m n o p,4,p q z w > t c v y,out-of,p q z w,t c v y,i j k l,m n o p,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,shift,42359,5,a b c d q f g > q f g l i j k,7,n o e h > r s t u,out-of,n o e h,r s t u,a b c d q f g,q f g l i j k,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,shift,25099,10,v g h d k i > k i l m j r,6,l m j r > p q o s,out-of,l m j r,p q o s,v g h d k i,k i l m j r,seen alphabets,
+l d c b e f a z g r k w n y s o u i q t h v x p m j,shift,10261,20,s o u > h v x,3,c b e f a z > g r k w n y,out-of,c b e f a z,g r k w n y,s o u,h v x,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x z y,shift,1844,2,m n o p q r s > q r s t u v w,7,k l m n > o p q r,out-of,k l m n,o p q r,m n o p q r s,q r s t u v w,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,shift,14029,10,h d k i l > i l m j r,5,f n w > x y z,out-of,f n w,x y z,h d k i l,i l m j r,seen alphabets,
+a h c d e f g b i y k l m n o p q r s t u j w x v z,shift,23026,5,n o p q r s > r s t u j w,6,i y k l > m n o p,out-of,i y k l,m n o p,n o p q r s,r s t u j w,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,shift,18625,10,g p i j > m n o h,4,f g p i j k > l m n o h q,out-of,f g p i j k,l m n o h q,g p i j,m n o h,seen alphabets,
+a b c u e f g h i j k l m n o p q r s t d v w x y z,shift,18106,2,c u e f g > g h i j k,5,p q r s > t d v w,out-of,p q r s,t d v w,c u e f g,g h i j k,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,shift,158,5,d e f s h > j w l m n,5,o p q r k t > u v c x y z,out-of,o p q r k t,u v c x y z,d e f s h,j w l m n,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x z y,shift,15388,2,m n o p q r s > s t u v w x z,7,l m n o p q > r s t u v w,out-of,l m n o p q,r s t u v w,m n o p q r s,s t u v w x z,seen alphabets,
+a e c h x l g r q y k t f n d j o i w u v b m p s z,shift,2850,20,t f n d j > o i w u v,5,n d j o i > w u v b m,out-of,n d j o i,w u v b m,t f n d j,o i w u v,seen alphabets,
+a h c d e f g b i y k l m n o p q r s t u j w x v z,shift,14677,5,e f g b > i y k l,4,d e f g > b i y k,out-of,d e f g,b i y k,e f g b,i y k l,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,shift,20637,10,o p q > s t u,3,l m n o > p q x s,out-of,l m n o,p q x s,o p q,s t u,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,shift,15070,10,z j f g > v e k l,4,v e k l m > n o p q x,out-of,v e k l m,n o p q x,z j f g,v e k l,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,shift,27284,5,j k p m n o > e h r s t u,6,g l i j k p > m n o e h r,out-of,g l i j k p,m n o e h r,j k p m n o,e h r s t u,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,shift,1,1,h i j > f g h,3,j k l > h i j,in,j k l,h i j,h i j,f g h,seen alphabets,0.0
+a b c u e v g h d k i l m j r p q o s t f n w x y z,shift,17818,10,g h d > k i l,3,o s t > f n w,out-of,o s t,f n w,g h d,k i l,seen alphabets,
+a e c h x l g r q y k t f n d j o i w u v b m p s z,shift,35788,20,l g r > k t f,3,c h x l g > r q y k t,out-of,c h x l g,r q y k t,l g r,k t f,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x z y,shift,17545,2,a b c d e f > d e f g h i,6,h i j > k l m,out-of,h i j,k l m,a b c d e f,d e f g h i,seen alphabets,
+r d v i o f g m y b w n h u j p c l e t s q a x k z,shift,9133,20,y b w > u j p,3,n h u j p > c l e t s,out-of,n h u j p,c l e t s,y b w,u j p,unseen alphabets,3.0
+e d r c z m a f i j h y w l o g v p s b u q n x k t,shift,1491,20,o g v p s b > p s b u q n,6,j h y > w l o,out-of,j h y,w l o,o g v p s b,p s b u q n,unseen alphabets,3.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,shift,209,5,p q r s t > s t u v w,5,t u v > w x y,out-of,t u v,w x y,p q r s t,s t u v w,unseen alphabets,3.0
+d s p a x f g h m i k e r z j u b q t n c v o w y l,shift,342,20,j u b > t n c,3,x f g h > m i k e,out-of,x f g h,m i k e,j u b,t n c,unseen alphabets,3.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,shift,2778,5,l m n o i q r > o i q r s t u,7,r s t > u v w,out-of,r s t,u v w,l m n o i q r,o i q r s t u,unseen alphabets,3.0
+a r c d e f g h i j p l m n o b q y s t u v w x k z,shift,6527,5,j p l m n o b > b q y s t u v,7,m n o b q y > s t u v w x,out-of,m n o b q y,s t u v w x,j p l m n o b,b q y s t u v,unseen alphabets,3.0
+a f c d e b g h i j k l m n o p q r s t u v w x y z,shift,75,2,l m n o p q > o p q r s t,6,q r s > t u v,out-of,q r s,t u v,l m n o p q,o p q r s t,unseen alphabets,3.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,shift,2841,20,m y b w n h u > n h u j p c l,7,v i o f > g m y b,out-of,v i o f,g m y b,m y b w n h u,n h u j p c l,unseen alphabets,3.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,shift,11130,5,n o p q r s > q r s t u e,6,g h i > j k l,out-of,g h i,j k l,n o p q r s,q r s t u e,unseen alphabets,3.0
+a b c d e f g h i j k l t n o p q r s m u v w x y z,shift,5091,2,s m u v > w x y z,4,d e f g > h i j k,out-of,d e f g,h i j k,s m u v,w x y z,unseen alphabets,3.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,shift,10244,10,f g b i j k m > j k m c n o p,7,n o p h > r s t u,out-of,n o p h,r s t u,f g b i j k m,j k m c n o p,unseen alphabets,3.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,shift,3282,2,d e f g > g h i j,4,p q r > s t u,out-of,p q r,s t u,d e f g,g h i j,unseen alphabets,3.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,shift,1209,5,k l m > r s t,3,b c d i f a h > e j k l m n g,out-of,b c d i f a h,e j k l m n g,k l m,r s t,unseen alphabets,3.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,shift,6341,2,p q r s t > t u v w x,5,r s t u > v w x y,out-of,r s t u,v w x y,p q r s t,t u v w x,unseen alphabets,3.0
+x b c d e v g h i n k l m w f p q r s t u z a y j o,shift,10912,10,n k l m w f p > w f p q r s t,7,r s t u > z a y j,out-of,r s t u,z a y j,n k l m w f p,w f p q r s t,unseen alphabets,3.0
+a b c d e f g h i j k l t n o p q r s m u v w x y z,shift,10892,2,a b c d e > f g h i j,5,g h i j k > l t n o p,out-of,g h i j k,l t n o p,a b c d e,f g h i j,unseen alphabets,3.0
+q t c d e i p h b j k l m y o a f r s n u v w x g z,shift,2337,10,o a f r s > r s n u v,5,y o a > f r s,out-of,y o a,f r s,o a f r s,r s n u v,unseen alphabets,3.0
+q t c d e i p h b j k l m y o a f r s n u v w x g z,shift,6830,10,i p h > l m y,3,p h b j k l > m y o a f r,out-of,p h b j k l,m y o a f r,i p h,l m y,unseen alphabets,3.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,shift,6543,5,q r s t > e w x y,4,m n o p q > r s t u e,out-of,m n o p q,r s t u e,q r s t,e w x y,unseen alphabets,3.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,shift,5949,2,l b n o p q > q r s t u v,6,o p q r s > t u v w x,out-of,o p q r s,t u v w x,l b n o p q,q r s t u v,unseen alphabets,3.0
+f b c d e a g h i j k l m n o p q r s t u v w x y z,shift,10238,2,l m n o p > p q r s t,5,d e a g > h i j k,out-of,d e a g,h i j k,l m n o p,p q r s t,unseen alphabets,3.0
+u q h c p n r v g f k a m w i l j y s t d b o x e z,shift,478,20,w i l j > t d b o,4,g f k a m w > i l j y s t,out-of,g f k a m w,i l j y s t,w i l j,t d b o,unseen alphabets,3.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,shift,9340,2,g h b j k l > n o p q r s,6,k l m n o p q > r s t u v w x,out-of,k l m n o p q,r s t u v w x,g h b j k l,n o p q r s,unseen alphabets,3.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,shift,1131,5,c d e f g h p > g h p b k l m,7,k l m n > o i q r,out-of,k l m n,o i q r,c d e f g h p,g h p b k l m,unseen alphabets,3.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,shift,430,10,l m f o t > o t q r s,5,i j d > l m f,out-of,i j d,l m f,l m f o t,o t q r s,unseen alphabets,3.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,shift,6771,10,b i j k > n o p h,4,o p h r s t > u z v x y l,out-of,o p h r s t,u z v x y l,b i j k,n o p h,unseen alphabets,3.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,shift,9533,5,p b k l m n o > o i q r s t u,7,g h p b k l > m n o i q r,out-of,g h p b k l,m n o i q r,p b k l m n o,o i q r s t u,unseen alphabets,3.0
+x r l b g t e s i j k n m w f p a c h u v d o y q z,shift,11069,20,g t e s i j k > s i j k n m w,7,a c h > u v d,out-of,a c h,u v d,g t e s i j k,s i j k n m w,unseen alphabets,3.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,shift,7213,10,d k n > i c s,3,f d k n o > p i c s t,out-of,f d k n o,p i c s t,d k n,i c s,unseen alphabets,3.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,shift,6697,5,l m n g p > g p q r s,5,c d i > f a h,out-of,c d i,f a h,l m n g p,g p q r s,unseen alphabets,3.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,shift,8098,5,l m n > q r s,3,g h i j k > l m n o p,out-of,g h i j k,l m n o p,l m n,q r s,unseen alphabets,3.0
+d s p a x f g h m i k e r z j u b q t n c v o w y l,shift,4848,20,g h m i > k e r z,4,e r z j > u b q t,out-of,e r z j,u b q t,g h m i,k e r z,unseen alphabets,3.0
+u q h c p n r v g f k a m w i l j y s t d b o x e z,shift,83,20,q h c p n r v > p n r v g f k,7,n r v > g f k,out-of,n r v,g f k,q h c p n r v,p n r v g f k,unseen alphabets,3.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,shift,10072,2,c d e f > b j k l,4,m n o p q r > s t u v w x,out-of,m n o p q r,s t u v w x,c d e f,b j k l,unseen alphabets,3.0
+x b c d e v g h i n k l m w f p q r s t u z a y j o,shift,9290,10,r s t > u z a,3,x b c > d e v,out-of,x b c,d e v,r s t,u z a,unseen alphabets,3.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,shift,10535,10,a b m j e > g h q l f,5,r g h q l f > d k n o p i,out-of,r g h q l f,d k n o p i,a b m j e,g h q l f,unseen alphabets,3.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,shift,4669,10,u v w > p z |,3,h i j d > l m f o,out-of,h i j d,l m f o,u v w,p z |,unseen alphabets,3.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,shift,2908,10,g h i j d l > l m f o t q,6,q r s b u > v w x p z,out-of,q r s b u,v w x p z,g h i j d l,l m f o t q,unseen alphabets,3.0
+a r c d e f g h i j p l m n o b q y s t u v w x k z,shift,378,5,h i j p l m n > o b q y s t u,7,p l m n o b q > y s t u v w x,out-of,p l m n o b q,y s t u v w x,h i j p l m n,o b q y s t u,unseen alphabets,3.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,shift,10221,10,p h r > t u z,3,f g b i > j k m c,out-of,f g b i,j k m c,p h r,t u z,unseen alphabets,3.0
+d s p a x f g h m i k e r z j u b q t n c v o w y l,shift,8653,20,r z j u b > t n c v o,5,s p a x f g > h m i k e r,out-of,s p a x f g,h m i k e r,r z j u b,t n c v o,unseen alphabets,3.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,shift,4466,2,o p q r s > u v w x y,5,k l b n o p > q r s t u v,out-of,k l b n o p,q r s t u v,o p q r s,u v w x y,unseen alphabets,3.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,shift,550,10,h q l > o p i,3,m j e r g h q > l f d k n o p,out-of,m j e r g h q,l f d k n o p,h q l,o p i,unseen alphabets,3.0
+x r l b g t e s i j k n m w f p a c h u v d o y q z,shift,9991,20,h u v d > q z | i,4,i j k n m w > f p a c h u,out-of,i j k n m w,f p a c h u,h u v d,q z | i,unseen alphabets,3.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,shift,6742,2,k l m n o p q > n o p q r s t,7,g h b > j k l,out-of,g h b,j k l,k l m n o p q,n o p q r s t,unseen alphabets,3.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,shift,3941,10,f g b i j k m > k m c n o p h,7,a e q d w > f g b i j,out-of,a e q d w,f g b i j,f g b i j k m,k m c n o p h,unseen alphabets,3.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,shift,4605,20,y b w > j p c,3,n h u j p c > l e t s q a,out-of,n h u j p c,l e t s q a,y b w,j p c,unseen alphabets,3.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,shift,6761,2,l m n > q r s,3,m n o p q > r s t u v,out-of,m n o p q,r s t u v,l m n,q r s,unseen alphabets,3.0
+g b c d e f s h i j y l m n o p q r k t u v w x a z,shift,5037,5,h i j > l m n,3,j y l m > n o p q,out-of,j y l m,n o p q,h i j,l m n,unseen alphabets,3.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,shift,9610,5,l m n o p > r s t u e,5,b v d f g h > i j k l m n,out-of,b v d f g h,i j k l m n,l m n o p,r s t u e,unseen alphabets,3.0
+a b u d e f g h i m k l r n o p q c s t j v w x y z,fix_alphabetic_seq,3778,5,k l r n i p q > k l r n o p q,7,g t i m k l > g h i m k l,in,g t i m k l,g h i m k l,k l r n i p q,k l r n o p q,seen alphabets,
+q t c d e i p h b j k l m y o a f r s n u v w x g z,fix_alphabetic_seq,4425,10,h b j k c m > h b j k l m,6,x s n u v > r s n u v,in,x s n u v,r s n u v,h b j k c m,h b j k l m,unseen alphabets,0.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,reverse,6154,5,v w x > x w v,3,b c d i f a > a f i d c b,out-of,b c d i f a,a f i d c b,v w x,x w v,unseen alphabets,3.0
+a b c d e f g h i j k l m n o p q r s t u v w x y z,sort,4300,1,w r s t u v q > q r s t u v w,7,s t u x w v y > s t u v w x y,in,s t u x w v y,s t u v w x y,w r s t u v q,q r s t u v w,seen alphabets,
+h s r d e f g b i j k l m n o p q z w t c v y x a u,fix_alphabetic_seq,43996,10,m k o p q z w > m n o p q z w,7,y b i > g b i,in,y b i,g b i,m k o p q z w,m n o p q z w,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,fix_alphabetic_seq,21439,5,h r m > h r s,3,p r s t u > h r s t u,in,p r s t u,h r s t u,h r m,h r s,seen alphabets,
+r d v i o f g m y b w n h u j p c l e t s q a x k z,reverse,2118,20,b w n h u > u h n w b,5,h u j p > p j u h,out-of,h u j p,p j u h,b w n h u,u h n w b,unseen alphabets,3.0
+a b c d e f g h i j k l m n o p q r s t u v w x y z,reverse,39462,1,l m n o p > p o n m l,5,e f g h i > i h g f e,out-of,e f g h i,i h g f e,l m n o p,p o n m l,seen alphabets,
+q k i d v f r h a l e b x c n w j p s t g z m o y u,sort,15932,20,q k i v d f > q k i d v f,6,m z g > g z m,in,m z g,g z m,q k i v d f,q k i d v f,seen alphabets,
+a e q d w f g b i j k m c n o p h r s t u z v x y l,reverse,5355,10,p h r > r h p,3,z v x y l > l y x v z,out-of,z v x y l,l y x v z,p h r,r h p,unseen alphabets,3.0
+a h c d e f g b i y k l m n o p q r s t u j w x v z,fix_alphabetic_seq,3030,5,t h c d e > a h c d e,5,l m x o p > l m n o p,in,l m x o p,l m n o p,t h c d e,a h c d e,seen alphabets,
+r d v i o f g m y b w n h u j p c l e t s q a x k z,sort,10510,20,i g f o > i o f g,4,l c e > c l e,in,l c e,c l e,i g f o,i o f g,unseen alphabets,0.0
+a b c d g f e h i j k l m n o p q r s t u v w x y z,fix_alphabetic_seq,20544,2,v w x b z > v w x y z,5,c d g f s > c d g f e,in,c d g f s,c d g f e,v w x b z,v w x y z,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,sort,3799,5,l m n q p o > l m n o p q,6,e i s h f > e f s h i,in,e i s h f,e f s h i,l m n q p o,l m n o p q,seen alphabets,
+u q h c p n r v g f k a m w i l j y s t d b o x e z,reverse,404,20,k a m w i > i w m a k,5,y s t d > d t s y,out-of,y s t d,d t s y,k a m w i,i w m a k,unseen alphabets,3.0
+a e c h x l g r q y k t f n d j o i w u v b m p s z,fix_alphabetic_seq,39347,20,n d p o i > n d j o i,5,c q x l > c h x l,in,c q x l,c h x l,n d p o i,n d j o i,seen alphabets,
+a e q d w f g b i j k m c n o p h r s t u z v x y l,fix_alphabetic_seq,6976,10,p h a > p h r,3,h r s t f > h r s t u,in,h r s t f,h r s t u,p h a,p h r,unseen alphabets,0.0
+a b c u e v g h d k i l m j r p q o s t f n w x y z,fix_alphabetic_seq,20245,10,u e v g h t > u e v g h d,6,v q o s > p q o s,in,v q o s,p q o s,u e v g h t,u e v g h d,seen alphabets,
+a b c u e f g h i j k l m n o p q r s t d v w x y z,reverse,43170,2,o p q r s > s r q p o,5,h i j k > k j i h,out-of,h i j k,k j i h,o p q r s,s r q p o,seen alphabets,
+a b c d e f g h i j k l t n o p q r s m u v w x y z,reverse,3551,2,x y z > z y x,3,b c d e f g > g f e d c b,out-of,b c d e f g,g f e d c b,x y z,z y x,unseen alphabets,3.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,sort,9530,10,n o p c i s t > n o p i c s t,7,e j r g > j e r g,in,e j r g,j e r g,n o p c i s t,n o p i c s t,unseen alphabets,0.0
+u n c d a o g h x j b l m k i p q r s t f v w e y z,reverse,8683,10,m k i p q r > r q p i k m,6,c d a o > o a d c,out-of,c d a o,o a d c,m k i p q r,r q p i k m,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,fix_alphabetic_seq,12664,5,m n a e h r s > m n o e h r s,7,v w x f z > v w x y z,in,v w x f z,v w x y z,m n a e h r s,m n o e h r s,seen alphabets,
+r d v i o f g m y b w n h u j p c l e t s q a x k z,fix_alphabetic_seq,8986,20,c l e t s w a > c l e t s q a,7,y b w n h u f > y b w n h u j,in,y b w n h u f,y b w n h u j,c l e t s w a,c l e t s q a,unseen alphabets,0.0
+a b m d e f g h i j k l c n o p q r s t u v w x y z,reverse,34412,2,l c n o p > p o n c l,5,v w x y z > z y x w v,out-of,v w x y z,z y x w v,l c n o p,p o n c l,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,sort,3538,10,b q c t z e w > q b c t z e w,7,z e x w y v > z e w x y v,in,z e x w y v,z e w x y v,b q c t z e w,q b c t z e w,seen alphabets,
+d s p a x f g h m i k e r z j u b q t n c v o w y l,fix_alphabetic_seq,3820,20,u b g > u b q,3,a e r z j > k e r z j,in,a e r z j,k e r z j,u b g,u b q,unseen alphabets,0.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,fix_alphabetic_seq,4139,10,c n q > c n o,3,a e q d w g > a e q d w f,in,a e q d w g,a e q d w f,c n q,c n o,unseen alphabets,0.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,reverse,365,20,n h u j > j u h n,4,t s q > q s t,out-of,t s q,q s t,n h u j,j u h n,unseen alphabets,3.0
+a e c h x l g r q y k t f n d j o i w u v b m p s z,fix_alphabetic_seq,25960,20,c h z l g > c h x l g,5,k t f n d h o > k t f n d j o,in,k t f n d h o,k t f n d j o,c h z l g,c h x l g,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,sort,5525,10,h k d i l > h d k i l,5,q o t s f > q o s t f,in,q o t s f,q o s t f,h k d i l,h d k i l,seen alphabets,
+x b c d e v g h i n k l m w f p q r s t u z a y j o,reverse,11071,10,l m w f p > p f w m l,5,d e v g h > h g v e d,out-of,d e v g h,h g v e d,l m w f p,p f w m l,unseen alphabets,3.0
+h s r d e f g b i j k l m n o p q z w t c v y x a u,sort,9841,10,g k i j b l > g b i j k l,6,n i j k l m b > b i j k l m n,in,n i j k l m b,b i j k l m n,g k i j b l,g b i j k l,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,sort,23287,5,k x u v c t > k t u v c x,6,j w l m o n > j w l m n o,in,j w l m o n,j w l m n o,k x u v c t,k t u v c x,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,fix_alphabetic_seq,29229,1,l m n t p q r > l m n o p q r,7,o i j > h i j,in,o i j,h i j,l m n t p q r,l m n o p q r,seen alphabets,
+a b c u e f g h i j k l m n o p q r s t d v w x y z,reverse,33826,2,h i j k l m > m l k j i h,6,y z > z y,out-of,y z,z y,h i j k l m,m l k j i h,seen alphabets,
+a b m d e f g h i j k l c n o p q r s t u v w x y z,sort,3604,2,e m d b f > b m d e f,5,i l k j c n > i j k l c n,in,i l k j c n,i j k l c n,e m d b f,b m d e f,seen alphabets,
+d s p a x f g h m i k e r z j u b q t n c v o w y l,sort,2000,20,q v n c t o w > q t n c v o w,7,n b q t u > u b q t n,in,n b q t u,u b q t n,q v n c t o w,q t n c v o w,unseen alphabets,0.0
+a s r d u f g p i j k l m n o h q b c t z e w x y v,sort,24020,10,b q c t z e w > q b c t z e w,7,p k j i l m n > p i j k l m n,in,p k j i l m n,p i j k l m n,b q c t z e w,q b c t z e w,seen alphabets,
+a y c d e f g h p b k l m n o i q r s t u v w x j z,sort,972,5,h p k b > h p b k,4,q u s t r v > q r s t u v,in,q u s t r v,q r s t u v,h p k b,h p b k,unseen alphabets,0.0
+x r l b g t e s i j k n m w f p a c h u v d o y q z,sort,9965,20,m n w f p > n m w f p,5,k j n > j k n,in,k j n,j k n,m n w f p,n m w f p,unseen alphabets,0.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,sort,4775,5,a c y > a y c,3,i r q s t > i q r s t,in,i r q s t,i q r s t,a c y,a y c,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,fix_alphabetic_seq,10248,10,d e m f > d l m f,4,b u v w g > b u v w x,in,b u v w g,b u v w x,d e m f,d l m f,unseen alphabets,0.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,sort,8818,10,m k c > k m c,3,m g b i j k f > f g b i j k m,in,m g b i j k f,f g b i j k m,m k c,k m c,unseen alphabets,0.0
+x r l b g t e s i j k n m w f p a c h u v d o y q z,sort,5297,20,m w a p f > m w f p a,5,v d z y q o > v d o y q z,in,v d z y q o,v d o y q z,m w a p f,m w f p a,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,sort,9510,2,i j k b l n > i j k l b n,6,d c m > m c d,in,d c m,m c d,i j k b l n,i j k l b n,unseen alphabets,0.0
+a b c u e f g h i j k l m n o p q r s t d v w x y z,fix_alphabetic_seq,38554,2,h f j k > h i j k,4,a x c u > a b c u,in,a x c u,a b c u,h f j k,h i j k,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x z y,fix_alphabetic_seq,3062,2,v w x z n > v w x z y,5,g h x j > g h i j,in,g h x j,g h i j,v w x z n,v w x z y,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,reverse,42218,10,n w x > x w n,3,m j r p q o s > s o q p r j m,out-of,m j r p q o s,s o q p r j m,n w x,x w n,seen alphabets,
+a b c d g f e h i j k l m n o p q r s t u v w x y z,fix_alphabetic_seq,20451,2,q r s t v > q r s t u,5,b c d g j e h > b c d g f e h,in,b c d g j e h,b c d g f e h,q r s t v,q r s t u,seen alphabets,
+a c b v d f g h i j k l m n o p q r s t u e w x y z,reverse,4550,5,r s t u e > e u t s r,5,e w x y > y x w e,out-of,e w x y,y x w e,r s t u e,e u t s r,unseen alphabets,3.0
+a b c d e f g h i j k l m n o p q r s t u v w x z y,reverse,11432,2,h i j k l m > m l k j i h,6,l m n o p q r > r q p o n m l,out-of,l m n o p q r,r q p o n m l,h i j k l m,m l k j i h,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,fix_alphabetic_seq,38701,10,h x e k l > h v e k l,5,g w d r > y w d r,in,g w d r,y w d r,h x e k l,h v e k l,seen alphabets,
+a e q d w f g b i j k m c n o p h r s t u z v x y l,sort,3561,10,r t s > r s t,3,c m n > m c n,in,c m n,m c n,r t s,r s t,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,fix_alphabetic_seq,4982,2,h b r k l m > h b j k l m,6,i g h b j k > f g h b j k,in,i g h b j k,f g h b j k,h b r k l m,h b j k l m,unseen alphabets,0.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,fix_alphabetic_seq,3542,10,v c s > i c s,3,c s h > c s t,in,c s h,c s t,v c s,i c s,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,sort,4665,2,i c d e f h g > i c d e f g h,7,p q u s t r v > p q r s t u v,in,p q u s t r v,p q r s t u v,i c d e f h g,i c d e f g h,unseen alphabets,0.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,sort,7506,10,a m b j > a b m j,4,z y > y z,in,z y,y z,a m b j,a b m j,unseen alphabets,0.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,reverse,1068,10,m j e r g h q > q h g r e j m,7,a b m j e r > r e j m b a,out-of,a b m j e r,r e j m b a,m j e r g h q,q h g r e j m,unseen alphabets,3.0
+a z c d e f g h i j k l m n o p q r s t u v w x y b,sort,19354,2,g k i j h l > g h i j k l,6,n o r q p s > n o p q r s,in,n o r q p s,n o p q r s,g k i j h l,g h i j k l,seen alphabets,
+x l c v z t q h i a k b f e j o p r g y u d m n w s,fix_alphabetic_seq,44446,20,e j o y r > e j o p r,5,u p r g > o p r g,in,u p r g,o p r g,e j o y r,e j o p r,seen alphabets,
+a b c d e f g h i j k l t n o p q r s m u v w x y z,sort,10547,2,i t k l j n o > i j k l t n o,7,u x w v > u v w x,in,u x w v,u v w x,i t k l j n o,i j k l t n o,unseen alphabets,0.0
+x l c v z t q h i a k b f e j o p r g y u d m n w s,sort,3659,20,k a i > i a k,3,t z v > v z t,in,t z v,v z t,k a i,i a k,seen alphabets,
+a b m j e r g h q l f d k n o p i c s t u v w x y z,reverse,10313,10,i c s > s c i,3,u v w x > x w v u,out-of,u v w x,x w v u,i c s,s c i,unseen alphabets,3.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,reverse,7,5,c d e f g > g f e d c,5,q r s t u > u t s r q,out-of,q r s t u,u t s r q,c d e f g,g f e d c,unseen alphabets,3.0
+m r j k g f q n i b h a w d o p v x s l c e y u t z,sort,136,20,u z t > u t z,3,o d w > w d o,in,o d w,w d o,u z t,u t z,seen alphabets,
+a b c d x f g i r j k l m n o p q h s t u v w e y z,sort,11269,5,s u t v w e > s t u v w e,6,q p o h > o p q h,in,q p o h,o p q h,s u t v w e,s t u v w e,seen alphabets,
+a f c d e b g h i j k l m n o p q r s t u v w x y z,fix_alphabetic_seq,9901,2,d e v > d e b,3,j e l m n o > j k l m n o,in,j e l m n o,j k l m n o,d e v,d e b,unseen alphabets,0.0
+a f c d e b g h i j k l m n o p q r s t u v w x y z,sort,4446,2,e d b g > d e b g,4,j l k > j k l,in,j l k,j k l,e d b g,d e b g,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,reverse,10947,10,j d l > l d j,3,g h i j d > d j i h g,out-of,g h i j d,d j i h g,j d l,l d j,unseen alphabets,3.0
+a b c d g f e h i j k l m n o p q r s t u v w x y z,reverse,30562,2,y z > z y,2,q r s t u v w > w v u t s r q,out-of,q r s t u v w,w v u t s r q,y z,z y,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,reverse,2671,5,q f g l i j k > k j i l g f q,7,s t u v > v u t s,out-of,s t u v,v u t s,q f g l i j k,k j i l g f q,seen alphabets,
+m r j k g f q n i b h a w d o p v x s l c e y u t z,fix_alphabetic_seq,364,20,d o p v t > d o p v x,5,s l c e m > s l c e y,in,s l c e m,s l c e y,d o p v t,d o p v x,seen alphabets,
+x r l b g t e s i j k n m w f p a c h u v d o y q z,reverse,6384,20,p a c h > h c a p,4,v d o > o d v,out-of,v d o,o d v,p a c h,h c a p,unseen alphabets,3.0
+a b c d g f e h i j k l m n o p q r s t u v w x y z,reverse,43729,2,d g f e > e f g d,4,r s t u v w x > x w v u t s r,out-of,r s t u v w x,x w v u t s r,d g f e,e f g d,seen alphabets,
+u q h c p n r v g f k a m w i l j y s t d b o x e z,fix_alphabetic_seq,7199,20,t v b o > t d b o,4,p n r d g f k > p n r v g f k,in,p n r d g f k,p n r v g f k,t v b o,t d b o,unseen alphabets,0.0
+u q h c p n r v g f k a m w i l j y s t d b o x e z,sort,9569,20,p c h n r v > h c p n r v,6,f k a m i w > f k a m w i,in,f k a m i w,f k a m w i,p c h n r v,h c p n r v,unseen alphabets,0.0
+x b c d e v g h i n k l m w f p q r s t u z a y j o,sort,4393,10,d c e > c d e,3,v d e c > c d e v,in,v d e c,c d e v,d c e,c d e,unseen alphabets,0.0
+q t c d e i p h b j k l m y o a f r s n u v w x g z,sort,10505,10,n r s f > f r s n,4,b p h i > i p h b,in,b p h i,i p h b,n r s f,f r s n,unseen alphabets,0.0
+a r c d e f g h i j p l m n o b q y s t u v w x k z,fix_alphabetic_seq,4413,5,u s w x k > u v w x k,5,a c d e f g h > r c d e f g h,in,a c d e f g h,r c d e f g h,u s w x k,u v w x k,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,reverse,489,2,x y z > z y x,3,g h i > i h g,out-of,g h i,i h g,x y z,z y x,unseen alphabets,3.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,reverse,4727,5,v w x > x w v,3,e f g h p b k > k b p h g f e,out-of,e f g h p b k,k b p h g f e,v w x,x w v,unseen alphabets,3.0
+a b c u e f g h i j k l m n o p q r s t d v w x y z,sort,37971,2,v w x z y > v w x y z,5,i h g j > g h i j,in,i h g j,g h i j,v w x z y,v w x y z,seen alphabets,
+a b m d e f g h i j k l c n o p q r s t u v w x y z,reverse,16318,2,h i j k > k j i h,4,g h i j > j i h g,out-of,g h i j,j i h g,h i j k,k j i h,seen alphabets,
+o b c d i f a h e j k l m n g p q r s t u v w x y z,sort,2327,5,i f a k e j h > i f a h e j k,7,o i c d b f > o b c d i f,in,o i c d b f,o b c d i f,i f a k e j h,i f a h e j k,unseen alphabets,0.0
+h s r d e f g b i j k l m n o p q z w t c v y x a u,reverse,9586,10,c v y x > x y v c,4,j k l m > m l k j,out-of,j k l m,m l k j,c v y x,x y v c,seen alphabets,
+a b c d g f e h i j k l m n o p q r s t u v w x y z,reverse,42696,2,u v w x > x w v u,4,v w x y > y x w v,out-of,v w x y,y x w v,u v w x,x w v u,seen alphabets,
+a i c d e f g h b j k l m n o p q r s t u v w x y z,sort,5540,2,b j k n m l o > b j k l m n o,7,y x w > w x y,in,y x w,w x y,b j k n m l o,b j k l m n o,unseen alphabets,0.0
+a b c d e f g h i j k l m n o p q r s t u v w x y z,sort,29089,1,w v u > u v w,3,o r q p s t > o p q r s t,in,o r q p s t,o p q r s t,w v u,u v w,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,sort,46,5,l j i > l i j,3,s w u v t > s t u v w,in,s w u v t,s t u v w,l j i,l i j,seen alphabets,
+a i c d e f g h b j k l m n o p q r s t u v w x y z,reverse,4111,2,v w x > x w v,3,m n o p q > q p o n m,out-of,m n o p q,q p o n m,v w x,x w v,unseen alphabets,3.0
+a s r d u f g p i j k l m n o h q b c t z e w x y v,reverse,18326,10,i j k l m n > n m l k j i,6,u f g p i j k > k j i p g f u,out-of,u f g p i j k,k j i p g f u,i j k l m n,n m l k j i,seen alphabets,
+a c b v d f g h i j k l m n o p q r s t u e w x y z,sort,995,5,u x w e > u e w x,4,p q s r > p q r s,in,p q s r,p q r s,u x w e,u e w x,unseen alphabets,0.0
+a b g d e f s h i j w l m n o p q r k t u v c x y z,fix_alphabetic_seq,34819,5,i u v c x > t u v c x,5,a j w l m > i j w l m,in,a j w l m,i j w l m,i u v c x,t u v c x,seen alphabets,
+a h c d e f g b i y k l m n o p q r s t u j w x v z,sort,42962,5,d c h e > h c d e,4,w z v x > w x v z,in,w z v x,w x v z,d c h e,h c d e,seen alphabets,
+l d c b e f a z g r k w n y s o u i q t h v x p m j,sort,37204,20,r k n w > r k w n,4,p v x h m j > h v x p m j,in,p v x h m j,h v x p m j,r k n w,r k w n,seen alphabets,
+o b c d i f a h e j k l m n g p q r s t u v w x y z,reverse,2006,5,i f a > a f i,3,u v w x > x w v u,out-of,u v w x,x w v u,i f a,a f i,unseen alphabets,3.0
+a z c d e f g h i j k l m n o p q r s t u v w x y b,reverse,29358,2,l m n o p > p o n m l,5,v w x y b > b y x w v,out-of,v w x y b,b y x w v,l m n o p,p o n m l,seen alphabets,
+k n c e y a g h i j d l m f o t q r s b u v w x p z,fix_alphabetic_seq,3443,10,y a u > y a g,3,g b u > s b u,in,g b u,s b u,y a u,y a g,unseen alphabets,0.0
+q t c d e i p h b j k l m y o a f r s n u v w x g z,sort,9980,10,k m l y o > k l m y o,5,q t d c e i p > q t c d e i p,in,q t d c e i p,q t c d e i p,k m l y o,k l m y o,unseen alphabets,0.0
+a b g d e f s h i j w l m n o p q r k t u v c x y z,fix_alphabetic_seq,36887,5,m j w l > i j w l,4,n r k t > q r k t,in,n r k t,q r k t,m j w l,i j w l,seen alphabets,
+a m c d e f g h i j k l b n o p q r s t u v w x y z,sort,6525,2,o n b p > b n o p,4,d f e > d e f,in,d f e,d e f,o n b p,b n o p,unseen alphabets,0.0
+a b c d g f e h i j k l m n o p q r s t u v w x y z,sort,627,2,r p q o s > o p q r s,5,i h e > e h i,in,i h e,e h i,r p q o s,o p q r s,seen alphabets,
+a i c d e f g h b j k l m n o p q r s t u v w x y z,reverse,9827,2,e f g h b j > j b h g f e,6,r s t u v > v u t s r,out-of,r s t u v,v u t s r,e f g h b j,j b h g f e,unseen alphabets,3.0
+a b c d e f g h i j k l t n o p q r s m u v w x y z,fix_alphabetic_seq,62,2,u k l t > j k l t,4,f g h i p k l > f g h i j k l,in,f g h i p k l,f g h i j k l,u k l t,j k l t,unseen alphabets,0.0
+a z c d e f g h i j k l m n o p q r s t u v w x y b,fix_alphabetic_seq,43703,2,l s t u v w > r s t u v w,6,v w l > v w x,in,v w l,v w x,l s t u v w,r s t u v w,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,reverse,43584,10,l m n o p > p o n m l,5,h v e k l m > m l k e v h,out-of,h v e k l m,m l k e v h,l m n o p,p o n m l,seen alphabets,
+a b c d g f e h i j k l m n o p q r s t u v w x y z,sort,12220,2,b c d g f h e > b c d g f e h,7,m o n > m n o,in,m o n,m n o,b c d g f h e,b c d g f e h,seen alphabets,
+d s p a x f g h m i k e r z j u b q t n c v o w y l,reverse,1135,20,j u b > b u j,3,a x f g > g f x a,out-of,a x f g,g f x a,j u b,b u j,unseen alphabets,3.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,sort,6796,20,b y m > m y b,3,n h u p j c > n h u j p c,in,n h u p j c,n h u j p c,b y m,m y b,unseen alphabets,0.0
+x l c v z t q h i a k b f e j o p r g y u d m n w s,reverse,589,20,p r g y u d > d u y g r p,6,r g y > y g r,out-of,r g y,y g r,p r g y u d,d u y g r p,seen alphabets,
+o b c d i f a h e j k l m n g p q r s t u v w x y z,fix_alphabetic_seq,9066,5,h n j > h e j,3,l m n s p q > l m n g p q,in,l m n s p q,l m n g p q,h n j,h e j,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,sort,5397,10,i m d l j > i j d l m,5,z p > p z,in,z p,p z,i m d l j,i j d l m,unseen alphabets,0.0
+a b c u e f g h i j k l m n o p q r s t d v w x y z,fix_alphabetic_seq,29545,2,c u z > c u e,3,q k s t > q r s t,in,q k s t,q r s t,c u z,c u e,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,fix_alphabetic_seq,41963,5,i u v c x > t u v c x,5,o p q r h t u > o p q r k t u,in,o p q r h t u,o p q r k t u,i u v c x,t u v c x,seen alphabets,
+l d c b e f a z g r k w n y s o u i q t h v x p m j,reverse,39014,20,x p m j > j m p x,4,i q t h > h t q i,out-of,i q t h,h t q i,x p m j,j m p x,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,reverse,10862,10,i j k l m n > n m l k j i,6,j k l > l k j,out-of,j k l,l k j,i j k l m n,n m l k j i,seen alphabets,
+a b m j e r g h q l f d k n o p i c s t u v w x y z,fix_alphabetic_seq,10391,10,y t u v > s t u v,4,l f p k n > l f d k n,in,l f p k n,l f d k n,y t u v,s t u v,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,reverse,4505,2,a i c d e f g > g f e d c i a,7,f g h b j > j b h g f,out-of,f g h b j,j b h g f,a i c d e f g,g f e d c i a,unseen alphabets,3.0
+x l c v z t q h i a k b f e j o p r g y u d m n w s,fix_alphabetic_seq,35485,20,d b f e > k b f e,4,v z j q > v z t q,in,v z j q,v z t q,d b f e,k b f e,seen alphabets,
+a r c d e f g h i j p l m n o b q y s t u v w x k z,sort,3884,5,c r d > r c d,3,c d i f g h e > c d e f g h i,in,c d i f g h e,c d e f g h i,c r d,r c d,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,reverse,10354,2,e f g h > h g f e,4,p q r s t u v > v u t s r q p,out-of,p q r s t u v,v u t s r q p,e f g h,h g f e,unseen alphabets,3.0
+x b c d e v g h i n k l m w f p q r s t u z a y j o,reverse,6820,10,a y j o > o j y a,4,k l m w f p > p f w m l k,out-of,k l m w f p,p f w m l k,a y j o,o j y a,unseen alphabets,3.0
+q t c d e i p h b j k l m y o a f r s n u v w x g z,reverse,8963,10,b j k l m y o > o y m l k j b,7,v w x g z > z g x w v,out-of,v w x g z,z g x w v,b j k l m y o,o y m l k j b,unseen alphabets,3.0
+a b g d e f s h i j w l m n o p q r k t u v c x y z,reverse,15557,5,a b g d e > e d g b a,5,f s h i j w > w j i h s f,out-of,f s h i j w,w j i h s f,a b g d e,e d g b a,seen alphabets,
+d s p a x f g h m i k e r z j u b q t n c v o w y l,fix_alphabetic_seq,4497,20,j i b q > j u b q,4,d l > y l,in,d l,y l,j i b q,j u b q,unseen alphabets,0.0
+a e c h x l g r q y k t f n d j o i w u v b m p s z,sort,34137,20,h c x > c h x,3,j w i o > j o i w,in,j w i o,j o i w,h c x,c h x,seen alphabets,
+a z c d e f g h i j k l m n o p q r s t u v w x y b,reverse,8914,2,u v w x > x w v u,4,c d e f g h i > i h g f e d c,out-of,c d e f g h i,i h g f e d c,u v w x,x w v u,seen alphabets,
+a e q d w f g b i j k m c n o p h r s t u z v x y l,reverse,411,10,q d w f > f w d q,4,h r s t u > u t s r h,out-of,h r s t u,u t s r h,q d w f,f w d q,unseen alphabets,3.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,fix_alphabetic_seq,6408,2,q x y > w x y,3,m n o p q h > m n o p q r,in,m n o p q h,m n o p q r,q x y,w x y,unseen alphabets,0.0
+a h c d e f g b i y k l m n o p q r s t u j w x v z,reverse,30074,5,l m n o p > p o n m l,5,s t u j > j u t s,out-of,s t u j,j u t s,l m n o p,p o n m l,seen alphabets,
+m r j k g f q n i b h a w d o p v x s l c e y u t z,reverse,6042,20,w d o p > p o d w,4,w d o > o d w,out-of,w d o,o d w,w d o p,p o d w,seen alphabets,
+a c b v d f g h i j k l m n o p q r s t u e w x y z,reverse,9799,5,b v d > d v b,3,g h i j k l > l k j i h g,out-of,g h i j k l,l k j i h g,b v d,d v b,unseen alphabets,3.0
+a b c u e v g h d k i l m j r p q o s t f n w x y z,reverse,37638,10,y z > z y,2,m j r > r j m,out-of,m j r,r j m,y z,z y,seen alphabets,
+x r l b g t e s i j k n m w f p a c h u v d o y q z,fix_alphabetic_seq,8898,20,p a n h u > p a c h u,5,a s h u v d o > a c h u v d o,in,a s h u v d o,a c h u v d o,p a n h u,p a c h u,unseen alphabets,0.0
+u q h c p n r v g f k a m w i l j y s t d b o x e z,fix_alphabetic_seq,5531,20,x e r > x e z,3,f g a m w > f k a m w,in,f g a m w,f k a m w,x e r,x e z,unseen alphabets,0.0
+a r c d e f g h i j p l m n o b q y s t u v w x k z,reverse,2803,5,r c d e f g > g f e d c r,6,d e f g h i j > j i h g f e d,out-of,d e f g h i j,j i h g f e d,r c d e f g,g f e d c r,unseen alphabets,3.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,reverse,3118,5,s t u v w x j > j x w v u t s,7,o i q r s t u > u t s r q i o,out-of,o i q r s t u,u t s r q i o,s t u v w x j,j x w v u t s,unseen alphabets,3.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,reverse,9755,10,a b m j e r g > g r e j m b a,7,q l f > f l q,out-of,q l f,f l q,a b m j e r g,g r e j m b a,unseen alphabets,3.0
+a h c d e f g b i y k l m n o p q r s t u j w x v z,sort,40013,5,i b g y k l > g b i y k l,6,j u t > t u j,in,j u t,t u j,i b g y k l,g b i y k l,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x y z,reverse,23087,1,i j k l m n > n m l k j i,6,i j k > k j i,out-of,i j k,k j i,i j k l m n,n m l k j i,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,reverse,39423,10,l m n o p > p o n m l,5,f g h v e k > k e v h g f,out-of,f g h v e k,k e v h g f,l m n o p,p o n m l,seen alphabets,
+x r l b g t e s i j k n m w f p a c h u v d o y q z,reverse,3912,20,x r l b g > g b l r x,5,c h u > u h c,out-of,c h u,u h c,x r l b g,g b l r x,unseen alphabets,3.0
+u n c d a o g h x j b l m k i p q r s t f v w e y z,reverse,107,10,i p q r s t > t s r q p i,6,q r s t f v > v f t s r q,out-of,q r s t f v,v f t s r q,i p q r s t,t s r q p i,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,fix_alphabetic_seq,8826,5,q i j k p m > l i j k p m,6,s t u n w x y > s t u v w x y,in,s t u n w x y,s t u v w x y,q i j k p m,l i j k p m,seen alphabets,
+a e q d w f g b i j k m c n o p h r s t u z v x y l,fix_alphabetic_seq,7500,10,n w p > n o p,3,b i j s > b i j k,in,b i j s,b i j k,n w p,n o p,unseen alphabets,0.0
+a b g d e f s h i j w l m n o p q r k t u v c x y z,reverse,15586,5,b g d e f > f e d g b,5,m n o p q r k > k r q p o n m,out-of,m n o p q r k,k r q p o n m,b g d e f,f e d g b,seen alphabets,
+k n c e y a g h i j d l m f o t q r s b u v w x p z,sort,2330,10,x v w u p > u v w x p,5,j h i g d l > g h i j d l,in,j h i g d l,g h i j d l,x v w u p,u v w x p,unseen alphabets,0.0
+a b c d e f g h i j k l m n o p q r s t u v w x z y,sort,38142,2,z u v w x t > t u v w x z,6,v x w > v w x,in,v x w,v w x,z u v w x t,t u v w x z,seen alphabets,
+a i c d e f g h b j k l m n o p q r s t u v w x y z,sort,7480,2,k l m n p o q > k l m n o p q,7,h b k j > h b j k,in,h b k j,h b j k,k l m n p o q,k l m n o p q,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,fix_alphabetic_seq,5101,2,s t u j w x y > s t u v w x y,7,d e f g y > d e f g h,in,d e f g y,d e f g h,s t u j w x y,s t u v w x y,unseen alphabets,0.0
+a b m d e f g h i j k l c n o p q r s t u v w x y z,reverse,7870,2,y z > z y,2,a b m > m b a,out-of,a b m,m b a,y z,z y,seen alphabets,
+h s r d e f g b i j k l m n o p q z w t c v y x a u,fix_alphabetic_seq,41489,10,g b i h > g b i j,4,z w t c q y > z w t c v y,in,z w t c q y,z w t c v y,g b i h,g b i j,seen alphabets,
+a c b v d f g h i j k l m n o p q r s t u e w x y z,reverse,10926,5,u e w x y z > z y x w e u,6,q r s t u e w > w e u t s r q,out-of,q r s t u e w,w e u t s r q,u e w x y z,z y x w e u,unseen alphabets,3.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,fix_alphabetic_seq,4833,5,u e t x > u e w x,4,t v d f > b v d f,in,t v d f,b v d f,u e t x,u e w x,unseen alphabets,0.0
+a s r d u f g p i j k l m n o h q b c t z e w x y v,fix_alphabetic_seq,10624,10,f g p x j > f g p i j,5,m i o h q b c > m n o h q b c,in,m i o h q b c,m n o h q b c,f g p x j,f g p i j,seen alphabets,
+a b c d x f g i r j k l m n o p q h s t u v w e y z,fix_alphabetic_seq,9317,5,i r j k l p > i r j k l m,6,o m q > o p q,in,o m q,o p q,i r j k l p,i r j k l m,seen alphabets,
+a b c d e f g h i j k l t n o p q r s m u v w x y z,sort,3710,2,o n p q r s m > n o p q r s m,7,e c d b f g > b c d e f g,in,e c d b f g,b c d e f g,o n p q r s m,n o p q r s m,unseen alphabets,0.0
+g b c d e f s h i j y l m n o p q r k t u v w x a z,reverse,56,5,f s h > h s f,3,q r k > k r q,out-of,q r k,k r q,f s h,h s f,unseen alphabets,3.0
+a b m j e r g h q l f d k n o p i c s t u v w x y z,sort,10124,10,v w x z y > v w x y z,5,q g h r l f d > r g h q l f d,in,q g h r l f d,r g h q l f d,v w x z y,v w x y z,unseen alphabets,0.0
+u n c d a o g h x j b l m k i p q r s t f v w e y z,fix_alphabetic_seq,30073,10,j g h x > o g h x,4,g o x j b l m > g h x j b l m,in,g o x j b l m,g h x j b l m,j g h x,o g h x,seen alphabets,
+a b c d e f g h i j k l t n o p q r s m u v w x y z,reverse,2796,2,e f g h > h g f e,4,b c d e > e d c b,out-of,b c d e,e d c b,e f g h,h g f e,unseen alphabets,3.0
+m r j k g f q n i b h a w d o p v x s l c e y u t z,sort,12053,20,v x l s > v x s l,4,c e y z t u > c e y u t z,in,c e y z t u,c e y u t z,v x l s,v x s l,seen alphabets,
+h s r d e f g b i j k l m n o p q z w t c v y x a u,sort,36672,10,d r s > s r d,3,j i k l m n > i j k l m n,in,j i k l m n,i j k l m n,d r s,s r d,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,sort,20655,5,f g d e b s > b g d e f s,6,d g e > g d e,in,d g e,g d e,f g d e b s,b g d e f s,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,reverse,33260,10,q b c t z e w > w e z t c b q,7,d u f > f u d,out-of,d u f,f u d,q b c t z e w,w e z t c b q,seen alphabets,
+x b c d e v g h i n k l m w f p q r s t u z a y j o,fix_alphabetic_seq,5335,10,s u z a y > t u z a y,5,t u z a f j o > t u z a y j o,in,t u z a f j o,t u z a y j o,s u z a y,t u z a y,unseen alphabets,0.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,fix_alphabetic_seq,1451,5,y i q r s t > o i q r s t,6,b k l m z o i > b k l m n o i,in,b k l m z o i,b k l m n o i,y i q r s t,o i q r s t,unseen alphabets,0.0
+f b c d e a g h i j k l m n o p q r s t u v w x y z,reverse,5955,2,x y z > z y x,3,m n o p > p o n m,out-of,m n o p,p o n m,x y z,z y x,unseen alphabets,3.0
+e d r c z m a f i j h y w l o g v p s b u q n x k t,sort,10580,20,m a f h j i > m a f i j h,6,f h j i > f i j h,in,f h j i,f i j h,m a f h j i,m a f i j h,unseen alphabets,0.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,sort,153,10,r t s > r s t,3,i f g b w > w f g b i,in,i f g b w,w f g b i,r t s,r s t,unseen alphabets,0.0
+a b c d g f e h i j k l m n o p q r s t u v w x y z,fix_alphabetic_seq,39704,2,q r s t v > q r s t u,5,c o p q > n o p q,in,c o p q,n o p q,q r s t v,q r s t u,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,fix_alphabetic_seq,37491,10,l c n o h q > l m n o h q,6,d u f g m i j > d u f g p i j,in,d u f g m i j,d u f g p i j,l c n o h q,l m n o h q,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,sort,39090,5,s r h > h r s,3,k o m n p > k p m n o,in,k o m n p,k p m n o,s r h,h r s,seen alphabets,
+a e q d w f g b i j k m c n o p h r s t u z v x y l,sort,5203,10,j i b k m c n > b i j k m c n,7,p r h s t > p h r s t,in,p r h s t,p h r s t,j i b k m c n,b i j k m c n,unseen alphabets,0.0
+a b c d e f g h i j k l m n o p q r s t u v w x z y,fix_alphabetic_seq,14142,2,m n v p > m n o p,4,n o i > n o p,in,n o i,n o p,m n v p,m n o p,seen alphabets,
+a b c d e f g h i j k l m n o p q r s t u v w x z y,reverse,38021,2,u v w x > x w v u,4,l m n o p q r > r q p o n m l,out-of,l m n o p q r,r q p o n m l,u v w x,x w v u,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,sort,1807,5,l j i > l i j,3,w v u > u v w,in,w v u,u v w,l j i,l i j,seen alphabets,
+x r l b g t e s i j k n m w f p a c h u v d o y q z,fix_alphabetic_seq,3154,20,p a n h u > p a c h u,5,g q z > y q z,in,g q z,y q z,p a n h u,p a c h u,unseen alphabets,0.0
+a b c d q f g l i j k p m n o e h r s t u v w x y z,reverse,32865,5,q f g l i j > j i l g f q,6,j k p m n > n m p k j,out-of,j k p m n,n m p k j,q f g l i j,j i l g f q,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,fix_alphabetic_seq,38664,10,b d u e > b c u e,4,h d k i f m > h d k i l m,in,h d k i f m,h d k i l m,b d u e,b c u e,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,sort,33058,10,i k l > k i l,3,w s t f n o x > o s t f n w x,in,w s t f n o x,o s t f n w x,i k l,k i l,seen alphabets,
+a c b v d f g h i j k l m n o p q r s t u e w x y z,fix_alphabetic_seq,8090,5,v d f x h i j > v d f g h i j,7,j k l u > j k l m,in,j k l u,j k l m,v d f x h i j,v d f g h i j,unseen alphabets,0.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,fix_alphabetic_seq,4325,2,e f g a > e f g h,4,p q g s > p q r s,in,p q g s,p q r s,e f g a,e f g h,unseen alphabets,0.0
+a b c u e v g h d k i l m j r p q o s t f n w x y z,reverse,42854,10,l m j r p q > q p r j m l,6,x y z > z y x,out-of,x y z,z y x,l m j r p q,q p r j m l,seen alphabets,
+a b c d e f g h i j k l t n o p q r s m u v w x y z,fix_alphabetic_seq,3051,2,u k l t > j k l t,4,r s y > r s m,in,r s y,r s m,u k l t,j k l t,unseen alphabets,0.0
+a r c d e f g h i j p l m n o b q y s t u v w x k z,fix_alphabetic_seq,9260,5,y s h u v > y s t u v,5,a r c d e b > a r c d e f,in,a r c d e b,a r c d e f,y s h u v,y s t u v,unseen alphabets,0.0
+u q h c p n r v g f k a m w i l j y s t d b o x e z,reverse,3976,20,r v g > g v r,3,q h c p n > n p c h q,out-of,q h c p n,n p c h q,r v g,g v r,unseen alphabets,3.0
+g b c d e f s h i j y l m n o p q r k t u v w x a z,sort,7589,5,k u t > k t u,3,j l y m > j y l m,in,j l y m,j y l m,k u t,k t u,unseen alphabets,0.0
+a b c d e f g h i j k l m n o p q r s t u v w x z y,sort,19355,2,z u v w x t > t u v w x z,6,u t s > s t u,in,u t s,s t u,z u v w x t,t u v w x z,seen alphabets,
+a m c d e f g h i j k l b n o p q r s t u v w x y z,sort,5637,2,w s t u v r x > r s t u v w x,7,d e g f > d e f g,in,d e g f,d e f g,w s t u v r x,r s t u v w x,unseen alphabets,0.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,reverse,5950,20,n h u j > j u h n,4,m y b w n h u > u h n w b y m,out-of,m y b w n h u,u h n w b y m,n h u j,j u h n,unseen alphabets,3.0
+a b c d e f g h i j k l m n o p q r s t u v w x z y,fix_alphabetic_seq,20264,2,c h i > g h i,3,r s t u v h > r s t u v w,in,r s t u v h,r s t u v w,c h i,g h i,seen alphabets,
+a h c d e f g b i y k l m n o p q r s t u j w x v z,fix_alphabetic_seq,44262,5,d e f g b i c > d e f g b i y,7,g b a > g b i,in,g b a,g b i,d e f g b i c,d e f g b i y,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,fix_alphabetic_seq,41346,10,l c n o h q > l m n o h q,6,a s r q > a s r d,in,a s r q,a s r d,l c n o h q,l m n o h q,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,sort,11730,10,e u v g h d > u e v g h d,6,t s o f > o s t f,in,t s o f,o s t f,e u v g h d,u e v g h d,seen alphabets,
+r d v i o f g m y b w n h u j p c l e t s q a x k z,fix_alphabetic_seq,7053,20,d s i o f g m > d v i o f g m,7,t s e a > t s q a,in,t s e a,t s q a,d s i o f g m,d v i o f g m,unseen alphabets,0.0
+q t c d e i p h b j k l m y o a f r s n u v w x g z,fix_alphabetic_seq,2,10,i a f r s > o a f r s,5,f m y o > l m y o,in,f m y o,l m y o,i a f r s,o a f r s,unseen alphabets,0.0
+a b g d e f s h i j w l m n o p q r k t u v c x y z,sort,15396,5,s f h > f s h,3,p k r q > p q r k,in,p k r q,p q r k,s f h,f s h,seen alphabets,
+a b c u e f g h i j k l m n o p q r s t d v w x y z,fix_alphabetic_seq,34330,2,f g h i e k l > f g h i j k l,7,q r z > q r s,in,q r z,q r s,f g h i e k l,f g h i j k l,seen alphabets,
+a b m d e f g h i j k l c n o p q r s t u v w x y z,sort,36733,2,r s t x v w u > r s t u v w x,7,g j i h > g h i j,in,g j i h,g h i j,r s t x v w u,r s t u v w x,seen alphabets,
+a b c d x f g i r j k l m n o p q h s t u v w e y z,reverse,31330,5,w e y > y e w,3,n o p q h s t > t s h q p o n,out-of,n o p q h s t,t s h q p o n,w e y,y e w,seen alphabets,
+x l c v z t q h i a k b f e j o p r g y u d m n w s,sort,43793,20,i q h t a > t q h i a,5,w n m > m n w,in,w n m,m n w,i q h t a,t q h i a,seen alphabets,
+a b m d e f g h i j k l c n o p q r s t u v w x y z,fix_alphabetic_seq,20310,2,n o p q z > n o p q r,5,j k l c n o w > j k l c n o p,in,j k l c n o w,j k l c n o p,n o p q z,n o p q r,seen alphabets,
+o b c d i f a h e j k l m n g p q r s t u v w x y z,reverse,9663,5,g p q r > r q p g,4,i f a h e j > j e h a f i,out-of,i f a h e j,j e h a f i,g p q r,r q p g,unseen alphabets,3.0
+a b c d e f g h i j k l m n o p q r s t u v w x y z,fix_alphabetic_seq,25467,1,i j k v > i j k l,4,m q o p > m n o p,in,m q o p,m n o p,i j k v,i j k l,seen alphabets,
+a b m j e r g h q l f d k n o p i c s t u v w x y z,fix_alphabetic_seq,6799,10,t u r w x > t u v w x,5,e a g h q l > e r g h q l,in,e a g h q l,e r g h q l,t u r w x,t u v w x,unseen alphabets,0.0
+a e c h x l g r q y k t f n d j o i w u v b m p s z,reverse,2223,20,l g r q > q r g l,4,h x l g r q y > y q r g l x h,out-of,h x l g r q y,y q r g l x h,l g r q,q r g l,seen alphabets,
+o b c d i f a h e j k l m n g p q r s t u v w x y z,sort,7696,5,i f h a e > i f a h e,5,l k m n g > k l m n g,in,l k m n g,k l m n g,i f h a e,i f a h e,unseen alphabets,0.0
+l d c b e f a z g r k w n y s o u i q t h v x p m j,reverse,3823,20,f a z g r k > k r g z a f,6,v x p > p x v,out-of,v x p,p x v,f a z g r k,k r g z a f,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,reverse,88,5,i j w l m > m l w j i,5,l m n o p q r > r q p o n m l,out-of,l m n o p q r,r q p o n m l,i j w l m,m l w j i,seen alphabets,
+d s p a x f g h m i k e r z j u b q t n c v o w y l,fix_alphabetic_seq,1252,20,u b g > u b q,3,i k e r z l > i k e r z j,in,i k e r z l,i k e r z j,u b g,u b q,unseen alphabets,0.0
+a b c d g f e h i j k l m n o p q r s t u v w x y z,sort,38973,2,b c d g f h e > b c d g f e h,7,e g f d h > d g f e h,in,e g f d h,d g f e h,b c d g f h e,b c d g f e h,seen alphabets,
+f b c d e a g h i j k l m n o p q r s t u v w x y z,sort,13,2,d a e g h > d e a g h,5,x w v > v w x,in,x w v,v w x,d a e g h,d e a g h,unseen alphabets,0.0
+x b c d e v g h i n k l m w f p q r s t u z a y j o,fix_alphabetic_seq,7857,10,v g a i n k l > v g h i n k l,7,k l m w o p q > k l m w f p q,in,k l m w o p q,k l m w f p q,v g a i n k l,v g h i n k l,unseen alphabets,0.0
+x b c d e v g h i n k l m w f p q r s t u z a y j o,sort,987,10,r s a u z t y > r s t u z a y,7,r q s t > q r s t,in,r q s t,q r s t,r s a u z t y,r s t u z a y,unseen alphabets,0.0
+a b c d e f g h i j k l m n o p q r s t u v w x z y,sort,39573,2,y z > z y,2,g f e h i > e f g h i,in,g f e h i,e f g h i,y z,z y,seen alphabets,
+o b c d i f a h e j k l m n g p q r s t u v w x y z,fix_alphabetic_seq,360,5,n t u v > s t u v,4,o b c d g f a > o b c d i f a,in,o b c d g f a,o b c d i f a,n t u v,s t u v,unseen alphabets,0.0
+a f c d e b g h i j k l m n o p q r s t u v w x y z,reverse,291,2,d e b g h i > i h g b e d,6,i j k > k j i,out-of,i j k,k j i,d e b g h i,i h g b e d,unseen alphabets,3.0
+a b c z j f g h v e k l m n o p q x s t u i y w d r,sort,40536,10,x n o p q m s > m n o p q x s,7,e k l n m o p > e k l m n o p,in,e k l n m o p,e k l m n o p,x n o p q m s,m n o p q x s,seen alphabets,
+h s r d e f g b i j k l m n o p q z w t c v y x a u,reverse,7674,10,f g b > b g f,3,f g b i j k > k j i b g f,out-of,f g b i j k,k j i b g f,f g b,b g f,seen alphabets,
+a e q d w f g b i j k m c n o p h r s t u z v x y l,fix_alphabetic_seq,11349,10,j u z v > t u z v,4,h u z > t u z,in,h u z,t u z,j u z v,t u z v,unseen alphabets,0.0
+l d c b e f a z g r k w n y s o u i q t h v x p m j,fix_alphabetic_seq,9551,20,k w n e > k w n y,4,g r k d n y > g r k w n y,in,g r k d n y,g r k w n y,k w n e,k w n y,seen alphabets,
+d s p a x f g h m i k e r z j u b q t n c v o w y l,reverse,7562,20,e r z j > j z r e,4,t n c v o w > w o v c n t,out-of,t n c v o w,w o v c n t,e r z j,j z r e,unseen alphabets,3.0
+h s r d e f g b i j k l m n o p q z w t c v y x a u,sort,3367,10,d r s > s r d,3,y v c x a u > c v y x a u,in,y v c x a u,c v y x a u,d r s,s r d,seen alphabets,
+a m c d e f g h i j k l b n o p q r s t u v w x y z,fix_alphabetic_seq,11363,2,m q d e f > m c d e f,5,c z e f g h > c d e f g h,in,c z e f g h,c d e f g h,m q d e f,m c d e f,unseen alphabets,0.0
+a b c d q f g l i j k p m n o e h r s t u v w x y z,reverse,38004,5,a b c d q f g > g f q d c b a,7,h r s t > t s r h,out-of,h r s t,t s r h,a b c d q f g,g f q d c b a,seen alphabets,
+d s p a x f g h m i k e r z j u b q t n c v o w y l,sort,7588,20,e u z j r b > e r z j u b,6,j z r u > r z j u,in,j z r u,r z j u,e u z j r b,e r z j u b,unseen alphabets,0.0
+a b m d e f g h i j k l c n o p q r s t u v w x y z,fix_alphabetic_seq,26698,2,e n o > c n o,3,l f g h > e f g h,in,l f g h,e f g h,e n o,c n o,seen alphabets,
+m r j k g f q n i b h a w d o p v x s l c e y u t z,fix_alphabetic_seq,18670,20,n i b h s w d > n i b h a w d,7,a g d o p v x > a w d o p v x,in,a g d o p v x,a w d o p v x,n i b h s w d,n i b h a w d,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,sort,7132,10,k l m o n p > k l m n o p,6,s t i u > s t u i,in,s t i u,s t u i,k l m o n p,k l m n o p,seen alphabets,
+a b c z j f g h v e k l m n o p q x s t u i y w d r,fix_alphabetic_seq,18571,10,h x e k l > h v e k l,5,k r m n o > k l m n o,in,k r m n o,k l m n o,h x e k l,h v e k l,seen alphabets,
+a m c d e f g h i j k l b n o p q r s t u v w x y z,fix_alphabetic_seq,5709,2,p i j k l b > h i j k l b,6,h e j k l > h i j k l,in,h e j k l,h i j k l,p i j k l b,h i j k l b,unseen alphabets,0.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,fix_alphabetic_seq,9813,5,q r c > q r s,3,u e w x q z > u e w x y z,in,u e w x q z,u e w x y z,q r c,q r s,unseen alphabets,0.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,reverse,6760,5,n o p q > q p o n,4,h i j k l m > m l k j i h,out-of,h i j k l m,m l k j i h,n o p q,q p o n,unseen alphabets,3.0
+h s r d e f g b i j k l m n o p q z w t c v y x a u,sort,27616,10,f g b l j k i > f g b i j k l,7,z q p > p q z,in,z q p,p q z,f g b l j k i,f g b i j k l,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,sort,9264,10,k l q n o h m > k l m n o h q,7,j m l k > j k l m,in,j m l k,j k l m,k l q n o h m,k l m n o h q,seen alphabets,
+a i c d e f g h b j k l m n o p q r s t u v w x y z,sort,9297,2,b j k n m l o > b j k l m n o,7,c i a > a i c,in,c i a,a i c,b j k n m l o,b j k l m n o,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,fix_alphabetic_seq,9475,2,p i j k l b > h i j k l b,6,t u v w x y o > t u v w x y z,in,t u v w x y o,t u v w x y z,p i j k l b,h i j k l b,unseen alphabets,0.0
+a b g d e f s h i j w l m n o p q r k t u v c x y z,fix_alphabetic_seq,28512,5,c x u z > c x y z,4,n j p q > n o p q,in,n j p q,n o p q,c x u z,c x y z,seen alphabets,
+a y c d e f g h p b k l m n o i q r s t u v w x j z,fix_alphabetic_seq,1633,5,y i q r s t > o i q r s t,6,c d r f > c d e f,in,c d r f,c d e f,y i q r s t,o i q r s t,unseen alphabets,0.0
+a s r d u f g p i j k l m n o h q b c t z e w x y v,fix_alphabetic_seq,19472,10,s r d u f g w > s r d u f g p,7,v d u > r d u,in,v d u,r d u,s r d u f g w,s r d u f g p,seen alphabets,
+a m c d e f g h i j k l b n o p q r s t u v w x y z,reverse,199,2,x y z > z y x,3,l b n o > o n b l,out-of,l b n o,o n b l,x y z,z y x,unseen alphabets,3.0
+a b c u e v g h d k i l m j r p q o s t f n w x y z,sort,18622,10,o t s > o s t,3,y x z > x y z,in,y x z,x y z,o t s,o s t,seen alphabets,
+a b c u e v g h d k i l m j r p q o s t f n w x y z,fix_alphabetic_seq,21970,10,o s t k n > o s t f n,5,c u p v g h d > c u e v g h d,in,c u p v g h d,c u e v g h d,o s t k n,o s t f n,seen alphabets,
+a b g d e f s h i j w l m n o p q r k t u v c x y z,reverse,9847,5,a b g d e > e d g b a,5,q r k t u v c > c v u t k r q,out-of,q r k t u v c,c v u t k r q,a b g d e,e d g b a,seen alphabets,
+d s p a x f g h m i k e r z j u b q t n c v o w y l,reverse,6244,20,s p a x f g h > h g f x a p s,7,s p a x > x a p s,out-of,s p a x,x a p s,s p a x f g h,h g f x a p s,unseen alphabets,3.0
+u n c d a o g h x j b l m k i p q r s t f v w e y z,fix_alphabetic_seq,27046,10,t f z w e y > t f v w e y,6,g o x j b l m > g h x j b l m,in,g o x j b l m,g h x j b l m,t f z w e y,t f v w e y,seen alphabets,
+e d r c z m a f i j h y w l o g v p s b u q n x k t,fix_alphabetic_seq,3144,20,i a h y > i j h y,4,c z m a e i j > c z m a f i j,in,c z m a e i j,c z m a f i j,i a h y,i j h y,unseen alphabets,0.0
+a b u d e f g h i m k l r n o p q c s t j v w x y z,sort,17642,5,q r n o p l > l r n o p q,6,a g u d e f b > a b u d e f g,in,a g u d e f b,a b u d e f g,q r n o p l,l r n o p q,seen alphabets,
+q k i d v f r h a l e b x c n w j p s t g z m o y u,reverse,16743,20,s t g z m o > o m z g t s,6,w j p s > s p j w,out-of,w j p s,s p j w,s t g z m o,o m z g t s,seen alphabets,
+d s p a x f g h m i k e r z j u b q t n c v o w y l,sort,9554,20,n t q c v o > q t n c v o,6,p s a x > s p a x,in,p s a x,s p a x,n t q c v o,q t n c v o,unseen alphabets,0.0
+h s r d e f g b i j k l m n o p q z w t c v y x a u,reverse,32748,10,f g b i j k l > l k j i b g f,7,j k l m n > n m l k j,out-of,j k l m n,n m l k j,f g b i j k l,l k j i b g f,seen alphabets,
+a s r d u f g p i j k l m n o h q b c t z e w x y v,sort,2065,10,b q c t z e w > q b c t z e w,7,v y > y v,in,v y,y v,b q c t z e w,q b c t z e w,seen alphabets,
+a b c d g f e h i j k l m n o p q r s t u v w x y z,reverse,32184,2,s t u v w x y > y x w v u t s,7,b c d g > g d c b,out-of,b c d g,g d c b,s t u v w x y,y x w v u t s,seen alphabets,
+a b u d e f g h i m k l r n o p q c s t j v w x y z,reverse,32265,5,f g h i m k l > l k m i h g f,7,d e f > f e d,out-of,d e f,f e d,f g h i m k l,l k m i h g f,seen alphabets,
+a b c d q f g l i j k p m n o e h r s t u v w x y z,sort,18821,5,o n e > n o e,3,m i j k p l > l i j k p m,in,m i j k p l,l i j k p m,o n e,n o e,seen alphabets,
+a c b v d f g h i j k l m n o p q r s t u e w x y z,sort,8593,5,s u t e > s t u e,4,x z y > x y z,in,x z y,x y z,s u t e,s t u e,unseen alphabets,0.0
+q k i d v f r h a l e b x c n w j p s t g z m o y u,fix_alphabetic_seq,22926,20,n w j p s t a > n w j p s t g,7,r h o > r h a,in,r h o,r h a,n w j p s t a,n w j p s t g,seen alphabets,
+a b c u e f g h i j k l m n o p q r s t d v w x y z,sort,12640,2,m o n > m n o,3,b u c > b c u,in,b u c,b c u,m o n,m n o,seen alphabets,
+a m c d e f g h i j k l b n o p q r s t u v w x y z,sort,749,2,d c e > c d e,3,z y x > x y z,in,z y x,x y z,d c e,c d e,unseen alphabets,0.0
+o b c d i f a h e j k l m n g p q r s t u v w x y z,sort,7683,5,v u t w x y z > t u v w x y z,7,u v w x z y > u v w x y z,in,u v w x z y,u v w x y z,v u t w x y z,t u v w x y z,unseen alphabets,0.0
+a b c d q f g l i j k p m n o e h r s t u v w x y z,fix_alphabetic_seq,1851,5,m n a e h r s > m n o e h r s,7,i w k p m n > i j k p m n,in,i w k p m n,i j k p m n,m n a e h r s,m n o e h r s,seen alphabets,
+u n c d a o g h x j b l m k i p q r s t f v w e y z,sort,7604,10,r f t s > r s t f,4,b m l k > b l m k,in,b m l k,b l m k,r f t s,r s t f,seen alphabets,
+a r c d e f g h i j p l m n o b q y s t u v w x k z,sort,3279,5,j i p l > i j p l,4,w u v t x k > t u v w x k,in,w u v t x k,t u v w x k,j i p l,i j p l,unseen alphabets,0.0
+q t c d e i p h b j k l m y o a f r s n u v w x g z,reverse,3795,10,p h b j k l > l k j b h p,6,m y o a f r s > s r f a o y m,out-of,m y o a f r s,s r f a o y m,p h b j k l,l k j b h p,unseen alphabets,3.0
+a i c d e f g h b j k l m n o p q r s t u v w x y z,fix_alphabetic_seq,3780,2,b j g > b j k,3,g h b t k l m > g h b j k l m,in,g h b t k l m,g h b j k l m,b j g,b j k,unseen alphabets,0.0
+a b c u e f g h i j k l m n o p q r s t d v w x y z,reverse,30761,2,i j k l m n > n m l k j i,6,p q r > r q p,out-of,p q r,r q p,i j k l m n,n m l k j i,seen alphabets,
+k n c e y a g h i j d l m f o t q r s b u v w x p z,fix_alphabetic_seq,2588,10,w x s z > w x p z,4,l m f x > l m f o,in,l m f x,l m f o,w x s z,w x p z,unseen alphabets,0.0
+a b c u e v g h d k i l m j r p q o s t f n w x y z,fix_alphabetic_seq,9416,10,d k i h m j > d k i l m j,6,j r h > j r p,in,j r h,j r p,d k i h m j,d k i l m j,seen alphabets,
+a y c d e f g h p b k l m n o i q r s t u v w x j z,sort,3169,5,a c y > a y c,3,y a c d e > a y c d e,in,y a c d e,a y c d e,a c y,a y c,unseen alphabets,0.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,sort,7389,20,l c p > p c l,3,t l e c s > c l e t s,in,t l e c s,c l e t s,l c p,p c l,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,reverse,3905,10,m f o > o f m,3,j d l > l d j,out-of,j d l,l d j,m f o,o f m,unseen alphabets,3.0
+a e q d w f g b i j k m c n o p h r s t u z v x y l,reverse,10280,10,t u z v > v z u t,4,n o p h r > r h p o n,out-of,n o p h r,r h p o n,t u z v,v z u t,unseen alphabets,3.0
+g b c d e f s h i j y l m n o p q r k t u v w x a z,fix_alphabetic_seq,8116,5,e l s h > e f s h,4,h o p > n o p,in,h o p,n o p,e l s h,e f s h,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,reverse,2371,10,o t q > q t o,3,b u v w > w v u b,out-of,b u v w,w v u b,o t q,q t o,unseen alphabets,3.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,reverse,9844,2,m c d e f > f e d c m,5,e f g h i > i h g f e,out-of,e f g h i,i h g f e,m c d e f,f e d c m,unseen alphabets,3.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,sort,6265,5,r s t u x w e > r s t u e w x,7,v b d f g > b v d f g,in,v b d f g,b v d f g,r s t u x w e,r s t u e w x,unseen alphabets,0.0
+a b c u e f g h i j k l m n o p q r s t d v w x y z,sort,41255,2,l k m n > k l m n,4,t x v w d > t d v w x,in,t x v w d,t d v w x,l k m n,k l m n,seen alphabets,
+h s r d e f g b i j k l m n o p q z w t c v y x a u,fix_alphabetic_seq,21870,10,m k o p q z w > m n o p q z w,7,q z u > q z w,in,q z u,q z w,m k o p q z w,m n o p q z w,seen alphabets,
+o b c d i f a h e j k l m n g p q r s t u v w x y z,fix_alphabetic_seq,3378,5,k q r > p q r,3,f e j k l > h e j k l,in,f e j k l,h e j k l,k q r,p q r,unseen alphabets,0.0
+a e c h x l g r q y k t f n d j o i w u v b m p s z,sort,17147,20,t k f n d > k t f n d,5,d n j o > n d j o,in,d n j o,n d j o,t k f n d,k t f n d,seen alphabets,
+a e q d w f g b i j k m c n o p h r s t u z v x y l,reverse,9367,10,f g b i j > j i b g f,5,q d w > w d q,out-of,q d w,w d q,f g b i j,j i b g f,unseen alphabets,3.0
+a y c d e f g h p b k l m n o i q r s t u v w x j z,fix_alphabetic_seq,7458,5,t n o i q > m n o i q,5,w v j z > w x j z,in,w v j z,w x j z,t n o i q,m n o i q,unseen alphabets,0.0
+a m c d e f g h i j k l b n o p q r s t u v w x y z,reverse,6064,2,e f g h > h g f e,4,t u v w x > x w v u t,out-of,t u v w x,x w v u t,e f g h,h g f e,unseen alphabets,3.0
+r d v i o f g m y b w n h u j p c l e t s q a x k z,fix_alphabetic_seq,6279,20,p v l e t s q > p c l e t s q,7,w g h u > w n h u,in,w g h u,w n h u,p v l e t s q,p c l e t s q,unseen alphabets,0.0
+a b c d x f g i r j k l m n o p q h s t u v w e y z,reverse,35311,5,x f g > g f x,3,s t u v w > w v u t s,out-of,s t u v w,w v u t s,x f g,g f x,seen alphabets,
+m r j k g f q n i b h a w d o p v x s l c e y u t z,reverse,41775,20,l c e y > y e c l,4,m r j k g f q > q f g k j r m,out-of,m r j k g f q,q f g k j r m,l c e y,y e c l,seen alphabets,
+e d r c z m a f i j h y w l o g v p s b u q n x k t,reverse,6978,20,i j h y w > w y h j i,5,u q n x k t > t k x n q u,out-of,u q n x k t,t k x n q u,i j h y w,w y h j i,unseen alphabets,3.0
+a c b v d f g h i j k l m n o p q r s t u e w x y z,sort,11251,5,v i f g h d > v d f g h i,6,i j m l k n > i j k l m n,in,i j m l k n,i j k l m n,v i f g h d,v d f g h i,unseen alphabets,0.0
+k n c e y a g h i j d l m f o t q r s b u v w x p z,sort,11050,10,x v w u p > u v w x p,5,m f o q t r s > m f o t q r s,in,m f o q t r s,m f o t q r s,x v w u p,u v w x p,unseen alphabets,0.0
+h s r d e f g b i j k l m n o p q z w t c v y x a u,fix_alphabetic_seq,28714,10,y b i > g b i,3,w t c v y x e > w t c v y x a,in,w t c v y x e,w t c v y x a,y b i,g b i,seen alphabets,
+a e c h x l g r q y k t f n d j o i w u v b m p s z,reverse,38657,20,g r q y > y q r g,4,c h x l g r q > q r g l x h c,out-of,c h x l g r q,q r g l x h c,g r q y,y q r g,seen alphabets,
+a c b v d f g h i j k l m n o p q r s t u e w x y z,fix_alphabetic_seq,5810,5,p q r s w u e > p q r s t u e,7,n u p q r s t > n o p q r s t,in,n u p q r s t,n o p q r s t,p q r s w u e,p q r s t u e,unseen alphabets,0.0
+u n c d a o g h x j b l m k i p q r s t f v w e y z,sort,18275,10,u o c d a n > u n c d a o,6,v f w e y z > f v w e y z,in,v f w e y z,f v w e y z,u o c d a n,u n c d a o,seen alphabets,
+a r c d e f g h i j p l m n o b q y s t u v w x k z,reverse,10781,5,o b q > q b o,3,b q y s t u > u t s y q b,out-of,b q y s t u,u t s y q b,o b q,q b o,unseen alphabets,3.0
+u q h c p n r v g f k a m w i l j y s t d b o x e z,sort,11094,20,g f a k > g f k a,4,m y i l j w > m w i l j y,in,m y i l j w,m w i l j y,g f a k,g f k a,unseen alphabets,0.0
+q k i d v f r h a l e b x c n w j p s t g z m o y u,reverse,26081,20,i d v f r > r f v d i,5,a l e b x > x b e l a,out-of,a l e b x,x b e l a,i d v f r,r f v d i,seen alphabets,
+f b c d e a g h i j k l m n o p q r s t u v w x y z,fix_alphabetic_seq,11478,2,y t u v w > s t u v w,5,k l a > k l m,in,k l a,k l m,y t u v w,s t u v w,unseen alphabets,0.0
+a s r d u f g p i j k l m n o h q b c t z e w x y v,reverse,38106,10,d u f g p i j > j i p g f u d,7,k l m n o h > h o n m l k,out-of,k l m n o h,h o n m l k,d u f g p i j,j i p g f u d,seen alphabets,

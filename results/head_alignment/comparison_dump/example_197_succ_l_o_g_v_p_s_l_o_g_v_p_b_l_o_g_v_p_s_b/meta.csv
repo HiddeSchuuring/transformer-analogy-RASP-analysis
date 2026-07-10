@@ -1,0 +1,2 @@
+experiment_id,transformation,testlet,alphabet,A,B,C,string
+197,succ,unseen alphabets,e d r c z m a f i j h y w l o g v p s b u q n x k t,l o g v p s,l o g v p b,l o g v p s b,edrczmafijhywlogvpsbuqnxkt|logvps>logvpb|logvpsb

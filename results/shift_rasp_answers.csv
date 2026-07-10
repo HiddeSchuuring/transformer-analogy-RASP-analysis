@@ -1,0 +1,101 @@
+index,study,problem,A,B,C,old_D,rasp_D
+200,t h v > x p m,w n y s o > u i q t h,t h v,x p m,w n y s o,e v g a w,s o u i q
+201,d e f g > h i j k,l m n o p q > r s t u v w,d e f g,h i j k,l m n o p q,p q r s t u,p q r s t u
+202,h i j w l m n > o p q r k t u,d e f s h > i j w l m,h i j w l m n,o p q r k t u,d e f s h,k l m z o,w l m n o
+203,u f g > p i j,n o h q > b c t z,u f g,p i j,n o h q,q r k t,q b c t
+204,u v w > x y z,e h i > j k l,u v w,x y z,e h i,h k l,j k l
+205,e f g h > i j k l,j k l c > n o p q,e f g h,i j k l,j k l c,n o p g,n o p q
+206,s t u v > w x y b,i j k l > m n o p,s t u v,w x y b,i j k l,m n o p,m n o p
+207,i j k l > m n o h,r d u f g p i > j k l m n o h,i j k l,m n o h,r d u f g p i,v h y j k t m,g p i j k l m
+208,b m d e f g h > i j k l c n o,j k l c n o p > q r s t u v w,b m d e f g h,i j k l c n o,j k l c n o p,q r s j u v w,q r s t u v w
+209,b c d g > f e h i,c d g f > e h i j,b c d g,f e h i,c d g f,e f i h,e h i j
+210,h i a k b f > e j o p r g,b f e j o > p r g y u,h i a k b f,e j o p r g,b f e j o,c g f k p,r g y u d
+211,o p q > x s t,h v e k l > m n o p q,o p q,x s t,h v e k l,k y h n o,k l m n o
+212,e f a z g r k > w n y s o u i,s o u i q > t h v x p,e f a z g r k,w n y s o u i,s o u i q,a w c q y,v x p m j
+213,y z a > t u v,t u v > o p q,y z a,t u v,t u v,o p q,o p q
+214,j k p m n > o e h r s,j k p m n o > e h r s t u,j k p m n,o e h r s,j k p m n o,o p u r s t,o e h r s t
+215,j k l > m n o,i j k l > m n o p,j k l,m n o,i j k l,l m n o,l m n o
+216,j k l m > n o p q,z c d e f > g h i j k,j k l m,n o p q,z c d e f,d g h i j,f g h i j
+217,n o p q r > s t d v w,i j k l > m n o p,n o p q r,s t d v w,i j k l,n o p q,n o p q
+218,a b c > b c d,h i j > i j k,a b c,b c d,h i j,i j k,i j k
+219,b u d e > f g h i,g h i m k > l r n o p,b u d e,f g h i,g h i m k,k l m q o,k l r n o
+220,d v f r h a l > e b x c n w j,b x c > n w j,d v f r h a l,e b x c n w j,b x c,h d i,s t g
+221,u v w > q r s,q r s > m n o,u v w,q r s,q r s,m n o,m n o
+222,b c d g f > e h i j k,l m n o p q > r s t u v w,b c d g f,e h i j k,l m n o p q,q r s t u v,q r s t u v
+223,s t f n > w x y z,j r p q > o s t f,s t f n,w x y z,j r p q,n v t u,o s t f
+224,a s r d u > f g p i j,m n o h q > b c t z e,a s r d u,f g p i j,m n o h q,r s t m v,b c t z e
+225,d v f r > h a l e,b x c > n w j,d v f r,h a l e,b x c,o k p,w j p
+226,f g h > k l m,p q r > u v w,f g h,k l m,p q r,u v w,u v w
+227,s t u v > w e y z,r j k l > m n o p,s t u v,w e y z,r j k l,v n o p,m n o p
+228,m n o p > q r k t,d e f s h > i j w l m,m n o p,q r k t,d e f s h,h i j w l,h i j w l
+229,c d e > g h i,m n o > q r s,c d e,g h i,m n o,q r s,q r s
+230,p q z w > t c v y,i j k l > m n o p,p q z w,t c v y,i j k l,k l m n,m n o p
+231,n o e h > r s t u,a b c d q f g > l i j k p m n,n o e h,r s t u,a b c d q f g,e f g h u j k,q f g l i j k
+232,l m j r > p q o s,v g h d k i > l m j r p q,l m j r,p q o s,v g h d k i,z k l h o m,k i l m j r
+233,c b e f a z > g r k w n y,s o u > i q t,c b e f a z,g r k w n y,s o u,w s y,h v x
+234,k l m n > o p q r,m n o p q r s > t u v w x z y,k l m n,o p q r,m n o p q r s,q r s t u v w,q r s t u v w
+235,f n w > x y z,h d k i l > m j r p q,f n w,x y z,h d k i l,k g n l o,i l m j r
+236,i y k l > m n o p,n o p q r s > t u j w x v,i y k l,m n o p,n o p q r s,r s t u v w,r s t u j w
+237,f g p i j k > l m n o h q,g p i j > k l m n,f g p i j k,l m n o h q,g p i j,m v o p,m n o h
+238,p q r s > t d v w,c u e f g > h i j k l,p q r s,t d v w,c u e f g,g y i j k,g h i j k
+239,o p q r k t > u v c x y z,d e f s h > i j w l m,o p q r k t,u v c x y z,d e f s h,j k l y n,j w l m n
+240,l m n o p q > r s t u v w,m n o p q r s > t u v w x z y,l m n o p q,r s t u v w,m n o p q r s,s t u v w x y,s t u v w x z
+241,n d j o i > w u v b m,t f n d j > o i w u v,n d j o i,w u v b m,t f n d j,x j r h n,o i w u v
+242,d e f g > b i y k,e f g b > i y k l,d e f g,b i y k,e f g b,i j k f,i y k l
+243,l m n o > p q x s,o p q > x s t,l m n o,p q x s,o p q,s t u,s t u
+244,v e k l m > n o p q x,z j f g > h v e k,v e k l m,n o p q x,z j f g,e o k l,v e k l
+245,g l i j k p > m n o e h r,j k p m n o > e h r s t u,g l i j k p,m n o e h r,j k p m n o,l m r o p q,e h r s t u
+246,j k l > h i j,h i j > f g h,j k l,h i j,h i j,f g h,f g h
+247,o s t > f n w,g h d > k i l,o s t,f n w,g h d,x y u,k i l
+248,c h x l g > r q y k t,l g r > q y k,c h x l g,r q y k t,l g r,m h s,k t f
+249,h i j > k l m,a b c d e f > g h i j k l,h i j,k l m,a b c d e f,d e f g h i,d e f g h i
+250,n h u j p > c l e t s,y b w > n h u,n h u j p,c l e t s,y b w,i l g,u j p
+251,j h y > w l o,o g v p s b > u q n x k t,j h y,w l o,o g v p s b,e w l f i r,p s b u q n
+252,t u v > w x y,p q r s t > u v w x y,t u v,w x y,p q r s t,s t u v w,s t u v w
+253,x f g h > m i k e,j u b > q t n,x f g h,m i k e,j u b,m x e,t n c
+254,r s t > u v w,l m n o i q r > s t u v w x j,r s t,u v w,l m n o i q r,o p q r l t u,o i q r s t u
+255,m n o b q y > s t u v w x,j p l m n o b > q y s t u v w,m n o b q y,s t u v w x,j p l m n o b,p v r s t u h,b q y s t u v
+256,q r s > t u v,l m n o p q > r s t u v w,q r s,t u v,l m n o p q,o p q r s t,o p q r s t
+257,v i o f > g m y b,m y b w n h u > j p c l e t s,v i o f,g m y b,m y b w n h u,w i l g x r e,n h u j p c l
+258,g h i > j k l,n o p q r s > t u e w x y,g h i,j k l,n o p q r s,q r s t u v,q r s t u e
+259,d e f g > h i j k,s m u v > w x y z,d e f g,h i j k,s m u v,w q y z,w x y z
+260,n o p h > r s t u,f g b i j k m > c n o p h r s,n o p h,r s t u,f g b i j k m,j k f m n o q,j k m c n o p
+261,p q r > s t u,d e f g > h i j k,p q r,s t u,d e f g,g h i j,g h i j
+262,b c d i f a h > e j k l m n g,k l m > n g p,b c d i f a h,e j k l m n g,k l m,r s t,r s t
+263,r s t u > v w x y,p q r s t > u v w x y,r s t u,v w x y,p q r s t,t u v w x,t u v w x
+264,r s t u > z a y j,n k l m w f p > q r s t u z a,r s t u,z a y j,n k l m w f p,v s t u e n x,w f p q r s t
+265,g h i j k > l t n o p,a b c d e > f g h i j,g h i j k,l t n o p,a b c d e,f g h i j,f g h i j
+266,y o a > f r s,o a f r s > n u v w x,y o a,f r s,o a f r s,g s x j k,r s n u v
+267,p h b j k l > m y o a f r,i p h > b j k,p h b j k l,m y o a f r,i p h,z g y,l m y
+268,m n o p q > r s t u e,q r s t > u e w x,m n o p q,r s t u e,q r s t,v w x y,e w x y
+269,o p q r s > t u v w x,l b n o p q > r s t u v w,o p q r s,t u v w x,l b n o p q,q g s t u v,q r s t u v
+270,d e a g > h i j k,l m n o p > q r s t u,d e a g,h i j k,l m n o p,p q r s t,p q r s t
+271,g f k a m w > i l j y s t,w i l j > y s t d,g f k a m w,i l j y s t,w i l j,c o r p,t d b o
+272,k l m n o p q > r s t u v w x,g h b j k l > m n o p q r,k l m n o p q,r s t u v w x,g h b j k l,n o i q r s,n o p q r s
+273,k l m n > o i q r,c d e f g h p > b k l m n o i,k l m n,o i q r,c d e f g h p,g h i j k l t,g h p b k l m
+274,i j d > l m f,l m f o t > q r s b u,i j d,l m f,l m f o t,o p i r w,o t q r s
+275,o p h r s t > u z v x y l,b i j k > m c n o,o p h r s t,u z v x y l,b i j k,h o p q,n o p h
+276,g h p b k l > m n o i q r,p b k l m n o > i q r s t u v,g h p b k l,m n o i q r,p b k l m n o,v h q r s t u,o i q r s t u
+277,a c h > u v d,g t e s i j k > n m w f p a c,a c h,u v d,g t e s i j k,z m x l b c d,s i j k n m w
+278,f d k n o > p i c s t,d k n > o p i,f d k n o,p i c s t,d k n,i p s,i c s
+279,c d i > f a h,l m n g p > q r s t u,c d i,f a h,l m n g p,k l m f o,g p q r s
+280,g h i j k > l m n o p,l m n > o p q,g h i j k,l m n o p,l m n,q r s,q r s
+281,e r z j > u b q t,g h m i > k e r z,e r z j,u b q t,g h m i,q r w s,k e r z
+282,n r v > g f k,q h c p n r v > g f k a m w i,n r v,g f k,q h c p n r v,j a v i g k o,p n r v g f k
+283,m n o p q r > s t u v w x,c d e f > g h b j,m n o p q r,s t u v w x,c d e f,i j k l,b j k l
+284,x b c > d e v,r s t > u z a,x b c,d e v,r s t,k l m,u z a
+285,r g h q l f > d k n o p i,a b m j e > r g h q l,r g h q l f,d k n o p i,a b m j e,e f q n i,g h q l f
+286,h i j d > l m f o,u v w > x p z,h i j d,l m f o,u v w,y z a,p z |
+287,q r s b u > v w x p z,g h i j d l > m f o t q r,q r s b u,v w x p z,g h i j d l,l m n o i q,l m f o t q
+288,p l m n o b q > y s t u v w x,h i j p l m n > o b q y s t u,p l m n o b q,y s t u v w x,h i j p l m n,o p q w s t u,o b q y s t u
+289,f g b i > j k m c,p h r > s t u,f g b i,j k m c,p h r,t l v,t u z
+290,s p a x f g > h m i k e r,r z j u b > q t n c v,s p a x f g,h m i k e r,r z j u b,z h r c j,t n c v o
+291,k l b n o p > q r s t u v,o p q r s > t u v w x,k l b n o p,q r s t u v,o p q r s,u v w x y,u v w x y
+292,m j e r g h q > l f d k n o p,h q l > f d k,m j e r g h q,l f d k n o p,h q l,g p k,o p i
+293,i j k n m w > f p a c h u,h u v d > o y q z,i j k n m w,f p a c h u,h u v d,n a b j,q z | i
+294,g h b > j k l,k l m n o p q > r s t u v w x,g h b,j k l,k l m n o p q,n o p q r s t,n o p q r s t
+295,a e q d w > f g b i j,f g b i j k m > c n o p h r s,a e q d w,f g b i j,f g b i j k m,k l g n o p r,k m c n o p h
+296,n h u j p c > l e t s q a,y b w > n h u,n h u j p c,l e t s q a,y b w,w z u,j p c
+297,m n o p q > r s t u v,l m n > o p q,m n o p q,r s t u v,l m n,q r s,q r s
+298,j y l m > m n o p,h i j > y l m,j y l m,n o p q,h i j,l m n,l m n
+299,b v d f g h > h i j k l m,l m n o p > q r s t u,b v d f g h,i j k l m n,l m n o p,r s t u v,r s t u e
