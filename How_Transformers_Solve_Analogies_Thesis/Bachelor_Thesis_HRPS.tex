@@ -1,0 +1,1673 @@
+\documentclass[a4paper, 11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.8cm, right=1.8cm, columnsep=0.6cm]{geometry}
+\usepackage{booktabs}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt} 
+\usepackage{xcolor}
+\usepackage{afterpage}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{enumitem}
+\lstdefinestyle{rasp}{
+  basicstyle=\ttfamily\footnotesize,
+  commentstyle=\color{gray},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  frame=single,
+  breaklines=true,
+  showstringspaces=false,
+  morecomment=[l]{\#},
+}
+\usepackage{relsize}
+\usepackage{appendix}
+\usepackage{multicol}
+\usepackage{moresize}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[OT1]{fontenc}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage[backend=biber,style=authoryear,natbib=true]{biblatex}
+\addbibresource{references.bib}
+\usepackage{blindtext}
+
+\newcommand{\theTitle}{How Transformers Solve Analogies:  \\
+\vspace{0.5em}}
+\newcommand{\theSubTitle}{A RASP-Based Analysis of Letter-String Reasoning}
+
+\newcommand{\theAuthor}{Hidde R.P. Schuuring}
+
+\newcommand{\theStudentID}{13737287}
+
+
+\newcommand{\theSupervisor}{dr. Martha A.F. Lewis}
+
+\newcommand{\theInstitute}{
+Informatics Institute \\
+Faculty of Science\\
+University of Amsterdam\\
+Science Park 900 \\ 
+1098 XH Amsterdam 
+}
+
+\newcommand{\theDate}{Semester 2, 2025-2026}
+
+\begin{document}
+\pagestyle{empty}
+\begin{center}
+
+\vspace{2.5cm}
+
+
+\begin{Huge}
+\theTitle
+\end{Huge} \\
+
+\vspace{0.5 cm}
+
+\begin{Large}
+\theSubTitle
+\end{Large}
+
+\vspace{1.5cm}
+
+\theAuthor\\
+
+\theStudentID
+
+\vspace{1.5cm}
+
+Bachelor thesis\\
+Credits: 18 EC
+
+\vspace{0.5cm}
+
+
+Bachelor \textit{Kunstmatige Intelligentie} \\
+\vspace{0.25cm}
+\includegraphics[width=0.075\paperwidth]{uva_logo} \\
+\vspace{0.1cm}
+
+University of Amsterdam\\
+Faculty of Science\\
+Science Park 900\\
+1098 XH Amsterdam
+
+\vspace{2cm}
+
+\emph{Supervisor}\\
+
+
+\theSupervisor
+
+\vspace{0.25cm}
+
+
+\theInstitute
+
+\vspace{1.0cm}
+
+\theDate
+
+\end{center}
+\newpage
+
+\newpage
+\tableofcontents
+\newpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{plain} 
+
+\chapter*{Abstract}
+This thesis investigates what algorithm a transformer uses to solve letter-string analogy tasks. While transformers have been shown to solve such problems at human-level performance on standard alphabets, their performance drops when the alphabet is permuted, suggesting pattern-matching rather than genuine analogical reasoning. A small transformer trained with meta-learning across permuted alphabets overcomes this and generalises to unseen alphabets, but fails on transformations it was never trained on. To investigate the algorithm behind this behaviour, solutions written in RASP (a programming language whose operations correspond directly to transformer operations) are used as a reference point.
+Three sub-questions are addressed: whether the letter-string
+transformations can be implemented in RASP; whether a single
+RASP script can handle multiple letter-string transformations at
+once; and how the attention patterns of a RASP solution compare to
+those of the trained transformer. Results show that a unified RASP script can solve five transformation types from the same input without being told which task applies, and does so correctly across standard, permuted, and atypical alphabets. Comparing RASP and transformer attention reveals that the transformer reads its input much as RASP does. For certain trained tasks the transformer relies on a single head that closely matches a key RASP selector, and for new tasks the same head engages but no correct output is produced. These results suggest the transformer implements an algorithm partially similar to the RASP algorithm, handling information retrieval similarly but the exact handling of transformations remains unsolved.
+
+\chapter{Introduction}
+\section{Analogies}\label{sec:Analogies}
+
+An analogy is a comparison of relations rather than surface features. 
+Being able to make an analogy implies the ability to see that two situations, however different on the surface, share the same underlying relational structure. For example, the analogy ``a body is to hands like a tree is to leaves" does not imply that hands have similarities to leaves itself, but rather that the relations of the hand to the body and the leaves to tree are similar. Because the content of those concepts do not need to be related, analogies are often used to explain unknown concepts or structures by comparing them to more familiar ones, which allows for learning new concepts based on previous knowledge \citep{gentner1983structure}.
+\\
+Besides functioning as a linguistic device, \citet{hofstadter1995copycat} describe the ability of analogy making as ``quintessential mental activity" needed for fluidity of human concepts. According to \citet{hofstadter1995copycat} analogy-making is what allows concepts to be defined fluidly in new contexts, and understanding how a system makes analogies is therefore closely tied to understanding whether it has representations of concepts at all.
+
+To study analogy making and concept fluidity, letter-string analogies were introduced by \citet{hofstadter1995copycat}. Letter-string analogies work in the following way: Given an example transformation such as $\texttt{abc} \rightarrow
+ \texttt{abd}$, a solver must apply the same change to a new string, for instance answering \texttt{ijl} for \texttt{ijk}. Because the letters carry no meaning themselves, solving such a problem depends only on recognising the relational structure of the change and applying it to a new case. 
+ 
+ Letter-string analogies are deliberately simple and restrict analogy making to its essence. This makes them a clear yet effective test for the ability of analogical reasoning \citep{hofstadter1995copycat}.
+
+\section{Transformers}\label{sec:Transformers}
+If the ability to make analogies is so central to human cognition, it raises the question whether it is unique to humans or whether artificial intelligence systems can make the same analogies. In other words, if a system can recognize shared relational structure, this might suggest it possesses some capacity for the kind of conceptual understanding described earlier. 
+
+The main architecture that is used in modern AI models is the transformer. A transformer is a neural network that processes a sequence of tokens, such as letters or words, all at once rather than one after another. 
+Its defining characteristic is \emph{self-attention} which lets every position in the sequence access information directly from every other position, weighing how much each piece of information matters for the transformers' task. Stacking multiple attention layers allows the model to build up increasingly abstract representations of its input \citep{vaswani2017attention}.
+
+Transformers have been reported to solve letter-string analogy problems at human-level performance, suggesting they may possess the capacity for abstract analogical reasoning \citep{webb2023emergent}. 
+However, the models discussed in \citet{webb2023emergent} were only tested on the standard English alphabet. \citet{lewis2024counterfactual} introduced testing on counterfactual alphabets, alphabets that use the same letters as the standard english alphabet but with a different ordering. (e.g. a r c d e f g h i j p l m n o b q y s t u v w x k z)
+
+When the same models as in \citet{webb2023emergent} were tested on counterfactual alphabets, the performance of the models drops while human performance remains steady \citep{lewis2024counterfactual}. The inability to perform the same tasks on counterfactual alphabets suggests that the transformers are not performing actual analogies but rather that they are replicating sequences seen during training. 
+\citet{hellwig2025transformer} trained a small transformer specifically to solve analogies with counterfactual alphabets. After training on counterfactual alphabets, their model was able to perform the letter-string analogies it learned during training on alphabets it had never seen before. However, even though the transformer generalised to unseen alphabets, it was not able to do the same for unseen letter-string analogies. To understand why the transformer is not generalising to new transformations that are intuitive to humans, this thesis seeks to uncover which algorithm the trained transformer uses to perform analogy tasks. 
+
+\section{RASP as an analysis tool}\label{sec:RASP}
+The main feature of the transformer is its self-attention, which determines how much each position in the input attends to every other position when it produces its output. This relationship between positions can be visualised as a heatmap: a square matrix in which one axis represents the source positions (the positions being looked at) and the other represents the destination positions (the positions doing the looking). Each cell in the matrix is coloured coded to the attention weight between that pair of positions. A darker or brighter cell means stronger attention and a lighter cell means weaker attention \citep{vaswani2017attention}. For example, when a transformer processes the input \texttt{abc > abd | xyz}, a particular head might attend strongly from every position in the sequence back to the \texttt{>} token, in order to locate the boundary between the example input and output. In the heatmap, this appears as a bright column at the position of \texttt{>}, since every destination position is attending strongly to that one source position. (Figure \ref{fig:screenshot})
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figures/Screenshot 2026-07-09 at 03.37.55.png}
+    \caption{\textbf{Transformer attention head visualized} Attention weights of
+    layer 1, head 3 of the trained transformer, on a predecessor
+    example. Almost all positions attends
+    strongly to the same one source position (the \texttt{>} token), producing the bright vertical stripe.}
+    \label{fig:screenshot}
+\end{figure}
+
+A transformer has many layers and many heads per layer, each producing its own heatmap. Inspecting these visualisations allows us to ask what each head is specifically attending to and whether different heads specialise in different relationships between positions.
+
+Visualising the attention heads of a transformer provides insight into how it uses attention to solve a task. To compare this information, this thesis utilises the programming language RASP as a reference point for analysing those visualisations. 
+\\
+RASP can be thought of as an ``assembly language" for transformers. Any program written in RASP can, in theory, be implemented by a transformer \citep{weiss2021thinking}. This is because RASP's two core operations, \texttt{select} and \texttt{aggregate}, are defined to correspond directly to the attention and feed-forward operations a transformer encoder performs. A \texttt{select} operation compares every pair of positions in an input sequence under some condition and returns a boolean matrix of which positions match, which is the same operation an attention head performs when it decides which positions to attend to. An \texttt{aggregate} operation then reads values from the selected positions, which is the same operation a transformer performs when it weights and combines the values it has attended to. Because every RASP operation has a direct transformer equivalent, a RASP solution can be seen as a hypothesis for how a transformer might use its attention and feed-forward operations to solve a problem. 
+
+In this thesis, RASP is used to solve letter-string analogies, and the resulting solutions are then compared with those of the trained transformer from \citet{hellwig2025transformer}. RASP produces selector matrices (section 2.1) similar to attention heads in transformers. By writing RASP scripts for letter-string analogy problems and comparing their attention graphs with those of trained transformers, we can investigate which algorithm a transformer may have used and where its behaviour differs from a known RASP solution. 
+
+\section{Research Question}\label{sec:Research Question}
+
+The research question (RQ) and subquestions (SQ) of this thesis are:\\\\
+RQ: What algorithms do transformers use to complete letter-string analogy tasks?
+\begin{enumerate}[label=SQ\arabic*.]
+    \item Can the letter-string examples be implemented in RASP?
+    \item Can one RASP script handle multiple letter string problems?
+    \item Can we find structures in the model that imply that the model uses the same algorithm as we do in RASP? 
+\end{enumerate}
+
+
+\chapter{Background}
+
+\section{Letter-string analogies}\label{sec:background-letterstrings}
+
+The original letter-string analogy problem consists of two parts: an example transformation and a query. The example shows how one letter string is transformed into another. (e.g.\ \texttt{abc} $\rightarrow$
+\texttt{abd}) and the query is another letter string that an agent must perform the transformation on. 
+The task is to apply the same transformation to the letter string in the query as was applied in the example. Since the letters in the query string are usually not the same as in the example, the transformation must be inferred.
+\\\\
+\citet{lewis2024counterfactual} introduced letter-string analogies that, in addition to the example transformation and a query, contain an alphabet. By adding different counterfactual alphabets to the task, no previously learned context can be applied to the letter-string analogies to influence the results. With the alphabet added, the total input string then looks like Fig~\ref{fig: ls-input}:
+
+
+\begin{figure}[H]
+\label{fig: ls-input}
+\centering
+\begin{tikzpicture}[
+  seg/.style={rectangle, draw, rounded corners, minimum height=8mm, font=\ttfamily\small},
+  lbl/.style={rectangle, draw, rounded corners, align=center, font=\small,
+              minimum height=12mm, inner sep=4pt},
+  arr/.style={-{Stealth[length=2mm]}}
+]
+
+% the raw string, split into three colored segments, with small gaps
+\node[seg, fill=blue!8, draw=blue!50, minimum width=68mm]
+  (alpha) {arcdefghijplmnobqystuvwxkz};
+\node[seg, fill=violet!8, draw=violet!50, minimum width=30mm, right=2mm of alpha]
+  (example) {arc $>$ ard};
+\node[seg, fill=orange!8, draw=orange!50, minimum width=22mm, right=2mm of example]
+  (query) {def};
+
+% labels below, each sized to its own segment, with matching gaps
+\node[lbl, fill=blue!5, text width=68mm, below=14mm of alpha] (alphaL)
+  {Alphabet};
+\node[lbl, fill=violet!5, text width=30mm, below=14mm of example] (exL)
+  {Example};
+\node[lbl, fill=orange!5, text width=22mm, below=14mm of query] (qL)
+  {Query};
+
+\draw[arr] (alpha.south) -- (alphaL.north);
+\draw[arr] (example.south) -- (exL.north);
+\draw[arr] (query.south) -- (qL.north);
+
+\node[font=\footnotesize, below=8mm of exL, xshift=10mm]
+  {Separated by \texttt{|} and \texttt{>} tokens};
+
+\end{tikzpicture}
+\caption{The three segments of a letterstring analogy with counterfactual alphabet: the alphabet, the
+example transformation, and the query to be solved.}
+\label{fig:input-format}
+\end{figure}
+
+
+This thesis considers 6 of the 10 letter string analogies introduced by \textcite{hellwig2025transformer} summarised in Table~\ref{tab:task-logic}. Successor (\textsc{succ}) and predecessor
+(\textsc{pred}) replace a single letter at one end of the string with its
+alphabetic neighbour. Shift (\textsc{shift}) applies the same fixed offset
+to every letter in the string. Sort (\textsc{sort}) reorders the letters of
+the string into alphabetical order. Fix (\textsc{fix}) repairs a single
+letter that breaks an otherwise alphabetical order. Reverse (\textsc{reverse})
+mirrors the order of the string.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{} l l X c c @{}}
+\toprule
+\textbf{Task} & \textbf{Example} & \textbf{Natural-language logic} & \textbf{Alphabet?} & \textbf{How many letters change} \\
+\midrule
+ 
+SUCC &
+\texttt{ghi $\rightarrow$ ghj} &
+Replace the last letter with its successor in the alphabet. &
+Yes &
+last \\
+ 
+PRED &
+\texttt{bcd $\rightarrow$ acd} &
+Replace the first letter with its predecessor in the alphabet. &
+Yes &
+first \\
+ 
+SHIFT &
+\texttt{abc $\rightarrow$ def} &
+Advance every letter by the same fixed offset, inferred from the example. &
+Yes &
+all \\
+ 
+SORT &
+\texttt{rtsu $\rightarrow$ rstu} &
+Reorder the letters into ascending alphabetical order. &
+Yes &
+2 \\
+ 
+FIX &
+\texttt{abwd $\rightarrow$ abcd} &
+Replace the single letter that fits neither its predecessor nor its successor with the one that completes the run. &
+Yes &
+1 \\
+ 
+REVERSE &
+\texttt{abc $\rightarrow$ cba} &
+Reverse the order of the input string. &
+No &
+all (even) / all-1 (uneven) \\
+ 
+\bottomrule
+\end{tabularx}
+
+\caption{Letter-string transformations, their underlying logic, and two
+properties that shape the corresponding RASP program: whether the task needs
+knowledge of \emph{alphabet order}, and the \emph{scope} of the change. Note that REVERSE is the only
+task whose script doesn't require knowledge of the alphabet.}
+\label{tab:task-logic}
+\end{table}
+
+\section{Transformers}
+
+\subsection{The Transformer Architecture}
+\textcite{vaswani2017attention} introduced the Transformer as the successor to the previously dominant recurrent neural networks (RNNs). Information in RNNs can only flow between two points in the network by passing through each node in between them. Each hidden state is computed as a function of the previous hidden states, making the computation sequential. Calculating the relation between two nodes requires as many steps as there are nodes between them, which restricts parallelisation during training and becomes computationally inefficient for long sequences. 
+
+The transformer instead relies entirely on an attention-based architecture. Each node can look at all other nodes directly, without going through any intermediate nodes. Each node has a constant number of computational steps to any other node, which allows for parallelisation.
+
+Transformers consist of layers of attention. An attention layer maps a set of query vectors $Q$, key vectors
+$K$, and value vectors $V$ to an output by comparing each query against every key and using the result to weight the values: 
+\begin{equation}
+\mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V,
+\end{equation}
+    where $d_k$ is the dimensionality of the keys \citep{vaswani2017attention}
+The Softmax function takes the calculations and projects them over a distribution of attention weights over the input positions. This creates a matrix that can be visualised as a heatmap and later compared with the RASP program in this thesis. Such a matrix is called an attention head, and an attention layer can consist of $h$ such heads. These heads run in parallel, and their results are concatenated, allowing each head to specialise in a different relation between positions in the model. 
+
+\begin{equation}
+\mathrm{MultiHead}(Q,K,V) = \mathrm{Concat}(\mathrm{head}_1,\dots,\mathrm{head}_h)W^O,
+\qquad
+\mathrm{head}_i = \mathrm{Attention}(QW_i^Q, KW_i^K, VW_i^V)
+\end{equation}
+\citep{vaswani2017attention}. Each attention sub-layer is followed by a
+position-wise feed-forward network applied identically at every position,
+giving the layer a way to further transform what attention has gathered
+\citep{vaswani2017attention}. An encoder-decoder transformer stacks several
+such layers: the encoder processes the input sequence into a sequence of
+representations, and the decoder generates the output sequence one token at
+a time, attending both to its own previous outputs and to the encoder's
+representations \citep{vaswani2017attention}.
+
+\subsection{The Hellwig Model}
+This thesis compares RASP against a small transformer trained by \citet{hellwig2025transformer} specifically on letter-string analogies.
+The model uses the same encoder-decoder architecture as \citet{lake2023generalization}, itself a standard sequence-to-sequence
+transformer in the style of \citet{vaswani2017attention}, but at a much smaller scale. 
+The model consists of three attention layers in both the encoder and the decoder, with eight heads per layer. 
+It uses 128-dimensional letter embeddings and a 512-dimensional feed-forward layer between attention blocks.
+
+\paragraph{Input} 
+Each training example is a single sequence containing the alphabet, one example transformation, and a query, separated by special tokens: 
+Two separators and an arrow token.
+The encoder's vocabulary consists of the 26 letters of the standard alphabet, a padding token, the separator token, and the arrow token; the
+decoder shares this vocabulary but additionally has start- and
+end-of-sequence tokens \citep{hellwig2025transformer}.
+
+\paragraph{Training.}
+The model is trained using Meta-Learning for Compositionality (MLC),
+introduced by \citet{lake2023generalization} as a training procedure
+in which a model is repeatedly presented with a small set of examples defining a task, and must infer and apply the rule those examples demonstrate to a new query instead of learning a fixed task directly. 
+\citet{hellwig2025transformer} apply this same meta-learning procedure
+to letter-string analogies: training examples are drawn from many
+different permuted alphabets rather than a single fixed alphabet, and
+because the identity of the alphabet changes across episodes, the
+model is again forced to infer the transformation from the given
+example in context rather than memorising fixed letter-to-letter
+mappings. This process allows for a general, alphabet-independent mechanism to be learned.\citet{lake2023generalization}
+
+\citet{hellwig2025transformer} additionally find that including simple copy
+tasks in training improves performance on seen alphabets, and
+that exposing the model to more permuted alphabets during training improves its ability to generalise to entirely new, unseen alphabets at test time.
+
+\paragraph{Results.} Trained this way, the model reliably solves the
+transformations it was trained on. It also generalises well to new alphabets when
+trained on varied sets of permuted alphabets, and outperforms
+the GPT model on the same letter-string analogy tasks. Importantly, it generalises only moderately well to new
+combinations of trained transformations, and fails to generalise to
+transformations it has never seen during training.
+
+\section{RASP}\label{sec:RASP}
+RASP (Restricted Access Sequence Processing language) is a programming language which has limited operations that are designed to match the operations available to a transformer. 
+\citep{weiss2021thinking}. RASP only allows operations that a transformer could plausibly carry out with
+attention and feed-forward computation. This is what makes a RASP program a
+reference point for transformer computation.
+
+  \subsection{Selectors, aggregation, and feed-forward operations}
+The two main operations in RASP programs are the select and aggregate operators. 
+A \texttt{select} takes a query sequence, a key sequence and a comparison operator (e.g. ``=") and applies that operator to the sequences. The select operation then returns an $N\times N$ boolean matrix called a ``selector" where a position is marked true wherever the condition holds between the corresponding query and key position. 
+This selection matrix can be analysed in the same way as an
+attention pattern, the only difference being that the RASP output is binary and thus shows sharp markings, whereas an actual attention pattern is a distribution and shows results on a gradient.
+
+The second main operation is \texttt{aggregate}. \texttt{aggregate} takes a selector and a string of values. For each row of the selector, it then averages the values of the columns that are marked true. If none are true in that row, the aggregate will return a zero for that row.
+
+The two operators are usually used as a combination where \texttt{select} is used to find or compare positions and \texttt{aggregate} is used to copy or combine values into new positions.
+RASP programs also support ordinary element-wise operations, such as addition or comparison
+over sequences of values, which correspond to the position-wise
+feed-forward computation a transformer performs between attention
+operations \citep{weiss2021thinking}.
+
+
+\subsection{RASP's attention analysis in comparison}
+
+Because each \texttt{select} operation in a RASP program corresponds to a
+specific pattern of positions being attended to, a RASP
+program can be visualised in the same way as a transformer. The key difference from the
+transformer's attention heatmaps is that RASP's selection matrices are
+binary rather than continuous since
+\texttt{select} is defined as a boolean comparison rather than a learned weighting. In practice, this means looking for vaguer or more spread-out patterns in the transformer's attention graph. The method chapter (Section~\ref{sec: Comparison-to-transformer}) describes how this comparison is made:  Qualitatively through visualisations of
+corresponding heads and selectors, and quantitatively through correlating
+attention weights across many inputs.
+
+\section{Dataset}\label{sec:The-data}
+A new dataset was constructed containing 100 examples for each of the 6 tasks discussed in Section~\ref{sec:background-letterstrings}.
+The data was drawn from the validation set of the transformer in \citet{hellwig2025transformer} and thus follows the input format described in Section~\ref{sec:background-letterstrings}: an alphabet, an example transformation, and a query, drawn from the same letter-string analogy domain as \citet{hellwig2025transformer}. A 50/50 split was made between seen and unseen alphabets per task. All RASP scripts and the trained transformer are evaluated on that dataset. 
+Every example was confirmed to exist in the transformer's validation set, and no query mapped to more than one alphabet, ensuring that each RASP example corresponds to exactly one transformer example. 
+
+\section{Background: Summary}
+This chapter introduced the theoretical foundation of this thesis. Letter-string analogies provide a test for analogical reasoning in which the correct answer depends entirely on recognising the relational structure of an example transformation and applying it to a new string, independent of any previous knowledge. The Hellwig model is a small encoder-decoder transformer trained with meta-learning across many permuted alphabets, which allows it to generalise to unseen alphabets, but not to transformations it was never trained on. RASP is a programming language whose operations are restricted to what a transformer can compute. Therefore, the RASP programs in this thesis provide a hypothesis about how a transformer could solve a given task. The analyses in the following chapters use these three components together: RASP programs are written for each letter-string transformation (or combination) and used as reference algorithms, their attention patterns are compared to those of the Hellwig model, and the differences between the two are used to investigate what algorithm the transformer has actually learned.
+
+
+\chapter{Method}
+
+\section{Programming the RASP Algorithms}
+
+\subsection{Processing the input}\label{sec:input-processing}
+Every RASP script in this thesis, whether individual or unified, begins
+with the same input processing stage. This stage is described once here
+and referred to in all following sections.
+
+The input to every script is a single string containing three segments
+separated by two \texttt{|} tokens and one \texttt{>} token
+(Figure~\ref{fig:input-format}). The input processing stage identifies the boundaries of these
+three segments and maps every letter to its rank in the given alphabet.
+It uses six selectors, described in Table~\ref{tab:input-selectors}.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{} l l p{7cm} @{}}
+\toprule
+\textbf{Selector} & \textbf{Produces} & \textbf{Function} \\
+\midrule
+\texttt{gtslct} & \texttt{y\_aggr} & Locates the \texttt{>} token; marks the boundary between example input and example output. \\
+\texttt{ppslct} & --- & Locates both \texttt{|} separators. \\
+\texttt{p1slct} & \texttt{x\_aggr} & Restricts \texttt{ppslct} to the \texttt{|} before \texttt{>}; gives the end of the alphabet segment. \\
+\texttt{p2slct} & \texttt{z\_aggr} & Restricts \texttt{ppslct} to the \texttt{|} after \texttt{>}; gives the start of the query. \\
+\texttt{matchslct} & --- & Matches every token in the input against every other token sharing the same letter, anywhere in the string. This is the selector referenced throughout the Results chapter as \texttt{matching}. \\
+\texttt{fstind} & \texttt{yiy} & Restricts \texttt{matchslct} to matches within the alphabet segment (\texttt{indices} $<$ \texttt{x\_aggr} $+$ 1), so that every token's match resolves to its alphabet rank. \texttt{fstind} itself is not separately scored or visualised in this thesis; it exists only to produce \texttt{yiy}. \\
+\bottomrule
+\end{tabular}
+\caption{The six selectors of the shared input processing stage and the
+variables they produce. All RASP scripts begin with these six operations before performing any task-specific
+computation.}
+\label{tab:input-selectors}
+\end{table}
+ 
+\paragraph{Step 1: Locate the section boundaries}
+\texttt{gtslct} finds the \texttt{>} token by comparing every token
+against \texttt{>}. The index of this token is stored as \texttt{y\_aggr}
+and marks the boundary between the example input and example output.
+ 
+\texttt{ppslct} finds both \texttt{|} tokens by comparing every token
+against \texttt{|}. Since there are two, \texttt{p1slct} restricts to
+the one that appears before \texttt{>} and \texttt{p2slct} to the one
+that appears after. Their indices are stored as \texttt{x\_aggr} (end of
+the alphabet) and \texttt{z\_aggr} (end of the example, start of the
+query). Together, \texttt{x\_aggr}, \texttt{y\_aggr}, and \texttt{z\_aggr}
+divide the input into its three segments.
+ 
+\paragraph{Step 2: Map every letter to its alphabet rank.}
+\texttt{fstind} maps every token in the entire input to its rank in the
+given alphabet. It does this by matching each token against every position
+in the alphabet segment (\texttt{indices} $<$ \texttt{x\_aggr} $+$ 1).
+Since each letter appears exactly once in the alphabet, this selects
+exactly one key per query: the position of that letter in the alphabet.
+Aggregating over this selection reads off the index of that position,
+which is the letter's rank. The result, stored as \texttt{yiy}, is
+available for every token in the entire input — alphabet, example, and
+query alike.
+ 
+Because \texttt{fstind} always reads ranks from the alphabet segment
+actually present in the input, the rank of any letter is determined
+entirely by the ordering given in that input rather than by any
+fixed, hard-coded lookup. Swapping in a permuted or atypical alphabet
+changes every rank computation automatically, without any modification
+to the script. This is the mechanism that makes all RASP scripts in this
+thesis alphabet-independent (Sub-question 2).
+ 
+\noindent After this stage, every script has three boundary indices
+(\texttt{x\_aggr}, \texttt{y\_aggr}, \texttt{z\_aggr}) and a rank
+sequence (\texttt{yiy}) available at every position. The second stage
+of each script uses these to perform its task-specific computation, as
+described in the following sections.
+
+\subsection{Individual letter-string analogies}
+
+To prove that the letterstring analogies can be solved by RASP, a separate script was made for each of the 6 transformations in Table~\ref{tab:task-logic}. Each script begins with the shared input processing stage described in Section~\ref{sec:input-processing} after which the boundary indices and alphabet ranks are used for task-specific computations in the second stage. 
+
+%part two script
+The second stage applies the arithmetic specific to each transformation. All five scripts read some property of the example that is specific to that transformation and use it to determine what the corresponding query letters should be. Despite their different transformation computations, all six scripts share the same structure: read from the example, compute a target for each query position, look up the corresponding letter in the alphabet, and write it to the output. The technical implementation of the second stage for each individual script is given in Appendix~\ref{app: Rasp-scripts}.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\label{tab:task-logic}
+\begin{tabularx}{\textwidth}{@{} l X X @{}}
+\toprule
+\textbf{Task} & \textbf{What is read from the example} & \textbf{Arithmetic applied to the query} \\
+\midrule
+SUCC & Alphabet-index difference between the last letter of the example input and output. & Add the same offset to the last query letter. \\
+PRED & Alphabet-index difference between the first letter of the example input and output. & Add the same offset to the first query letter. \\
+SHIFT & Alphabet-index difference between the first letter of the example input and output. & Add the same offset to every query letter. \\
+SORT & --- (no offset is read from the example). & Count, for each query letter, how many other query letters have a smaller alphabet index; use this count as the letter's new position. \\
+FIX & Whether the example output forms a consecutive alphabetic run while the example input does not. & Find the query letter consistent with neither its predecessor nor its successor and replace it with the letter that completes the run. \\
+REVERSE & --- (no alphabet information is read). & Map each query position to its mirror position and copy the token found there. \\
+\bottomrule
+\end{tabularx}
+\caption{How the six single-task RASP scripts differ in their second
+stage, after the shared first stage has determined each token's region
+and alphabet position.}
+\label{tab:task-arithmetic}
+\end{table}
+
+\subsection{The Unified Script}\label{sec:Unified-Script}
+To test whether a single RASP script can handle multiple transformation types without knowledge of which task it needs to perform, a unified script was designed by combining all the individual RASP scripts into one \texttt{Unified.rasp} script. 
+
+The script is built in three stages, as shown in the flowchart in Figure \ref{fig:unified-flow}. 
+The first stage is the input processing, which is described in section \ref{sec:input-processing}. The second stage is dedicated to transformation detection and computation. In this stage, the script tests the example keys for each transformation and produces a measurement score, assigning 1 to that transformation if it is detected in the example. Each transformation is also computed in parallel at this stage. The last stage is selecting the transformation to apply based on the computed measurement scores from stage two. The final transformation is then produced as the output. 
+
+All three candidate outputs are always computed, regardless of which transformation is detected. A transformer processes every input through all of its weights on every forward pass. This means it has no way to inspect the input, decide which task applies, and refrain from computing the other possible options. RASP shares this same constraint. As a result, every transformation pathway must be computed in parallel for every input, and only the final selection step determines which result is used.
+
+A full step-by-step description of each detection and computation 
+pathway is given in Appendix~\ref{app:unified-detail}.
+\\\\
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=10mm,
+  stage/.style={rectangle, rounded corners, draw, align=center,
+                text width=112mm, minimum height=11mm,
+                font=\small, inner sep=6pt},
+  branch/.style={rectangle, rounded corners, draw, align=center,
+                 text width=34mm, minimum height=18mm, font=\small},
+  arr/.style={-{Stealth[length=2mm]}}
+]
+
+\node[stage] (s1)
+  {Stage 1: parse input\\
+   {\scriptsize separators $\cdot$ alphabet ranks}};
+
+\node[stage, below=10mm of s1] (s2)
+  {Stage 2: detect and compute all pathways in parallel};
+
+\node[branch, below=16mm of s2, xshift=-40mm] (rev)
+  {Reverse\\{\scriptsize mirror score,\\mirror output}};
+\node[branch, right=8mm of rev] (fix)
+  {Fix\\{\scriptsize consec.\ score,\\repaired output}};
+\node[branch, right=8mm of fix] (shift)
+  {Shift/pred/succ\\{\scriptsize offset score,\\offset output}};
+
+\node[stage, below=18mm of fix] (s3)
+  {Stage 3: select\\{\scriptsize highest detection score wins}};
+
+\node[stage, below=10mm of s3, text width=38mm] (out) {Output};
+
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2.south) -| (rev.north);
+\draw[arr] (s2.south) -| (fix.north);
+\draw[arr] (s2.south) -| (shift.north);
+
+\draw[arr] (rev.south)   |- (s3.north);
+\draw[arr] (fix.south)   -- (s3.north);
+\draw[arr] (shift.south) |- (s3.north);
+
+\draw[arr] (s3) -- (out);
+\end{tikzpicture}
+\caption{The three stages of the unified RASP script. Stage~1 parses
+the input and maps letters to alphabet ranks. Stage~2 computes a
+detection score and a candidate output for reverse, fix, and
+shift/predecessor/succ in parallel. Sort is excluded, since it cannot
+be structurally distinguished from a per-position offset using only
+the example pair (Section~\ref{sec:results-rasp-coverage}). Stage~3
+selects the pathway with the highest detection score and produces it
+as the output.}
+\label{fig:unified-flow}
+\end{figure}
+
+\section{Comparison to the transformer}
+\label{sec: Comparison-to-transformer}
+
+The unified script computes every transformation pathway in parallel and selects one based on detection scores, requiring a number of feed-forward computations to detect and choose the transformation to apply. This makes it a messy reference point for comparing individual attention heads, since it is not plausible that the transformer operates in a similar way. 
+
+A separate script was therefore written that combines only predecessor, successor, and shift. These three tasks share a single offset mechanism and differ only in which query positions that offset is applied to, making the combined script simpler. This script provides a more plausible hypothesis about the algorithm a trained transformer learns, since it requires only one matching head and one offset mechanism rather than parallel detection pathways.
+
+\subsection{Predecessor, Successor, and Shift}\label{sec:Comparison:Predsucshift}
+
+The predecessor/successor/shift script combines three closely related
+transformations into one program, designed specifically for
+comparison against \citet{hellwig2025transformer}'s trained
+transformer. \citet{hellwig2025transformer} identify a single attention head in
+their trained transformer, head 7 in the second encoder layer,
+that implements what they call the \emph{matching operation}: the
+same letter is attended to across its differently-roled occurrences
+in the example input and example output. They confirm this head's
+causal role using attention-pattern patching. 
+This script includes a RASP equivalent of that head: the
+\texttt{aligned\_match} selector, which checks, for each example
+output position, whether it matches its aligned input position. The
+three tasks share this same alignment step and differ only in how the
+resulting offset is applied to the query, making the script a
+plausible hypothesis for the algorithm the trained transformer might
+actually implement, rather than the parallel, multi-pathway
+structure the unified script uses. The script works in four
+steps, illustrated in Figure~\ref{fig:pss-selectors}.
+
+\paragraph{Step 1: Compute the per-position offset.}
+This is the same as for all other scripts and is explained in Section \ref{sec:input-processing}
+ 
+\paragraph{Step 2: Compute the per-position offset.}
+\texttt{ex\_in\_slct} aligns each example output position to its
+corresponding example input position and reads off the alphabet-rank
+difference between them. This gives a per-position offset vector
+describing, letter by letter, how the example input was transformed into
+the example output.
+ 
+\paragraph{Step 3: Detect the transformation type.}
+\texttt{aligned\_match} checks, for each example output position, whether
+the letter there is identical to its aligned input letter. If both the
+first and last positions changed, a shift transformation is recognised.
+If only the first position changed, it is a predecessor transformation. If only the
+last changed, it is a successor transformation. \texttt{first\_out\_slct} and
+\texttt{last\_out\_slct} read the match status at the first and last
+output positions to make this determination.
+ 
+\paragraph{Step 4: Apply the offset to the query.} Depending on the detected transformation type, \texttt{left\_align\_slct} (predecessor), \texttt{off\_first} (shift), or \texttt{right\_align\_slct} (successor) computes an offset for the query, since a compiled architecture cannot conditionally skip positions. For predecessor and successor, this offset is zero everywhere except at one position: the alignment maps each query position to its counterpart in the example output, and since only one letter in the example output changed (Step 3), it will only be applied to the query position aligned to that changed letter. For shift, \texttt{off\_first} applies the same offset for all positions, since every example output letter changed by the same amount. \texttt{final\_slct} then looks up the letter at each position's resulting alphabet rank and writes it to the output.
+
+\usetikzlibrary{arrows.meta, positioning, calc}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=10mm,
+  box/.style={rectangle, rounded corners, draw, align=center,
+              text width=42mm, minimum height=11mm, font=\small,
+              inner sep=2pt},
+  branch/.style={box, text width=30mm},
+  arr/.style={-{Stealth[length=2mm]}}
+]
+\node[box] (parse) {Parse layout\\{\scriptsize\ttfamily gtslct, ppslct, p1slct, p2slct, matchslct}};
+\node[box, below=of parse] (rank) {Letter $\rightarrow$ rank\\{\scriptsize\ttfamily fstind}};
+\node[box, below=of rank] (offset) {Per-position offset\\{\scriptsize\ttfamily ex\_in\_slct}};
+
+\node[branch, below=20mm of offset, xshift=-45mm] (uniform)
+  {Uniform shift\\{\scriptsize\ttfamily off\_first}};
+\node[branch, right=10mm of uniform] (pred)
+  {Predecessor\\{\scriptsize\ttfamily left\_align\_slct}};
+\node[branch, right=10mm of pred] (succ)
+  {Successor\\{\scriptsize\ttfamily right\_align\_slct}};
+\node[branch, right=10mm of succ] (detect)
+  {Detect change type\\{\scriptsize\ttfamily aligned\_match,\\matched\_first/last}};
+
+\node[box, below=20mm of pred] (select) {Select query offset\\{\scriptsize using detection result}};
+\node[box, below=of select] (apply) {Output answer\\{\scriptsize\ttfamily final\_slct}};
+
+\draw[arr] (parse) -- (rank);
+\draw[arr] (rank) -- (offset);
+
+\draw[arr] (offset.south) -| (uniform.north);
+\draw[arr] (offset.south) -| (pred.north);
+\draw[arr] (offset.south) -| (succ.north);
+\draw[arr] (offset.south) -| (detect.north);
+
+% All four converge on select, each landing exactly on its boundary:
+% uniform/detect on the side edges, pred/succ on two symmetric points
+% along the top edge, so the two middle arrows mirror each other.
+\draw[arr] (uniform.south) |- (select.west);
+\draw[arr] (pred.south)    |- ($(select.north)+(-8mm,0)$);
+\draw[arr] (succ.south)    |- ($(select.north)+(8mm,0)$);
+\draw[arr] (detect.south)  |- (select.east);
+
+\draw[arr] (select) -- (apply);
+\end{tikzpicture}
+\caption{Selectors of the predecessor/successor/shift script, grouped
+by stage. Structural selectors parse the input;
+\texttt{fstind} restricts \texttt{matchslct} to alphabet-rank
+lookups, and \texttt{ex\_in\_slct} computes per-position offsets.
+Three candidate offsets (uniform shift, predecessor, successor) are
+computed unconditionally in parallel with detection, since a compiled
+architecture cannot skip computation based on the input; only the
+selection step uses the detection result to choose which candidate
+becomes \texttt{final\_slct}.}
+\label{fig:pss-selectors}
+\end{figure}
+
+Table \ref{tab:pss-selectors} below lists every selector in the script together with the operation it performs. These selectors serve as the reference points against which the trained transformer's attention heads are correlated later.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{} l p{9cm} @{}}
+\toprule
+\textbf{Selector} & \textbf{Function} \\
+\midrule
+\texttt{gtslct}          & Locates the \texttt{>} token; marks the boundary between example input and output. \\
+\texttt{ppslct}          & Locates both \texttt{|} separators. \\
+\texttt{p1slct}          & Restricts to the first \texttt{|} (before \texttt{>}); gives the end of the alphabet. \\
+\texttt{p2slct}          & Restricts to the second \texttt{|} (after \texttt{>}); gives the start of the query. \\
+\texttt{matchslct}       & Matches every token in the input against every other token sharing the same letter. \\
+\texttt{fstind}          & Restricts \texttt{matchslct} to the alphabet segment, so every token resolves to its alphabet rank. \\
+\midrule
+\texttt{ex\_in\_slct}    & Aligns each example output position to its corresponding example input position; used to compute the per-position offset. \\
+\texttt{aligned\_match}  & Checks whether each example output letter is identical to its aligned input letter; used to detect which positions changed. \\
+\texttt{matched\_first}  & Reads the match status at the first example output position; distinguishes predecessor from shift. \\
+\texttt{matched\_last}   & Reads the match status at the last example output position; distinguishes successor from shift. \\
+\midrule
+\texttt{left\_align\_slct}  & Aligns each query position to the left end of the example; used for predecessor. \\
+\texttt{off\_first}         & Reads the offset at the first example output position; used for uniform shift. \\
+\texttt{right\_align\_slct} & Aligns each query position to the right end of the example; used for successor. \\
+\texttt{final\_slct}        & Looks up the letter at the target alphabet rank and writes it to the query output. \\
+\bottomrule
+\end{tabular}
+\caption{Selectors in the predecessor/successor/shift script and their
+functions, grouped by stage. The structural selectors (rows 1--6) are
+shared with the individual task scripts. The relational selectors
+(rows 7--10) read the transformation from the example. The output
+selectors (rows 11--14) apply it to the query.}
+\label{tab:pss-selectors}
+\end{table}
+
+\subsection{Head-selector correlation}\label{sec: method: head-selector correlation}
+To compare the RASP program described in Section~\ref{sec:Comparison:Predsucshift} with the trained transformer, this thesis examines the correlation between attention patterns in each head and the RASP selectors. For each example in the dataset (Section~\ref{sec:The-data}), the attention graphs of both the RASP program and the transformer were generated from the same input. To quantify correlation automatically, this thesis adapts a method for scoring how much of a transformer head's attention mass falls on the positions a given RASP selector marks as true. The score checks, at every position where the selector fires, what fraction of that head's attention is spent on exactly those positions versus everywhere else. This score is averaged across all firing positions, resulting in a single number per head, per selector. The exact equation is shown in Equation~\ref{eq:score}.
+
+\begin{equation}
+\text{score}(h,s) = \frac{1}{|R_s|} \sum_{i \in R_s}
+\frac{\displaystyle\sum_{(i,j)\in\mathcal{S}} A_h[i,j]}
+{\displaystyle\sum_{j} A_h[i,j]}
+\label{eq:score}
+\end{equation}
+\noindent where $A_h[i,j]$ is the attention weight of transformer
+head $h$ from destination position $i$ to source position $j$,
+normalised by the row's total attention mass. A score of 1 means the
+head places all of its attention, at every position the selector
+fires, exactly on the positions RASP selects; a score near 0 means it
+places almost none.
+\\\\
+A similar approach was used by \textcite{vig2019analyzing}, who
+measured, per layer, the proportion of attention mass falling on
+token pairs sharing a given dependency relation against a baseline
+proportion of pairs sharing that relation independent of attention;
+our score/chance formulation applies the same comparison at the level
+of individual RASP selectors rather than linguistic
+relations.
+Because selectors differ in how many positions they mark, these scores are not directly comparable
+across selectors. We therefore compute a chance score: the score a head would achieve if its attention
+were spread uniformly over all n positions.
+\begin{equation}
+\text{chance}(s) = \frac{1}{|R_s|} \sum_{i \in R_s} \frac{|S_i|}{n},
+\qquad S_i = {, j : (i,j) \in \mathcal{S} ,}
+\label{eq:chance}
+\end{equation}
+
+\noindent We evaluate the correlation by subtracting the chance score from the original score and call the final metric \emph{Alignment}: $Alignment=score(h,s)-chance(s)$. Evaluating based on \emph{Alignment} guarantees that the attention mass a head places on the selector's target positions is above what uniform attention would predict. 
+\\\\ 
+
+
+\section{Ablations}
+The similarity score analysis identifies which transformer heads most 
+closely resemble each RASP selector, but resemblance alone does not 
+establish that a head is actually responsible for the model's output. 
+Ablation tests this causality by directly removing a head's contribution from the model and 
+measuring the effect on the output. The following sections describe how ablations were applied in this thesis and what evaluation metrics were used to analyse the effect on the model's output. 
+
+\subsection{Head Ablations}\label{sec:head-ablations}
+
+%Heads
+To test whether the heads identified by the similarity score analysis are
+not just similar to a RASP selector but are causally necessary for
+the transformer to produce its output, each encoder head was ablated
+individually on every input of the dataset. Head ablation is a standard technique in mechanistic interpretability for testing whether a given attention head is causally important for a model's output \citep{michel2019sixteen}. By removing a head's contribution and measuring the effect on the output, it is possible to distinguish heads that carry information the model actually uses from heads that have little to no influence on the result.
+
+\paragraph{Ablation procedure.}
+Ablating a head means zeroing the columns of the attention output
+projection that correspond to that head. This removes
+the head's contribution to the residual stream while leaving all other
+heads in the same layer intact. After each ablation, the model is run on the same input. The ablated output is then compared against the model's output with all heads intact, to measure how much the ablation changes the model's behaviour.
+
+\paragraph{Evaluation metrics.}
+Two metrics are computed for each ablated head. The first is
+\emph{Argmax Changed}: the proportion of inputs on which the model's
+predicted output token changes to the wrong answer after the head is removed.
+The second metric is used for unseen transformations where the transformer's accuracy is bad. 
+Since the transformer does not solve these transformations correctly
+on any input (0\% accuracy), measuring \emph{Argmax Changed} is
+not a meaningful metric. Instead, \emph{Mean Max Logit Difference} is
+calculated, which is the average of the largest absolute change in the output logit after the
+head is removed. A large value indicates the head strongly influences
+the model's output distribution, but disregards whether or not that output would have been correct.
+
+Both \emph{Argmax Changed} for known transformations and \emph{Mean Max Logit Difference} for unknown transformations,
+allow for assessment of whether heads that show high similarity to a RASP
+selector are also the heads the model causally depends on. A combination of High similarity and high causal effect would provide stronger evidence that a head implements the corresponding step of the RASP algorithm than either metric alone could.
+
+\subsection{Layer Ablations}
+To test whether computation of the transformation is situated in a single
+encoder layer or distributed across several, entire layers were ablated
+by removing the layer's contribution to the residual stream. This is done by zeroing the output projection of that layer's self-attention module. This mirrors how layer ablation is used in mechanistic
+interpretability to localise where a computation occurs within a
+model's depth \citep{michel2019sixteen}. 
+For each example the transformer originally solved correctly, the \emph{Argmax Changed} was
+computed for each individual layer removed and every combination of layers removed.
+By utilising layer ablation, we measure whether any single layer is necessary for the model's output and whether layers perform redundant or complementary computations.
+
+\section{RASP-L Implementation}
+
+To automatically analyse the RASP scripts described in this chapter, all scripts were translated to RASP-L,
+a Python implementation which uses the same \texttt{select} and \texttt{aggregate}
+operations. The RASP-L implementations are logically equivalent to their RASP
+counterparts and produce identical outputs on the same inputs. They are
+used exclusively for evaluation purposes: running the scripts against the
+full dataset at scale, and generating the side-by-side accuracy comparison
+between RASP and the transformer reported in Section~\ref{sec:results-comparison}.
+
+\chapter{Results}
+
+\section{RASP scripts performance}\label{sec:results-rasp-coverage}
+
+This chapter describes the accuracy and performance of all RASP scripts in this thesis and analyses the comparison between the predecessor/successor/shift script and the transformer. 
+All RASP scripts reported in this section were evaluated on the dataset
+described in Section~\ref{sec:The-data}: 100 examples per task, with a
+50/50 split between seen and unseen permuted alphabets
+(see Appendix~\ref{app:permuted} for examples). 
+Transformer accuracies are measured on the same inputs wherever a comparison is made.
+
+\subsection{Individual RASP Scripts}
+%part one script
+The results for the six individual scripts are shown in
+Table~\ref{tab:rasp_vs_transformer}.
+
+\begin{table}[ht]
+\centering
+\caption{Accuracy of individual RASP scripts and the trained transformer
+on the same evaluation inputs, by transformation ($n=100$ per task).
+RASP scripts are task-specific: each script is designed only for its
+own transformation, so non-matching rows produce incorrect output by
+construction. The transformer results are measured on the
+same inputs as the RASP scripts.}
+\label{tab:rasp_vs_transformer}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Transformation} & \textbf{RASP accuracy} &
+\textbf{Model accuracy} \\
+\midrule
+Fix        & 1.00 & 1.00 \\
+Predecessor       & 1.00 & 1.00 \\
+Reverse    & 1.00 & 0.00 \\
+Shift      & 1.00 & 0.00 \\
+Sort       & 1.00 & 0.99 \\
+Successor       & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent All six scripts scored 100\% on their respective transformation. Fix initially scored 71\% on this same dataset under a different algorithm, 
+which could not correctly identify errors at the first or last position of the query (Appendix~\ref{app: Rasp-scripts}). 
+The algorithm was revised to a majority-offset vote, where every query position's implied alphabetic offset is compared against the others 
+and the minority position is corrected. This resolves the previous limitation and is the version reported here. 
+
+The results in Table~\ref{tab:rasp_vs_transformer} confirm that every
+transformation in Table~\ref{tab:task-logic} can be implemented in
+RASP. On Reverse and Shift, the transformer scores 0\%. 
+Reverse and Shift are both unknown transformations for the transformer, meaning the transformer has not seen them during training. 
+The 0\% accuracy on these transformations is consistent with \citet{hellwig2025transformer}'s own findings, and
+confirms that the transformer does not generalise to unseen
+transformations.
+
+Because the scripts were tested on permuted alphabets, the RASP
+solution do not rely on prior knowledge of any specific
+alphabet. This is an expected result, since a RASP script has no learned
+parameters in which such knowledge could be encoded, making
+alphabet-independence an inherent property rather than an empirical
+finding.
+
+Together, these results address sub-question 1: each transformation
+can be implemented in RASP, and does so without relying on knowledge
+of a specific alphabet.
+
+\subsection{Unified script}
+
+The unified script can correctly detect and complete five out of six transformation types with the same accuracy as the individual scripts shown in Table~\ref{tab:rasp_vs_transformer}. Sort is excluded because a sorted permutation could not be distinguished from any per-position-offset transformation (successor, predecessor, shift) using only the example pair.
+
+Combining tasks into a single script comes at an architectural cost,
+shown by the number of layers and the maximum number of selectors
+required within any single layer. Table~\ref{tab:architecture_cost}
+compares this cost across the individual scripts and the unified
+program.
+
+Compared to all individual scripts, except reverse, since it does not require processing the example query to function, the unified script requires only one additional layer. 
+However, it requires roughly twice the maximum number of heads per layer of any individual script.
+This cost has two separate sources: detection selectors, which determine which transformation applies but contribute no value to the output themselves, 
+and parallel pathway selectors, which compute the reverse, fix, and shift/predecessor/successor transformations within the same layers.
+The full reasoning behind the need for parallel selectors in the unified script is explained in Section~\ref{sec:Unified-Script} and Appendix~\ref{app:unified-detail}. 
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Script} & \textbf{Layers} & \textbf{Max Selectors per Layer} \\
+\midrule
+Predecessor & 5 & 3 \\
+Successor & 5 & 3 \\
+Reverse & 3 & 2 \\
+Fix & 5 & 2 \\
+Shift & 5 & 2 \\
+\midrule
+Unified (5 tasks combined) & 6 & 7 \\
+\bottomrule
+\end{tabular}
+\caption{Compiled architecture cost of each individual task script compared to the unified script. Unification adds only one layer of depth but more than twice the number of maximum attention selectors per layer, indicating that multi-task capability in this setting is costly in parallel width.}
+\label{tab:architecture_cost}
+\end{table}
+
+These results directly address sub-question 2. A single RASP script can
+handle multiple letter-string problems as the unified script correctly
+selects and executes the appropriate transformation for reverse, fix,
+predecessor, successor, and shift from the same input, without any external knowledge about which transformation applies.
+To run this algorithm however, more than double the maximum selectors per layer is necessary, since a compiled architecture has to
+compute every candidate transformation before detection can select between them. 
+
+The exclusion of sort is not a failure of the general approach. It is excluded because this thesis could not find a way to structurally recognise a sort task, not because it cannot be implemented (Section~\ref{sec:results-rasp-coverage} shows sort scores 1.00 as an individual script).
+
+\subsection{Predecessor/Successor/Shift}
+The combined predecessor/successor/shift RASP script used for the
+transformer comparison and the trained transformer, scores identically to the
+individual predecessor, successor, and shift scripts reported in Table~\ref{tab:rasp_vs_transformer}. 
+This confirms that combining these three tasks into one script does not affect the accuracy of the RASP algorithms.
+The transformer scored 100\% on predecessor and successor, and 0\% on shift, consistent with the findings of \citet{hellwig2025transformer}.
+
+
+\section{Comparing RASP and the trained transformer}\label{sec:results-comparison}
+
+\subsection{Shift/Predecessor/Successor head-selector correlation}
+
+For each task, Table~\ref{tab:head-alignment-by-task} shows the
+best-aligning head per RASP selector, ranked by \emph{Alignment}: A score that measures the amount of
+attention mass a head places on a RASP selector's target positions,
+above what a uniformly distributed attention pattern over the same
+number of positions would predict by chance (Section~\ref{sec: method: head-selector correlation}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lcccccc}
+        \toprule
+        & \multicolumn{2}{c}{Predecessor} & \multicolumn{2}{c}{Successor} & \multicolumn{2}{c}{Shift} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+        \textbf{Selector} & \textbf{Head} & \textbf{Alignment} & \textbf{Head} & \textbf{Alignment} & \textbf{Head} & \textbf{Alignment} \\
+        \midrule
+        \texttt{gtslct}         & L1H3 & 0.780 & L1H3 & 0.766 & L1H3 & 0.769 \\
+        \texttt{ppslct}         & L1H1 & 0.243 & L1H1 & 0.240 & L1H1 & 0.240 \\
+        \texttt{matchslct}      & L1H5 & 0.819 & L1H5 & 0.819 & L1H5 & 0.823 \\
+        \texttt{final\_slct}    & L1H5 & 0.639 & L1H5 & 0.639 & L3H3 & 0.016 \\
+        \texttt{aligned\_match} & L2H7 & 0.695 & L2H7 & 0.738 & L3H5 & 0.290 \\
+        \texttt{ex\_in\_slct} & L2H7 & 0.065 & L2H7 & 0.066 & L3H5 & 0.030 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Best-aligning head per selector measured by alignment, the similarity score corrected by chance. 
+    ($n=100$ per task).}
+    \label{tab:head-alignment-by-task}
+\end{table} 
+
+\subsubsection{Input-reading is similar across all three tasks.}
+This script, like all other RASP scripts, processes the input data as
+described in Section~\ref{sec:input-processing}. The three selectors
+responsible for that processing are \texttt{gtslct}, \texttt{ppslct},
+and \texttt{matchslct}. \texttt{gtslct} and \texttt{matchslct} correlate strongly with 
+L1H3 and L1H5, respectively, consistently across all three tasks. Their resemblance is confirmed by visual inspection, as is shown in Figure \ref{fig:L1H3_gtslct} and Figure \ref{fig:L1H5_matchslct}. 
+This result suggests the transformer applies an input processing algorithm similar to the
+the one used in all RASP scripts.  
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/gtslct_pred_L1H3.png}
+    \caption{Attention pattern of L1H3 (middle) compared to the RASP 
+    \texttt{gtslct} selector (left) on a predecessor example.}
+    \label{fig:L1H3_gtslct}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/Matchslct_pred_L1H5.png}
+    \caption{Attention pattern of L1H5 (middle) compared to the RASP 
+    \texttt{matchslct} selector (left) on a predecessor example.}
+    \label{fig:L1H5_matchslct}
+\end{figure}
+
+\texttt{ppslct}'s highest alignment score is considerably lower. After visual inspection shown in figure \ref{fig:L1H1_ppslct} it can be concluded that the L1H1 head is involved in locating the second separator but also puts attention on the operator. This suggests the transformer might not combine the selectors used for locating the separators into one head, as is the case in the RASP script.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/ppslct_pred_L1H1.png}
+    \caption{Attention pattern of L1H1 (middle) compared to the RASP 
+    \texttt{ppslct} selector (left) on a predecessor example.}
+    \label{fig:L1H1_ppslct}
+\end{figure}
+
+
+\subsubsection{L2H7 is the dominant alignment head for predecessor and
+successor.} 
+\texttt{aligned\_match} peaks at L2H7 with substantial
+Alignment for both predecessor (0.695) and successor (0.738), and visual
+inspection (Figure~\ref{fig:L2H7-aligned-match}) shows that the
+transformer's attention is highly concentrated in where the RASP selector marks true.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/Aligned_match_pred_L2H7.png}
+    \caption{Attention pattern of L2H7 (middle) compared to the RASP 
+    \texttt{aligned\_match} selector (left) on a predecessor example.}
+    \label{fig:L2H7-aligned-match}
+\end{figure}
+
+\subsubsection{Finalslct has no transformer equivalent}
+For predecessor and successor,
+\texttt{final\_slct} correlates at the same head as \texttt{matchslct}
+(L1H5, Alignment 0.639 for both), however after visual inspection it can be concluded that the main behaviour \texttt{final\_slct} is exhibiting is not represented in any attention head of the transformer. \texttt{final\_slct} correlates strongly to the same head as \texttt{matchslct}. However, \texttt{finalslct} also puts attention on one token that is changed due to the transformation that is calculated in the rasp script, as this selector represents the final output of the RASP algorithm. This behaviour is not seen in any of the transformer heads of the encoder. Thus it can be concluded that \texttt{final\_slct} does not have an equivalent head in the transformer and that the final output is probably constructed further in the decoder of the transformer or not shown in attention patterns at all. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/final_slct_pred_L1H5.png}
+    \caption{Attention pattern of L1H5 (middle) compared to the RASP 
+    \texttt{final\_slct} selector (left) on a predecessor example.}
+    \label{fig:L1H5-finalslct-pred}
+\end{figure}
+
+\subsubsection{Shift diverges on both selectors closest to the
+transformation itself.} 
+
+Shift performs similarly as predecessor and successor on the data input selectors, which have been shown in the previous section. 
+
+The alignment score for \texttt{aligned\_match} on shift is highest for L3H5 where for predecessor and successor it was highest for L2H7. The attention pattern that correlates strongly with \texttt{aligned\_match} in predecessor and successor transformations is empty on shift operations, because no letter in the example output is unchanged
+from the example input (Figure \ref{fig:L2H7-aligned-match-shift}). 
+In the Transformer attention pattern, similar behaviour can be observed, as attention in the area where it was highly concentrated for successor and predecessor is now lower and dispersed. This suggest the head still serves a similar function even on the unseen shift transformations, even though the model does not perform on them. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/Aligned_match_shift_L2H7.png}
+    \caption{Attention pattern of L2H7 (middle) compared to the RASP 
+    \texttt{aligned\_match} selector (left) on a shift example. THe red circle indicates the area where the \texttt{aligned\_match} selector would be active on predecessor and successor transformations.}
+    \label{fig:L2H7-aligned-match-shift}
+\end{figure}
+
+\subsection{Fix Head Correlation}\label{sec:fix-head-correlation}
+\begin{table}[H]
+\centering
+\caption{Best-aligning head per selector for fix ($n=100$).}
+\begin{tabular}{lrr}
+\hline
+Selector & Head & Alignment \\
+\hline
+separator\_arrow  & L1H3 & 0.775 \\
+separator\_pipe   & L1H1 & 0.244 \\
+matching          & L1H5 & 0.817 \\
+output            & L1H5 & 0.637 \\
+match\_offset     & L2H5 & 0.299 \\
+majority\_group   & L2H5 & 0.129 \\
+\hline
+\end{tabular}
+\label{tab:head-alignment-fix}
+\end{table}
+
+\texttt{gtslct}, \texttt{ppslct}, and \texttt{matching} all correlate
+with the same heads found for predecessor, successor, and shift (L1H3,
+L1H1, L1H5), extending the shared input-reading result to fix.
+\texttt{final\_slct} also correlates with L1H5, with Alignment comparable
+to predecessor and successor (0.637). \texttt{match\_offset} and
+\texttt{majority\_group}, the two selectors specific to fix's
+majority-offset algorithm, show only weak alignment ( 0.299 and
+0.129 respectively) and are most correlated to L2H5, not L2H7.
+
+\subsection{Ablations}
+
+\subsubsection{Heads}
+
+To test the effect on performance, each head was ablated on all tasks
+in the dataset and the change in output was measured using \emph{Argmax
+Changed} (Section \ref{sec:head-ablations}) against the correct target as the metric for all seen transformations for the transformer. 
+As Shift is an unseen transformation, it is scored by mean maximum logit
+difference instead (Table~\ref{tab:shift-logit-heads}).
+
+Table~\ref{tab:head-ablation-by-task} reports, per seen task, the mean
+argmax change for the single most causally important head, L2H7, and
+confirms it is the same head across predecessor, successor, and fix.
+Ablating L2H7 drops output correctness in 94--99\% of examples, while
+every other encoder head produces insignificant or zero effect on the
+same examples.
+
+\begin{table}[H]
+\centering
+\caption{Argmax change on ablation of L2H7, by task ($n=100$ per
+task). All other encoder heads produce argmax change below 0.01 on
+the same examples}
+\begin{tabular}{lrr}
+\hline
+Task & $n$ & Argmax Change \\
+\hline
+pred & 100 & 0.99 \\
+succ & 100 & 0.98 \\
+fix  & 100 & 0.94 \\
+\hline
+\end{tabular}
+\label{tab:head-ablation-by-task}
+\end{table}
+
+This is a surprising result given the correlation findings in
+Section~\ref{sec:fix-head-correlation}. Neither \texttt{match\_offset}
+nor \texttt{majority\_group}, fix's transformation-specific selectors,
+showed strong attention correlation with L2H7. Ablation shows this
+head is nonetheless causally necessary for fix, matching predecessor
+and successor almost exactly in \emph{Argmax Changed}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figures/Fix shows match-align.png}
+    \caption{\textbf{L2H7's attention on fix resembles its attention on
+    predecessor, successor, and shift.} Despite the absence of a
+    strongly correlating RASP selector for fix, this head's attention
+    pattern visually matches its behaviour on the other three tasks.}
+    \label{fig:fix-shows-match}
+\end{figure}
+
+
+Figure \ref{fig:fix-shows-match} shows that the L2H7 shows similar patterns to the matching head when given predecessor, successor or shift transformations. Which suggests similar workings for this head for fix tasks and can explain the lack of correlation for the characteristic fix task selectors as the RASP implementation for fix does not employ an \texttt{align\_match} selector.  
+
+
+For shift, ablating L2H7 still produces the single largest
+mean max logit difference (14.63), but several other
+heads also produce substantial effects, unlike
+predecessor, successor, and fix, where every other head was
+essentially insignificant (Table~\ref{tab:shift-logit-heads}). This suggests
+that while L2H7 remains the single most influential head for shift, the
+computation relies more broadly on other heads as well, consistent
+with a transformation the model was never trained on and cannot
+reliably execute.
+
+\begin{table}[H]
+\centering
+\caption{Heads with largest average logit change on shift
+examples, encoder only ($n=100$).}
+\begin{tabular}{lrrr}
+\hline
+Rank & Head & Mean & Median \\
+\hline
+1 & L2H7 & 14.63 & 14.66 \\
+2 & L3H4 & 5.92 & 5.73 \\
+3 & L1H5 & 5.33 & 4.62 \\
+4 & L3H6 & 5.29 & 4.92 \\
+5 & L2H8 & 4.64 & 4.00 \\
+\hline
+\end{tabular}
+\label{tab:shift-logit-heads}
+\end{table}
+
+\subsubsection{Layer Ablations}
+
+Table~\ref{tab:layer-ablation-single} shows the proportion of
+originally-correct examples whose output changes (\emph{Argmax
+Changed}) after ablation of each layer or layer combination. 
+Every layer influences the output to some
+degree. Ablating Layer 1 or Layer 3 alone already changes 44--97\% of
+outputs across tasks, even though neither contains L2H7. 
+
+The Results also show, that, for each task, ablating layer two entirely has less impact on the output then ablating L2H7 by itself. 
+Comparing directly to Table~\ref{tab:head-ablation-by-task}, ablating
+L2H7 alone changes output in 94--99\% of examples, while ablating its
+entire containing layer (Layer 2) changes only 31--53\% across the
+same three tasks. 
+
+\begin{table}[H]
+\centering
+\caption{Single-layer ablation results by task: proportion of
+originally correct examples whose output changes (\emph{Argmax
+Changed}) after ablation of the specified layer. Every combination of two or more layers reaches 99--100\% Argmax Changed regardless of
+which layers are chosen or task; the table including all
+layer combinations, is given in Appendix~\ref{app:full-layer-abl}.}
+\begin{tabular}{lrrr}
+\hline
+Ablation & pred & succ & fix \\
+\hline
+remove Layer 1 & 0.71 & 0.44 & 0.56 \\
+remove Layer 2 & 0.50 & 0.53 & 0.31 \\
+remove Layer 3 & 0.97 & 0.88 & 0.77 \\
+\hline
+\end{tabular}
+\label{tab:layer-ablation-single}
+\end{table}
+
+A plausible explanation is that ablating one head leaves the other
+seven heads' output in the residual stream, which the feed-forward
+sublayers were never trained to process without L2H7's contribution
+\citep{hase2021outofdistribution}. Ablating the whole layer avoids
+this: the residual stream simply skips the layer entirely, which might provide a cleaner
+signal the rest of the network handles comparatively well.
+Single-head ablation therefore seems to be the more informative
+measure of a head's causal role; whole-layer ablation understates it.
+
+\chapter{Conclusion}
+
+This thesis seeks to answer what algorithm transformers use to complete
+letter-string analogy tasks, approached through three sub-questions: (1)
+whether the relevant transformations can be implemented in RASP, (2)
+whether a single RASP script can handle multiple transformations at once,
+and (3) whether structures can be found in a trained transformer that
+imply that it uses the same algorithm as the corresponding RASP solution.
+
+\section{RASP as a reference point}
+
+All six letter-string transformations considered in this thesis can
+be implemented in RASP, each scoring 100\% (Section~\ref{sec:results-rasp-coverage}).
+Fix required a revised algorithm from a neighbour-repair check,
+which could not correctly handle errors at the first or last query
+position, to a majority-offset vote that is robust regardless of
+where the error occurs. Given that these scripts solve the individual
+tasks, this thesis has proven that it is possible to perform letter-string
+analogies in RASP, which provides a basis for comparing RASP programs
+to the trained transformer.
+
+The completion of the unified script demonstrates that RASP can handle multiple letter-string transformations within a single script.
+The unified program shows similar results to the individual scripts when tested on each task, demonstrating that combining known individual RASP solutions does not degrade performance. 
+
+Due to the limitations of transformer architecture and, by extension, RASP programming, it is not possible to conditionally skip to specific scripts based on the input; therefore, all computations must be performed in parallel for each possible transformation. As shown in Table~\ref{tab:architecture_cost}, the unified script requires one extra layer compared to the deepest individual script but requires more than twice as many attention heads. The increase in heads is not uniform across tasks; adding a shift to a script that handles predecessors and successors similarly does not increase the maximum number of heads per layer at all.
+Finding an algorithm that can handle multiple tasks using the same structure is thus architecturally cheaper and is the more plausible hypothesis for the transformer's algorithm, given the other results. 
+
+\section{Does the transformer implement the RASP algorithm?}
+
+On every task, the transformer reads its input as RASP does,
+consistently locating the operator, separators, and alphabet matches
+at the same three heads regardless of transformation.
+
+For predecessor and successor, correlation and ablation both show the same thing: \texttt{aligned\_match} correlates strongly with
+one head, L2H7, and ablating that head produces the largest
+\emph{Argmax Changed} of any head on both tasks.
+
+For shift, correlation with L2H7 drops, but ablation reinforces the importance of the head.
+L2H7 produces the largest \emph{Mean Max Logit Difference} of any
+head. The same pattern repeats for fix, where its most characteristic selectors do not correlate with
+any head, including L2H7, yet ablating L2H7 changes 94\% of
+previously correct outputs, matching predecessor and successor almost exactly. 
+
+Together, these results support the conclusion that L2H7 in the transformer is used similarly to the \texttt{align\_match} selector in RASP and is reused across all four tasks. 
+Predecessor and successor show both attention correlation and causality; shift and fix
+show causality despite weaker or no correlation. 
+The lack of correlation for both shift and fix transformations can also be easily explained: shift is an unseen task on which the model achieves 0\% accuracy and thus attention is more distributed,which produces a lower correlation score. Besides that the \texttt{align\_match} is empty for shift taks which makes the correlation an unreliable measure for computing similarity. For fix, the RASP implementation does not employ a matching head, which  explains the lack of correlation with L2H7. After visual inspection (Figure \ref{fig:fix-shows-match}), L2H7 shows similar attention patterns to the predecessor, successor, and shift in this head. 
+
+
+This is evidence against the hypothesis the unified script is the algorithm the transformer uses, in which every pathway is computed by combining individual transformation solutions.
+The transformer instead uses a single shared component to perform multiple tasks. Layer ablation results (Table~\ref{tab:layer-ablation-single}) prove that there is more to discover about the algorithm exactly as the output of the task is not solely dependent on layer two of the model.
+
+The information that is gained from L2H7 is useful for various
+transformations: from detecting transformations by looking at how much the input and output align to detecting where in the query a letter breaks the pattern the rest of the string follows. For example, it can check if that pattern is an unchanged alignment between example input and output, as for predecessor and successor, or a consecutive alphabetic run, as for fix. In both cases, the underlying operation looks similar from the perspective of RASP: locate the one position that disagrees with the majority of the others, and read off what differs about it. 
+The actual MLP computation that could confirm this theory was not inspected in this thesis.
+
+\section{Answering the Research Question}
+This thesis set out to ask what algorithm transformers use to solve
+letter-string analogies. All six transformations, and several in
+combination, can be solved by a concrete, alphabet-independent
+algorithm in RASP, and combining tasks that share structure is
+architecturally cheaper than combining structurally distinct ones.
+The results in this thesis support exactly that: the transformer reads its input the same way across every task, and for predecessor and successor, a single head, L2H7, both correlates with a specific RASP selector and
+is causally necessary for the output. 
+For shift and fix, that same head remains causally dominant by ablation even where correlation is
+weak or absent. This thesis argues the lack of correlation is explained by
+the nature of the correlation metric itself, not by L2H7 playing a
+different role. Together, this is evidence against the unified
+script's parallel-pathway account of multi-task solving: the transformer appears to route multiple tasks through one
+shared component, consistent with an interpretation of L2H7 as a
+general mechanism for locating the one position that
+disagrees with an otherwise consistent pattern, whatever that
+pattern could be. 
+
+Layer ablation shows that the output is not totally dependent on the
+layer containing L2H7, so this shared mechanism does not account for
+the full computation on its own. The transformer's algorithm, on
+this evidence, implements at least the information-retrieval and
+alignment portion of RASP's solution consistently across tasks,
+while the transformation-specific arithmetic remains unconfirmed, since
+both depend on MLP computation that attention-based analysis alone
+cannot reveal. Explaining that arithmetic, and why it fails to
+generalise to unseen transformations, is left to future work
+(Section~\ref{sec:future-work}).
+
+\chapter{Discussion}
+The previous chapters showed that all six transformations can be
+implemented in RASP, that several can be combined into a single
+program, and that the trained transformer reads its input similarly to the
+RASP scripts. However, it remains unclear whether it handles the
+transformations themselves the same way. 
+This chapter examines how the methods used create uncertainty
+(Sections~\ref{sec:Discussion:MLPvsRASP}--\ref{sec:Discussion:OOD}),
+what this thesis leaves open as a live hypothesis about the transformer's
+efficiency (Section~\ref{sec:Discussion:Efficiency}), and what should be investigated next to resolve it
+(Section~\ref{sec:future-work}), before closing with what these
+findings mean for how transformers' analogical reasoning should be
+understood (Section~\ref{sec:Discussion:Meaning}).
+
+
+\section{MLP vs RASP}\label{sec:Discussion:MLPvsRASP}
+The RASP analysis in this thesis provides insight into the way a
+transformer uses its attention to retrieve the information necessary
+to complete letter-string tasks. However, how the transformer uses
+that information to decide which transformation to compute, and how
+it computes it, could not be uncovered by focusing on attention
+alone. It is thus probable that those calculations are made in the
+MLP feed-forward computations between heads and layers, just as they
+are in the RASP program.
+ 
+This has a direct consequence for which questions this thesis could
+answer. The findings that are well supported all concern information
+retrieval from the input, for example that the transformer locates
+the operator, separators, and alphabet much as the RASP scripts do.
+This information retrieval happens in attention heads in transformers
+and selectors in RASP, and can therefore be seen and compared. The
+findings that remained unresolved, in particular how the
+transformation is detected and computed, all concern a computation
+step. This step lives in the MLP in both the transformer and RASP,
+and thus cannot be visualised or compared using the methods in this
+thesis.
+ 
+RASP is therefore reliable for comparisons of where the transformer
+looks, but not of what it computes once it has looked. To fully
+answer this thesis's research question, future work must investigate
+the MLP processes to understand whether the resemblance between RASP
+and the transformer extends beyond attention alone.
+
+\section{Alignment as a metric}\label{sec:Discussion:GraphComparison}
+The comparison between RASP and the transformer relied on an \emph{Alignment} score: the attention mass a head places on the positions a RASP selector marks, divided by the mass it places elsewhere. This score
+is a reasonable way to measure resemblance, but it is not an
+established metric, and other ways of measuring
+resemblance might rank heads differently.
+ 
+The comparison is also between two different kinds of data. A RASP
+selector is binary, while a transformer's attention is continuous and
+can spread its weight across many positions at once. The contrast
+score gives a good first suggestion as to where similarities might be
+found, but a high score does not mean a head's attention looks
+identical to the selector. Two attention patterns could receive
+similar contrast scores while looking quite different from each other
+once visualised directly, which is why visual comparisons of matched
+heads were included and are necessary as a final check alongside the contrast scores.
+Even so, judging whether two attention patterns ``match'' by eye can
+in some cases be a subjective step, and a different observer might
+judge the same pair of heatmaps differently.
+
+\section{Ablation as a measurement method}\label{sec:Discussion:OOD}
+\citet{hase2021outofdistribution} argue that a model's behaviour on
+inputs out-of-distribution to its training is not a reliable signal of
+which removed component was truly important, since the model has no
+data to learn from in that region of activation-space. Using this reasoning for ablation implies that big argmax changes after ablation can also be caused by a head with unusually large activations, since such large activations could produce a large disruption when zeroed regardless
+of what it actually computes. This may also explain why single-head
+ablation consistently produces larger effects than whole-layer
+ablation (Section~\ref{sec:results-comparison}): ablating a specific head might leave a more unusual signal in the residual stream where whole-layer ablation might leave a more whole signal. 
+
+However, two pieces of evidence in this thesis argue against this theory. 
+L2H7's attention correlates with \texttt{aligned\_match} specifically for predecessors and successors, which is unrelated to activation size. And only
+L2H7 produces a large effect on any task, rather than several heads
+showing moderately elevated magnitude. Together, this suggests L2H7 is
+doing something the other 23 heads are not.
+
+\section{A more efficient transformer}\label{sec:Discussion:Efficiency}
+The transformer's evidence points to one
+head, L2H7, that is reused across predecessor, successor, shift, and fix
+alike, being used as a single shared mechanism rather than several
+independently-computed pathways. This thesis's RASP scripts were not
+written to test that hypothesis directly, so the mechanism itself
+remains undefined. A new RASP implementation, built around one shared
+comparison operation rather than per-task pathways, is needed to test
+how far this efficiency can be pushed, and whether it can match what
+the transformer appears to have learned.
+
+\section{Recommendation for future work}\label{sec:future-work}
+The clearest next step is to follow up with an analysis concerning the MLP
+sub-layers, through ablation or visualisation, since this is where
+the transformations themselves are likely computed. Without this, it
+remains uncertain whether the transformer implements the same
+algorithm as RASP or only resembles it in how it reads its input.
+ 
+Further investigation into the architecture-cost pattern observed is
+also necessary. This thesis found one instance in which the number of
+heads grows significantly to allow for compiling scripts together,
+which is not sufficient to establish how generally the pattern holds.
+Repeating this comparison with additional tasks, especially ones with
+different kinds of computation, would show whether the cost of
+compiling tasks together consistently depends on how distinct the new
+task's mechanism is, rather than on the number of tasks alone. 
+This point ties in with writing more efficient RASP scripts in general, as 
+it is also entirely possible that the RASP implementations in this
+thesis are not the most efficient solutions, and that a differently
+structured script could combine them at a lower architectural cost.
+Future work should consider whether alternative RASP formulations
+narrow the gap between the unified script's cost and whatever cost
+the transformer's shared mechanism implies.
+
+\section{What This Means for Analogical Reasoning in Transformers}\label{sec:Discussion:Meaning}
+The Introduction to this thesis framed analogy-making as
+\citet{hofstadter1995copycat}'s ``quintessential mental activity'':
+the ability to recognise that two situations, however different on
+the surface, share the same underlying relational structure.
+The biggest evidence in favor of the transformer performing analogies is the \emph{Alignment} between \texttt{align\_match} and L2H7, since this structure
+holds across permuted and atypical alphabets and implies the transformer is not applying litteral examples seen during training. 
+However, this thesis does not show that the transformer performs structure-mapping the way 
+\citet{gentner1983structure} describe it. The transformer still fails on unseen
+transformations such as shift, despite engaging the same head that
+succeeds on predecessor and successor, suggests its generalisation is
+bounded by what it was trained on rather than being able to apply general relational structures in general. 
+Whether the MLP arithmetic performs general comparison operations or a
+superficial computation that only resembles one is exactly
+what this thesis's
+(Section~\ref{sec:Discussion:MLPvsRASP}) can not answer. Before future research is done to study the MLP, no claims can be made about whether transformers of this kind can perform analogies in general.
+
+\clearpage
+\printbibliography[heading=bibintoc,title=Bibliography]
+
+\appendix
+
+
+
+
+
+\chapter{Individual RASP Scripts}
+\label{app: Rasp-scripts}
+
+\section{Successor}
+\lstinputlisting[style=rasp]{suc.rasp}
+\section{Predecessor}
+\lstinputlisting[style=rasp]{pred.rasp}
+
+\section{Shift}
+\lstinputlisting[style=rasp]{shift.rasp}
+
+\section{Sort}
+\lstinputlisting[style=rasp]{sort.rasp}
+
+\section{Reverse}
+\lstinputlisting[style=rasp]{reverse.rasp}
+
+\section{Fix}
+\lstinputlisting[style=rasp]{fix.rasp}
+
+\section{Predecessor/Successor/Shift}
+\lstinputlisting[style=rasp]{Shift:predecessor:successor.rasp}
+
+\chapter{Unified Script: Stage-by-Stage Description}
+\label{app:unified-detail}
+\section{Unified script}
+\lstinputlisting[style=rasp]{unified.rasp}
+
+
+\section{Step By Step Explanation}
+After the input is processed in the same manner as the individual scripts, the second stage of the unified script is transformation detection. For each transformation the script supports, Stage~2 computes two things in
+parallel: a \emph{detection score} that indicates whether the example
+contains that transformation, and a \emph{candidate output} for the query under the assumption that that transformation is applied. Both are computed for every transformation regardless of which one actually applies; only one candidate output will ultimately be used.
+Below the logic for detection and computation for each transformation is explained, as well as how the actual transformation is chosen for the final output. 
+
+\subsection{Reverse}
+The script checks whether the example output is the mirror image of the
+example input by comparing, for each output position, whether the letter
+there matches the letter at the corresponding mirror position in the input.
+The detection score is the proportion of output positions where this
+is true:
+ 
+\begin{verbatim}
+for each position p in example_out:
+    mirror_pos = start_of_example_in + (end_of_example_in - p)
+    is_mirror[p] = (letter_at[p] == letter_at[mirror_pos])
+reverse_score = mean(is_mirror over example_out positions)
+is_reverse = (reverse_score == 1.0)
+\end{verbatim}
+ 
+\noindent The candidate reverse output is computed by mirroring each query
+position back to its symmetric partner within the query:
+ 
+\begin{verbatim}
+for each query position p:
+    mirror_query[p] = start_of_query + (end_of_query - p)
+\end{verbatim}
+ 
+\medskip
+\section{Fix}
+The script checks whether the example output forms a consecutive alphabetic
+run while the example input does not. This requires two separate scores: one
+measuring how consecutive the output is, and one measuring how consecutive
+the input is.
+ 
+\begin{verbatim}
+expected_start = alphabet_rank(first letter of example_out)
+for each position p in example_out:
+    expected[p] = expected_start + (p - start_of_example_out)
+    is_consecutive[p] = (alphabet_rank[p] == expected[p])
+consec_score = mean(is_consecutive over example_out positions)
+all_consec = (consec_score == 1.0)
+ 
+expected_start_in = alphabet_rank(first letter of example_in)
+for each position p in example_in:
+    expected_in[p] = expected_start_in + (p - start_of_example_in)
+    is_consecutive_in[p] = (alphabet_rank[p] == expected_in[p])
+in_consec_score = mean(is_consecutive_in over example_in positions)
+in_not_consec = (in_consec_score < 1.0)
+ 
+is_fix = all_consec AND in_not_consec
+\end{verbatim}
+ 
+\noindent The candidate fix output is computed by finding the letter that fits
+neither its left nor its right alphabetic neighbour, and replacing it with
+the letter that follows its predecessor:
+ 
+\begin{verbatim}
+for each middle query position p:
+    fits_prev = (alphabet_rank[p] == alphabet_rank[p-1] + 1)
+    fits_next = (alphabet_rank[p+1] == alphabet_rank[p] + 1)
+    if NOT fits_prev AND NOT fits_next:
+        fix_output[p] = letter_at_rank(alphabet_rank[p-1] + 1)
+    else:
+        fix_output[p] = letter_at[p]
+\end{verbatim}
+Note that this logic only applies to the middle query positions (not the first and not the last) as an efficient solution in RASP that dealt with those edge cases was not found. 
+ 
+\section{Shift, Predecessor, and Successor}
+These three transformations are handled by a single offset mechanism. For
+each position in the example output, the script reads the alphabet-rank
+difference between that output letter and its aligned input letter. This
+gives a per-position offset vector for the example:
+ 
+\begin{verbatim}
+for each position p in example_out:
+    aligned_input_pos = start_of_example_in + (p - start_of_example_out)
+    per_pos_offset[p] = alphabet_rank[p] - alphabet_rank[aligned_input_pos]
+\end{verbatim}
+ 
+\noindent The script then reads the offset at the first and last output
+positions. If these are equal, the transformation is a uniform shift (every
+letter moves by the same amount). If the first-position offset is non-zero
+but the offsets differ, the change is at the first letter (predecessor). If
+the first offset is zero, the change is at the last letter (successor). The
+appropriate offset is then broadcast to each query position:
+ 
+\begin{verbatim}
+off_first = per_pos_offset at first example_out position
+off_last  = per_pos_offset at last example_out position
+ 
+if off_first == off_last:          # uniform shift
+    query_offset[p] = off_first    # same offset for all query positions
+elif off_first != 0:               # predecessor: first letter changed
+    query_offset[p] = per_pos_offset at aligned left position
+else:                              # successor: last letter changed
+    query_offset[p] = per_pos_offset at aligned right position
+ 
+for each query position p:
+    offset_output[p] = letter_at_rank(alphabet_rank[p] + query_offset[p])
+\end{verbatim}
+ 
+\paragraph{Stage 3: Selection.}
+ 
+Once all detection scores and candidate outputs have been computed, the
+script selects which candidate to use based on the detection scores, in a
+fixed priority order:
+ 
+\begin{verbatim}
+if is_reverse:
+    output = reverse_output
+elif is_fix:
+    output = fix_output
+else:
+    output = offset_output   # covers shift, predecessor, successor
+\end{verbatim}
+ 
+\noindent Reverse takes priority because its detection criterion (all output
+positions mirror the input) is the most specific and least likely to produce
+a false positive. Fix is checked second, since its criterion (output
+consecutive, input not) is specific to one transformation type. The offset
+mechanism is the fallback, covering shift, predecessor, and successor, since
+these cannot be distinguished from each other by the detection scores alone. The distinction between the final transformations is handled within the offset
+computation by comparing the first and last offsets.
+
+
+
+\chapter{Example of Individual transformations with a Permuted Alphabet}
+\label{app:permuted}
+
+The following examples demonstrate each of the six transformations on a
+permuted alphabet. All examples use the same permuted alphabet throughout,
+shown below, so that the reader can verify each transformation independently
+of the standard English ordering.
+
+\medskip
+\noindent\textbf{Permuted alphabet:}
+\texttt{q w e r t y u i o p a s d f g h j k l z x c v b n m}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Task} & \textbf{Example (in $\rightarrow$ out)} & \textbf{Query} & \textbf{Output} \\
+\midrule
+SUCC & \texttt{qwe $\rightarrow$ qwr} & \texttt{yui} & \texttt{yuo} \\
+PRED & \texttt{wer $\rightarrow$ qer} & \texttt{uio} & \texttt{yio} \\
+SHIFT & \texttt{qwe $\rightarrow$ wer} & \texttt{tyu} & \texttt{yui} \\
+SORT & \texttt{erw $\rightarrow$ wer} & \texttt{sgp} & \texttt{psg}  \\
+FIX  & \texttt{wzr $\rightarrow$ wer} & \texttt{qpe} & \texttt{qwe} \\
+REVERSE & \texttt{qwe $\rightarrow$ ewq} & \texttt{rty} & \texttt{ytr} \\
+\bottomrule
+\end{tabular}
+\caption{One example of each transformation under the permuted alphabet
+\texttt{q w e r t y u i o p a s d f g h j k l z x c v b n m}. The
+output is determined solely by the relational structure of the example
+and the permuted alphabet; no knowledge of the standard English ordering
+is required or used.}
+\label{tab:permuted-examples}
+\end{table}
+
+
+\chapter{Full Layer Ablations}\label{app:full-layer-abl}
+\begin{table}[H]
+\centering
+\caption{Layer-ablation results by task: proportion of originally
+correct examples whose output changes (\emph{Argmax Changed}) after ablation of the specified layer(s). $n=100$ per task.}
+\begin{tabular}{llr}
+\hline
+Task & Ablation & Argmax Changed \\
+\hline
+pred & remove Layer 1      & 0.71 \\
+pred & remove Layer 2      & 0.50 \\
+pred & remove Layer 3      & 0.97 \\
+pred & remove Layers 1+2   & 1.00 \\
+pred & remove Layers 1+3   & 1.00 \\
+pred & remove Layers 2+3   & 0.99 \\
+pred & remove Layers 1+2+3 & 1.00 \\
+\hline
+succ & remove Layer 1      & 0.44 \\
+succ & remove Layer 2      & 0.53 \\
+succ & remove Layer 3      & 0.88 \\
+succ & remove Layers 1+2   & 1.00 \\
+succ & remove Layers 1+3   & 0.99 \\
+succ & remove Layers 2+3   & 1.00 \\
+succ & remove Layers 1+2+3 & 1.00 \\
+\hline
+fix  & remove Layer 1      & 0.56 \\
+fix  & remove Layer 2      & 0.31 \\
+fix  & remove Layer 3      & 0.77 \\
+fix  & remove Layers 1+2   & 1.00 \\
+fix  & remove Layers 1+3   & 0.99 \\
+fix  & remove Layers 2+3   & 1.00 \\
+fix  & remove Layers 1+2+3 & 1.00 \\
+\hline
+\label{tab:layer-ablation-by-task}
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\chapter{Github link}\label{app:Github}
+All python and RASP scripts used for this thesis can be found in the following git repository: 
+\\\\
+https://github.com/HiddeSchuuring/transformer-analogy-RASP-analysis 
+
+
+
+\end{document}

@@ -1,0 +1,151 @@
+# ============================================================
+# UNIFIED SCRIPT
+# ============================================================
+# Combines reverse, fix, and shift/predecessor/successor into
+# one script that detects which transformation applies from the
+# example pair alone, with no external task label. Sort is
+# excluded: it cannot be structurally distinguished from a
+# per-position offset transformation using only the example
+# pair (Section 4.1.2).
+#
+# Structure: every candidate transformation's detection score
+# AND candidate output are computed in parallel, unconditionally,
+# for every input. The final
+# selection step (priority: reverse > fix > shift/pred/succ)
+# picks which already-computed candidate becomes the output.
+# ============================================================
+
+examples off;
+
+s = "abcdefghijklmnopqrstuvwxyz|dzfg>defg|abfd";
+
+# === Layer 1: Find separators ===
+gtslct = select(tokens, ">", ==);
+y_aggr = aggregate(gtslct, indices);
+
+ppslct = select(tokens, "|", ==);
+p1slct = (ppslct) and (select(indices, y_aggr, <));
+p2slct = (ppslct) and (select(indices, y_aggr, >));
+x_aggr = aggregate(p1slct, indices);
+z_aggr = aggregate(p2slct, indices);
+
+# === Layer 2: Alphabet position mapping ===
+fstind = (select(tokens,tokens,==) and select(indices,x_aggr+1,<));
+yiy = aggregate(fstind, indices);
+
+# Computed once here and reused by both the fix branch (query
+# length) and the reverse branch (mirror position) below --
+# previously computed twice independently.
+last_pos = length - 1;
+
+# ============================================
+# Detect reverse
+# ============================================
+mirror_in_pos = x_aggr + z_aggr - indices;
+
+mirror_slct = select(indices, mirror_in_pos, ==);
+mirror_alpha = aggregate(mirror_slct, yiy);
+
+is_mirror_match = (yiy == mirror_alpha);
+
+in_ex_out = (indices > y_aggr) and (indices < z_aggr);
+ex_out_slct = select(in_ex_out, True, ==);
+
+reverse_score = aggregate(ex_out_slct, indicator(is_mirror_match));
+is_reverse = (reverse_score == 1);
+
+# ============================================
+# Detect fix
+# ============================================
+ex_out_start_alpha = aggregate(select(indices, y_aggr + 1, ==), yiy);
+expected_consec = ex_out_start_alpha + (indices - y_aggr - 1);
+in_ex_out_fix = (indices > y_aggr) and (indices < z_aggr);
+is_consec_at_pos = (yiy == expected_consec) and in_ex_out_fix;
+
+consec_slct = select(in_ex_out_fix, True, ==);
+consec_score = aggregate(consec_slct, indicator(is_consec_at_pos));
+all_consec = (consec_score == 1);
+
+in_ex_in = (indices > x_aggr) and (indices < y_aggr);
+ex_in_start_alpha = aggregate(select(indices, x_aggr + 1, ==), yiy);
+expected_consec_in = ex_in_start_alpha + (indices - x_aggr - 1);
+is_consec_in = (yiy == expected_consec_in) and in_ex_in;
+
+in_consec_slct = select(in_ex_in, True, ==);
+in_consec_score = aggregate(in_consec_slct, indicator(is_consec_in));
+in_not_consec = (in_consec_score < 1);
+
+is_fix = all_consec and in_not_consec;
+
+# ============================================
+# Apply Fix
+# ============================================
+query_first_pos = z_aggr + 1;
+query_length = last_pos - query_first_pos + 1;
+
+key_in_query_slct = select(indices, z_aggr, >);
+in_query = (indices > z_aggr);
+
+fix_offset = yiy - (indices - query_first_pos);
+
+match_offset_slct = (select(fix_offset, fix_offset, ==)) and key_in_query_slct;
+offset_count = selector_width(match_offset_slct);
+
+is_minority = (offset_count * 2) < query_length;
+needs_fix_pos = in_query and is_minority;
+
+majority_mask_slct = select(is_minority, False, ==);
+majority_key_slct = key_in_query_slct and majority_mask_slct;
+majority_offset = aggregate(majority_key_slct, fix_offset);
+
+fix_target_alpha = (majority_offset + (indices - query_first_pos)) if needs_fix_pos else yiy;
+fix_target_ind = fix_target_alpha if (indices > z_aggr) else (0 - 1);
+
+# ============================================
+# Variable-length shift / predecessor / successor
+# ============================================
+corresp_in_pos = indices - y_aggr + x_aggr;
+
+ex_in_slct = select(indices, corresp_in_pos, ==);
+in_alpha_at_out = aggregate(ex_in_slct, yiy);
+
+per_pos_offset = yiy - in_alpha_at_out;
+
+off_first = aggregate(select(indices, y_aggr + 1, ==), per_pos_offset);
+off_last  = aggregate(select(indices, z_aggr - 1, ==), per_pos_offset);
+
+is_uniform_shift = (off_first == off_last);
+
+corresp_left = indices - z_aggr + y_aggr;
+valid_left = (corresp_left > y_aggr) and (corresp_left < z_aggr);
+raw_left = aggregate(select(indices, corresp_left, ==), per_pos_offset);
+q_off_left = raw_left if valid_left else 0;
+
+corresp_right = indices + z_aggr - length;
+valid_right = (corresp_right > y_aggr) and (corresp_right < z_aggr);
+raw_right = aggregate(select(indices, corresp_right, ==), per_pos_offset);
+q_off_right = raw_right if valid_right else 0;
+
+q_off_uniform = off_first;
+
+query_offset = q_off_uniform if is_uniform_shift else
+               (q_off_left if (not (off_first == 0)) else q_off_right);
+
+target_alpha = yiy + query_offset;
+target_ind = target_alpha if (indices > z_aggr) else (0 - 1);
+
+# ============================================
+# Apply Reverse branch
+# ============================================
+mirror_query_ind = z_aggr + last_pos + 1 - indices;
+
+# ============================================
+# Final branch: reverse, fix, or shift/pred/succ
+# ============================================
+final_ind = mirror_query_ind if is_reverse else
+            (fix_target_ind if is_fix else target_ind);
+
+final_target = final_ind if (indices > z_aggr) else (0 - 1);
+
+final_slct = select(indices, final_target, ==);
+outtoks = aggregate(final_slct, tokens, "-");

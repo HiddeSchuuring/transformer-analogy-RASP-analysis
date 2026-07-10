@@ -1,0 +1,48 @@
+# ============================================================
+# SORT
+# ============================================================
+# Reorders the letters of the query into ascending alphabetical
+# order. Unlike every other individual script, sort reads no
+# offset from the example at all -- the example only confirms
+# that "sort" is the intended transformation.
+#
+# Characteristic computation: for each query letter, count how
+# many other query letters have a strictly smaller alphabet
+# rank, or an equal rank appearing earlier in the string (so
+# ties break by original position). That count IS the letter's
+# new sorted position -- no arithmetic offset is involved.
+# ============================================================
+
+examples off;
+
+s = "abcdefghijklmnopqrstuvwxyz|rtsu>rstu|ihjaks"; #ans = abcd
+
+gtslct = select(tokens, ">", ==);
+y_aggr = aggregate(gtslct, indices);
+
+ppslct = select(tokens, "|", ==);
+p1slct = (ppslct) and (select(indices, y_aggr, <));
+p2slct = (ppslct) and (select(indices, y_aggr, >));
+x_aggr = aggregate(p1slct, indices);
+z_aggr = aggregate(p2slct, indices);
+
+fstind = (select(tokens,tokens,==) and select(indices,x_aggr+1,<));
+yiy = aggregate(fstind, indices);
+
+qy_start = z_aggr + 1;
+
+key_in_query = select(indices, z_aggr, >);
+
+smaller_alpha = select(yiy, yiy, <) and key_in_query;
+same_alpha_earlier = (select(yiy, yiy, ==)) and (select(indices, indices, <)) and key_in_query;
+smaller = smaller_alpha or same_alpha_earlier;
+
+num_smaller = selector_width(smaller);
+
+target_pos = qy_start + num_smaller;
+
+# Key must be in query AND its target_pos must match output position
+# place_slct: at query position q, attend to key k where target_pos[k] == q
+place_slct = (select(target_pos, indices, ==)) and key_in_query;
+
+outtoks = aggregate(place_slct, tokens, "-");

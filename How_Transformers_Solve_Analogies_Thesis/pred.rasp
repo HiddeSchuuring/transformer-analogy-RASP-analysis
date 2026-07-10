@@ -1,0 +1,56 @@
+# ============================================================
+# PREDECESSOR
+# ============================================================
+# Replaces the FIRST letter of the query with its predecessor
+# in the alphabet, leaving every other letter unchanged.
+#
+# Characteristic computation: mirror image of successor. The
+# example's first-letter offset (example_out - example_in, at
+# the first position) is read once, then added only to the
+# query's first letter. Every other query position is copied
+# through unchanged via a self-select identity match.
+# ============================================================
+
+examples off
+
+s = "abcdefghijklmnopqrstuvwxyz|ghi>fhi|bbc"; # ans = abc 
+
+# first layer: find >
+gtslct = select(tokens, ">", ==);
+y_aggr = aggregate(gtslct, indices);
+
+# second layer: find first and second |
+ppslct = select(tokens, "|", ==);
+
+p1slct = ppslct and select(indices, y_aggr, <);
+p2slct = ppslct and select(indices, y_aggr, >);
+
+x_aggr = aggregate(p1slct, indices);
+z_aggr = aggregate(p2slct, indices);
+
+# third layer: alphabet index/rank of each token
+smslct = select(tokens, tokens, ==);
+fstind = smslct and select(indices, x_aggr, <);
+yiy = aggregate(fstind, indices);
+
+# fourth layer: get first example input/output letters
+ex_in_first = aggregate(select(indices, x_aggr + 1, ==), yiy);
+ex_out_first = aggregate(select(indices, y_aggr + 1, ==), yiy);
+
+offset = ex_out_first - ex_in_first;
+
+query_first_pos = z_aggr + 1;
+
+query_first = aggregate(select(indices, query_first_pos, ==), yiy);
+target_alpha = query_first + offset;
+
+# row = first query position, key = target alphabet position
+first_out = select(indices, target_alpha, ==) and select(query_first_pos, indices, ==);
+
+identty = select(indices, indices, ==);
+rest_query_pos = select(indices, query_first_pos, >);
+rest_out = rest_query_pos and identty;
+
+outslct = first_out or rest_out;
+
+outtoks = aggregate(outslct, tokens, "-");

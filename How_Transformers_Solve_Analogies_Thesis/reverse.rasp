@@ -1,0 +1,39 @@
+# ============================================================
+# REVERSE
+# ============================================================
+# Mirrors the order of the query string. Reverse is the only
+# transformation in this thesis that needs no knowledge of the
+# alphabet at all (Table 2.1), so unlike every other script it
+# never computes alphabet rank -- it only needs to know where
+# the query starts and ends.
+#
+# Characteristic computation: each query position is mapped to
+# its symmetric partner (start + end - position) within the
+# query span, and the token found there is copied directly --
+# no arithmetic on letter identity is involved.
+# ============================================================
+
+examples off;
+
+s = "abcdefghijklmnopqrstuvwxyz|abc>cba|abcdef";
+
+gtslct = select(tokens, ">", ==);
+y_aggr = aggregate(gtslct, indices);
+
+# Only the second "|" (query start, z_aggr) is needed -- reverse
+# never looks at the alphabet segment, so x_aggr is not computed.
+ppslct = select(tokens, "|", ==);
+p2slct = (ppslct) and (select(indices, y_aggr, >));
+z_aggr = aggregate(p2slct, indices);
+
+qy_start = z_aggr + 1;
+qy_end = length - 1;
+
+# Mirror only valid in query range
+mirror_ind = qy_start + qy_end - indices;
+
+# just attend to mirror position
+rev_slct = select(indices, mirror_ind, ==);
+
+outtoks = aggregate(rev_slct, tokens, "-");
+

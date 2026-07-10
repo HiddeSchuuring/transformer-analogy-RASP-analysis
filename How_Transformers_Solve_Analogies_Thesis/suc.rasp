@@ -1,0 +1,46 @@
+# ============================================================
+# SUCCESSOR
+# ============================================================
+# Replaces the LAST letter of the query with its successor in
+# the alphabet, leaving every other letter unchanged.
+#
+# Characteristic computation: the example's own last-letter
+# offset (example_out - example_in, at the final position) is
+# read once, then added only to the query's last letter. Every
+# other query position is copied through unchanged via a
+# self-select match.
+# ============================================================
+
+examples off;
+
+s = "abcdefghijklmnopqrstuvwxyz|ghi>ghj|defgh";
+
+gtslct = select(tokens, ">", ==);
+y_aggr = aggregate(gtslct, indices);
+
+ppslct = select(tokens, "|", ==);
+p1slct = (ppslct) and (select(indices, y_aggr, <));
+p2slct = (ppslct) and (select(indices, y_aggr, >));
+x_aggr = aggregate(p1slct, indices);
+z_aggr = aggregate(p2slct, indices);
+
+fstind = (select(tokens,tokens,==) and select(indices,x_aggr+1,<));
+yiy = aggregate(fstind, indices);
+
+last_pos = length - 1;
+
+ind_x = aggregate(select(indices, y_aggr-1, ==), yiy);
+ind_y = aggregate(select(indices, z_aggr-1, ==), yiy);
+ind_z = aggregate(select(indices, last_pos, ==), yiy);
+
+ind_ans = ind_y + ind_z - ind_x;
+
+# target_ind: 
+#   if position is in query AND not last: target = self (copy)
+#   if position is last: target = ind_ans (successor)
+#   else: target = -1 (won't match anything, gives default)
+target_ind = (indices if (indices < last_pos) else ind_ans) if (indices > z_aggr) else (0 - 1);
+
+final_slct = select(indices, target_ind, ==);
+
+outtoks = aggregate(final_slct, tokens, "-");

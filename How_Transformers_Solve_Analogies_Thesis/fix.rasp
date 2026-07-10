@@ -1,0 +1,64 @@
+# ============================================================
+# FIX
+# ============================================================
+# Repairs the single query letter that breaks an otherwise
+# consecutive alphabetic run, regardless of whether that letter
+# is at the first, middle, or last query position.
+#
+# Characteristic computation: majority-offset vote. Every query
+# position's implied run-offset is
+#     yiy - (position - first_query_pos)
+# A clean consecutive run has one constant offset across every
+# position; the corrupted letter is whichever position breaks
+# from that shared majority value, and is corrected by
+# reconstructing its rank from the majority's offset. This is
+# robust to the error occurring anywhere in the query -- unlike
+# an earlier neighbour-repair version, it cannot be fooled by
+# the error sitting on the one anchor a local check relies on.
+# ============================================================
+
+examples off;
+
+s = "abcdefghijklmnopqrstuvwxyz|axc>abc|bcdez";
+
+gtslct = select(tokens, ">", ==);
+y_aggr = aggregate(gtslct, indices);
+
+ppslct = select(tokens, "|", ==);
+p1slct = (ppslct) and (select(indices, y_aggr, <));
+p2slct = (ppslct) and (select(indices, y_aggr, >));
+x_aggr = aggregate(p1slct, indices);
+z_aggr = aggregate(p2slct, indices);
+
+fstind = (select(tokens, tokens, ==) and select(indices, x_aggr + 1, <));
+yiy = aggregate(fstind, indices);
+
+first_query_pos = z_aggr + 1;
+last_pos = length - 1;
+query_length = last_pos - first_query_pos + 1;
+
+key_in_query = select(indices, z_aggr, >);
+
+in_query = (indices > z_aggr);
+
+offset = yiy - (indices - first_query_pos);
+
+match_offset_slct = (select(offset, offset, ==)) and key_in_query;
+offset_count = selector_width(match_offset_slct);
+
+is_minority = (offset_count * 2) < query_length;
+needs_fix = in_query and is_minority;
+
+# Turn the sequence "is_minority" back into a selector by comparing it
+# to a constant
+
+majority_key_slct = key_in_query and (select(is_minority, 0, ==));
+majority_offset = aggregate(majority_key_slct, offset);
+
+target_alpha = (majority_offset + (indices - first_query_pos)) if needs_fix else yiy;
+
+target_ind = target_alpha if (indices > z_aggr) else (0 - 1);
+
+final_slct = select(indices, target_ind, ==);
+
+outtoks = aggregate(final_slct, tokens, "-");

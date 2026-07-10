@@ -1,0 +1,89 @@
+# ============================================================
+# PREDECESSOR / SUCCESSOR / SHIFT (combined)
+# ============================================================
+# Combines predecessor, successor, and shift into one script,
+# built specifically to compare against the trained transformer
+# (Section 3.2.1) rather than as a general multi-task solver.
+# All three tasks share a single alignment-and-offset mechanism
+# and differ only in how many query positions the resulting
+# offset is applied to -- unlike the fully unified script, no
+# parallel per-task detection pathways are needed here.
+#
+# Characteristic computation: matchslct/aligned_match locate,
+# for each example-output position, whether the letter there is
+# identical to its aligned example-input letter. Checking this
+# ONLY at the first and last output positions (matched_first,
+# matched_last) is enough to distinguish all three cases: both
+# changed -> shift (uniform offset everywhere); only the first
+# changed -> predecessor (offset applied left-aligned); only the
+# last changed -> successor (offset applied right-aligned).
+# ============================================================
+
+examples off;
+
+s = "abcdefghijklmnopqrstuvwxyz|abc>abd|qrst";
+
+# === Layer 1: Find operator ===
+gtslct = select(tokens, ">", ==);
+y_aggr = aggregate(gtslct, indices);
+
+# === Layer 2: Find separators ===
+ppslct = select(tokens, "|", ==);
+p1slct = (ppslct) and (select(indices, y_aggr, <));
+p2slct = (ppslct) and (select(indices, y_aggr, >));
+x_aggr = aggregate(p1slct, indices);
+z_aggr = aggregate(p2slct, indices);
+
+# === Layer 3: Alphabet position mapping ===
+fstind = (select(tokens,tokens,==) and select(indices,x_aggr+1,<));
+yiy = aggregate(fstind, indices);
+
+# === Layer 4: Per-position offset from the example ===
+corresp_in_pos  = indices - y_aggr + x_aggr;
+ex_in_slct      = select(indices, corresp_in_pos, ==);
+in_alpha_at_out = aggregate(ex_in_slct, yiy);
+per_pos_offset  = yiy - in_alpha_at_out;
+
+# === Layer 5: Matching head; detects the transformation type ===
+matchslct = select(tokens, tokens, ==);
+
+# each example_out position looks only at its aligned example_in
+# position and fires only if the letters match. Non-empty (==1)
+
+aligned_match = (matchslct) and (select(indices, corresp_in_pos, ==));
+is_matched    = aggregate(aligned_match, 1, 0);
+
+# Read whether the first / last example_out positions are unchanged.
+matched_first = aggregate(select(indices, y_aggr + 1, ==), is_matched);
+matched_last  = aggregate(select(indices, z_aggr - 1, ==), is_matched);
+
+#   both changed         -> uniform shift
+#   last  still matches  -> first changed  (predecessor) -> left  align
+#   first still matches  -> last  changed  (successor)   -> right align
+is_uniform = (matched_first == 0) and (matched_last == 0);
+
+# Offset for the uniform case
+off_first = aggregate(select(indices, y_aggr + 1, ==), per_pos_offset);
+
+# === Layer 6: Three candidate query offsets ===
+q_off_uniform = off_first;
+
+corresp_left = indices - z_aggr + y_aggr;
+valid_left   = (corresp_left > y_aggr) and (corresp_left < z_aggr);
+raw_left     = aggregate(select(indices, corresp_left, ==), per_pos_offset);
+q_off_left   = raw_left if valid_left else 0;
+
+corresp_right = indices + z_aggr - length;
+valid_right   = (corresp_right > y_aggr) and (corresp_right < z_aggr);
+raw_right     = aggregate(select(indices, corresp_right, ==), per_pos_offset);
+q_off_right   = raw_right if valid_right else 0;
+
+# === Layer 7: Pick the offset for this transformation type ===
+query_offset = q_off_uniform if is_uniform else (q_off_left if (matched_last == 1) else q_off_right);
+
+# === Layer 8: Apply to the query ===
+target_alpha = yiy + query_offset;
+target_ind   = target_alpha if (indices > z_aggr) else (0 - 1);
+
+final_slct = select(indices, target_ind, ==);
+outtoks    = aggregate(final_slct, tokens, "-");
