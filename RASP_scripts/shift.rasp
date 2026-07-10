@@ -1,0 +1,40 @@
+# ============================================================
+# SHIFT
+# ============================================================
+# Advances EVERY letter of the query by the same fixed offset.
+#
+# Characteristic computation: a single offset is read from the
+# example (example_out's first letter minus example_in's first
+# letter) and applied uniformly to every query position at
+# once, there is no first/last
+# distinction here, since the whole query moves together.
+# ============================================================
+
+examples off;
+
+s = "abcdefghijklmnopqrstuvwxyz|abc>def|ghif";
+
+gtslct = select(tokens, ">", ==);
+y_aggr = aggregate(gtslct, indices);
+
+ppslct = select(tokens, "|", ==);
+p1slct = (ppslct) and (select(indices, y_aggr, <));
+p2slct = (ppslct) and (select(indices, y_aggr, >));
+x_aggr = aggregate(p1slct, indices);
+z_aggr = aggregate(p2slct, indices);
+
+fstind = (select(tokens,tokens,==) and select(indices,x_aggr+1,<));
+yiy = aggregate(fstind, indices);
+
+ind_x = aggregate(select(indices, x_aggr+1, ==), yiy);
+ind_y = aggregate(select(indices, y_aggr+1, ==), yiy);
+
+offset = ind_y - ind_x;
+
+target_alpha = yiy + offset;
+
+target_ind = target_alpha if (indices > z_aggr) else (0 - 1);
+
+final_slct = select(indices, target_ind, ==);
+
+outtoks = aggregate(final_slct, tokens, "-");
